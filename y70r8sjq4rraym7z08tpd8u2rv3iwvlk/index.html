@@ -113,8 +113,9 @@ textarea{width:100%;min-height:84px;margin-top:8px;font:13px/1.45 ui-monospace,m
 #confirm{display:none;gap:6px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--danger) 8%,var(--panel))}
 #confirm.show{display:flex}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media (min-width:980px),(hover:hover) and (pointer:fine){#selwrap{position:static;flex:none}#selwrap #selbar{box-shadow:none;flex-wrap:nowrap;background:transparent;border-top:0}#selwrap #selbar[hidden]{display:flex!important;visibility:hidden}#selName{flex:1 1 auto;min-width:0}}
+@media all{#selwrap{position:static;flex:none}#selwrap #selbar{box-shadow:none;flex-wrap:nowrap;background:transparent;border-top:0}#selwrap #selbar[hidden]{display:flex!important;visibility:hidden}#selName{flex:1 1 auto;min-width:0}}
 .planwrap{background:var(--plan)}
+@media(max-width:599px){#selwrap #selbar{flex-wrap:wrap;gap:6px;padding:6px 8px;justify-content:space-between}#selName{display:none}#selbar button{min-height:40px;padding:0 10px;font-size:14px}#selbar .ar{width:36px;padding:0;font-size:16px}#selbar .rot{min-width:0;min-height:40px;font-size:15px;padding:0 10px;flex:1 1 auto}}
 </style>
 </head>
 <body>
