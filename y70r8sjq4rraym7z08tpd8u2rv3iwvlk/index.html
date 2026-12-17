@@ -314,7 +314,7 @@ const $=i=>document.getElementById(i);
 const N=v=>+(v/100).toFixed(3),fmtM=v=>+v.toFixed(3)+'m',M=v=>fmtM(v/100);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let st={slot:'A',layouts:{A:[],B:[],C:[]},snap:true,dims:true,gt:0,gsig:''};
-let vb={...BOUND},sel=null,hist=[],uid=1,baseW=BOUND.w;
+let boxW=1,boxH=1,vb={...BOUND},sel=null,hist=[],uid=1,baseW=BOUND.w;
 const items=()=>st.layouts[st.slot];
 
 function save(){try{localStorage.setItem('home-planner-my-v1',JSON.stringify(st))}catch(e){}}
@@ -399,7 +399,7 @@ function toSvg(cx,cy){const m=svg.getScreenCTM();if(!m)return{x:0,y:0};const p=n
 function atFull(){return vb.w>=baseW-.5}
 function home(){for(const x of $('focus').children)x.classList.toggle('on',x.dataset.f==='all');fit(BOUND)}
 function zoomAt(cx,cy,f){const p=toSvg(cx,cy);const nw=Math.min(baseW,Math.max(140,vb.w/f));if(nw>=baseW-.5){home();return}const s=nw/vb.w;vb.x=p.x-(p.x-vb.x)*s;vb.y=p.y-(p.y-vb.y)*s;vb.w=nw;vb.h=vb.h*s;draw()}
-function fit(r){const W=svg.clientWidth||1,H=svg.clientHeight||1,a=W/H;let w=r.w,h=r.h;if(w/h<a)w=h*a;else h=w/a;vb={x:r.x-(w-r.w)/2,y:r.y-(h-r.h)/2,w,h};if(r===BOUND)baseW=w;draw()}
+function fit(r){const W=svg.clientWidth||1,H=svg.clientHeight||1,a=W/H;boxW=W;boxH=H;let w=r.w,h=r.h;if(w/h<a)w=h*a;else h=w/a;vb={x:r.x-(w-r.w)/2,y:r.y-(h-r.h)/2,w,h};if(r===BOUND)baseW=w;draw()}
 const sn=v=>st.snap?Math.round(v/5)*5:Math.round(v);
 
 let guides=[];
@@ -481,7 +481,7 @@ $('clearYes').onclick=()=>{push();st.layouts[st.slot]=[];sel=null;$('confirm').c
 $('copy').onclick=()=>{const t=JSON.stringify({v:1,items:items()});$('paste').value=t;navigator.clipboard?.writeText(t).then(()=>{$('copyMsg').textContent='복사했어요.'},()=>{$('copyMsg').textContent='아래 칸의 글을 직접 복사하세요.'})??($('copyMsg').textContent='아래 칸의 글을 직접 복사하세요.')};
 $('load').onclick=()=>{try{const o=JSON.parse($('paste').value);const L=(o.items||o).filter(f=>f&&isFinite(f.x)&&isFinite(f.y)&&isFinite(f.w)&&isFinite(f.d)).map(f=>({id:nid(),n:String(f.n||'가구').slice(0,30),w:+f.w,d:+f.d,c:CATS[f.c]?f.c:'etc',x:+f.x,y:+f.y,r:[0,90,180,270].includes(+f.r)?+f.r:0}));push();st.layouts[st.slot]=L;sel=null;$('copyMsg').textContent=`${L.length}개를 불러왔어요.`;render()}catch(err){$('copyMsg').textContent='배치 글을 읽지 못했어요.'}};
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;const f=cur();if(!f)return;const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(m){e.preventDefault();mv(...m)}else if(e.key==='r'||e.key==='R'){$('rot').click()}else if(e.key==='Delete'||e.key==='Backspace'){$('del').click()}});
-{let pw=0,ph=0;new ResizeObserver(()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;if(pw&&W===pw&&H!==ph&&!pinch){vb.h=vb.w*H/W}else if(pw&&W!==pw&&atFull()&&!drag&&!pinch){pw=W;ph=H;fit(BOUND);return}pw=W;ph=H;draw()}).observe(svg)}
+new ResizeObserver(()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H||(W===boxW&&H===boxH))return;if(Math.abs(W-boxW)>40&&atFull()&&!drag&&!pinch){fit(BOUND);return}const k=boxW/vb.w,cx=vb.x+vb.w/2;vb.w=W/k;vb.h=H/k;if(W!==boxW)vb.x=cx-vb.w/2;boxW=W;boxH=H;draw()}).observe(svg);
 function fitStage(){const hd=document.querySelector('header');if(hd)document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px')}
 fitStage();addEventListener('resize',fitStage);{const S=$('status');let tm=0;new MutationObserver(()=>{clearTimeout(tm);const t=S.textContent;if(t)tm=setTimeout(()=>{if(S.textContent===t&&!drag)S.textContent=''},4000)}).observe(S,{childList:true,characterData:true,subtree:true})}new ResizeObserver(()=>fitStage()).observe(document.querySelector('header'));
 
