@@ -10,9 +10,9 @@
 <meta property="og:title" content="시흥거모아테라 55AL 가구 배치 (개인용)">
 <meta property="og:description" content="시흥거모아테라 55AL 도면에 가구를 놓아 보는 페이지">
 <meta property="og:url" content="https://junsy7.github.io/zykbs8u8zfyt/y70r8sjq4rraym7z08tpd8u2rv3iwvlk/">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta name="theme-color" content="#1f7a63">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,8 +34,14 @@ main{display:grid;gap:12px;padding:12px;max-width:1400px;margin:0 auto}
 @media(min-width:980px){main{grid-template-columns:minmax(0,1fr) 360px;align-items:start;padding:16px;gap:16px}#side{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
 #stage{position:relative;padding:0;overflow:hidden}
-#svg{display:block;width:100%;height:60vh;height:60svh;min-height:320px;touch-action:none;background:var(--plan);user-select:none;-webkit-user-select:none;cursor:grab}
-@media(min-width:980px){#svg{height:calc(100vh - 190px)}}
+#stage{display:flex;flex-direction:column;height:calc(100vh - var(--hh,72px) - 20px);height:calc(100svh - var(--hh,72px) - 20px);min-height:440px}
+#stage>.top{flex:none}
+.planwrap{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+#status{flex:none}
+#selwrap{flex:none;position:relative;min-height:var(--selh,0px);border-top:1px solid var(--line);background:var(--panel)}
+#selwrap::before{content:"가구를 누르면 여기에 회전·이동 버튼이 나와요. 가구를 두 번 누르면 90° 돌아가요.";position:absolute;inset:0;display:flex;align-items:center;padding:0 14px;font-size:12.5px;color:var(--mut)}
+#svg{display:block;width:100%;flex:1 1 auto;height:auto;min-height:240px;touch-action:none;background:var(--plan);user-select:none;-webkit-user-select:none;cursor:grab}
+@media(min-width:980px){#stage{height:calc(100vh - var(--hh,72px) - 32px);height:calc(100svh - var(--hh,72px) - 32px)}}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 button,select,input{font:inherit;font-size:15px;color:inherit}
 button{min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background .15s,border-color .15s,color .15s}
@@ -91,7 +97,7 @@ textarea{width:100%;min-height:84px;margin-top:8px;font:13px/1.45 ui-monospace,m
 #zpct{min-width:54px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--mut)}
 .spacer{flex:1}
 .bar>button.sm{min-height:42px}
-#selbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border-top:1px solid var(--line);background:var(--panel)}
+#selbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;background:var(--panel);position:relative;z-index:1}
 #selbar[hidden]{display:none}
 #selName{font-weight:700;font-size:15px;flex:1 1 100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #selbar .ar{width:44px;padding:0;font-size:18px;background:var(--soft);border-color:transparent}
@@ -129,13 +135,13 @@ textarea{width:100%;min-height:84px;margin-top:8px;font:13px/1.45 ui-monospace,m
 <svg id="svg" xmlns="http://www.w3.org/2000/svg" aria-label="평면도"></svg>
 <div id="status">가구를 누르면 고를 수 있고, 벽까지 남는 거리가 보여요.</div>
 </div>
-<div id="selbar" hidden>
+<div id="selwrap"><div id="selbar" hidden>
 <span id="selName"></span>
 <button id="rot" class="rot pri" aria-label="90도 회전">↻ 90°</button>
 <button id="nl" class="ar" aria-label="왼쪽으로">←</button><button id="nu" class="ar" aria-label="위로">↑</button><button id="nd" class="ar" aria-label="아래로">↓</button><button id="nr" class="ar" aria-label="오른쪽으로">→</button>
 <button id="dup">복제</button>
 <button id="del" class="dan">삭제</button>
-</div>
+</div></div>
 </section>
 
 <aside id="side">
@@ -426,7 +432,8 @@ function up(e){
  if(!drag)return;
  if(drag.pan&&drag.moved&&atFull())home();
  if(drag.pan&&!drag.moved){const p=toSvg(e.clientX,e.clientY),ra=roomAt(p.x,p.y);sel=null;$('status').textContent=ra?`${ra.rm.name} · 이 부분 ${N(ra.r[2]-ra.r[0])}×${M(ra.r[3]-ra.r[1])}`:'가구를 고르면 벽까지 남는 거리가 보여요.';render()}
- else if(drag.f&&drag.moved){hist.push(drag.start);const f=drag.f;$('status').textContent=hitsWall(f)?`${f.n}: 벽이나 방 밖에 걸려 있어요`:overl(f)?`${f.n}: 다른 가구와 겹쳐요`:`${f.n} 놓았어요`;render()}
+ else if(drag.f&&!drag.moved){const now=Date.now();if(lastTap.id===drag.f.id&&now-lastTap.t<400){lastTap={id:null,t:0};drag=null;$('rot').onclick();return}lastTap={id:drag.f.id,t:now}}
+ else if(drag.f&&drag.moved){lastTap={id:null,t:0};hist.push(drag.start);const f=drag.f;$('status').textContent=hitsWall(f)?`${f.n}: 벽이나 방 밖에 걸려 있어요`:overl(f)?`${f.n}: 다른 가구와 겹쳐요`:`${f.n} 놓았어요`;render()}
  drag=null;
 }
 svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
@@ -465,6 +472,8 @@ $('copy').onclick=()=>{const t=JSON.stringify({v:1,items:items()});$('paste').va
 $('load').onclick=()=>{try{const o=JSON.parse($('paste').value);const L=(o.items||o).filter(f=>f&&isFinite(f.x)&&isFinite(f.y)&&isFinite(f.w)&&isFinite(f.d)).map(f=>({id:nid(),n:String(f.n||'가구').slice(0,30),w:+f.w,d:+f.d,c:CATS[f.c]?f.c:'etc',x:+f.x,y:+f.y,r:[0,90,180,270].includes(+f.r)?+f.r:0}));push();st.layouts[st.slot]=L;sel=null;$('copyMsg').textContent=`${L.length}개를 불러왔어요.`;render()}catch(err){$('copyMsg').textContent='배치 글을 읽지 못했어요.'}};
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;const f=cur();if(!f)return;const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(m){e.preventDefault();mv(...m)}else if(e.key==='r'||e.key==='R'){$('rot').click()}else if(e.key==='Delete'||e.key==='Backspace'){$('del').click()}});
 new ResizeObserver(()=>draw()).observe(svg);
+function fitStage(){const de=document.documentElement,hd=document.querySelector('header');if(hd)de.style.setProperty('--hh',hd.offsetHeight+'px');const b=$('selbar'),n=$('selName');if(!b.hidden)return;const t=n.textContent;n.textContent='가구 · 000×000cm';b.style.visibility='hidden';b.hidden=false;const h=b.offsetHeight;b.hidden=true;b.style.visibility='';n.textContent=t;if(h)de.style.setProperty('--selh',h+'px')}
+fitStage();addEventListener('resize',fitStage);new ResizeObserver(()=>fitStage()).observe(document.querySelector('header'));
 
 // one-time: put a 48x48 chair against the middle of the desk's left side (alpha room wall at x=283)
 function addChair(L){if(L.some(f=>f.n==='의자'))return;const k=L.find(f=>f.n==='책상');if(!k)return;let[l,t,,b]=fp(k);if(k.x>283&&k.x<483&&k.y>527&&k.y<821&&l-48<283){k.x+=283-(l-48);l=283+48}L.push({id:nid(),n:'의자',w:48,d:48,c:'table',x:l-24,y:(t+b)/2,r:0})}
