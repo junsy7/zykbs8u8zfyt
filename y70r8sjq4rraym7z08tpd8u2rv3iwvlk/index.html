@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="시흥거모아테라 55AL 가구 배치 (개인용)">
 <meta property="og:description" content="시흥거모아테라 55AL 도면에 가구를 놓아 보는 페이지">
-<meta property="og:url" content="https://junsy7.github.io/zykbs8u8zfyt/">
+<meta property="og:url" content="https://junsy7.github.io/zykbs8u8zfyt/y70r8sjq4rraym7z08tpd8u2rv3iwvlk/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -468,10 +468,10 @@ new ResizeObserver(()=>draw()).observe(svg);
 // one-time: put a 48x48 chair against the middle of the desk's left side (alpha room wall at x=283)
 function addChair(L){if(L.some(f=>f.n==='의자'))return;const k=L.find(f=>f.n==='책상');if(!k)return;let[l,t,,b]=fp(k);if(k.x>283&&k.x<483&&k.y>527&&k.y<821&&l-48<283){k.x+=283-(l-48);l=283+48}L.push({id:nid(),n:'의자',w:48,d:48,c:'table',x:l-24,y:(t+b)/2,r:0})}
 
-// ---- 온라인 저장: 저장소의 layout.json을 읽고 씀 ----
-const G_API='https://api.github.com/repos/junsy7/zykbs8u8zfyt/contents/layout.json',G_KEY='home-planner-my-gkey';
+// ---- 온라인 저장: 저장소의 y70r8sjq4rraym7z08tpd8u2rv3iwvlk/layout.json을 읽고 씀 ----
+const G_API='https://api.github.com/repos/junsy7/zykbs8u8zfyt/contents/y70r8sjq4rraym7z08tpd8u2rv3iwvlk/layout.json',G_KEY='home-planner-my-gkey';
 const gKey=()=>{try{return localStorage.getItem(G_KEY)||''}catch(e){return''}};
-let memTok='';const G_LOCK='https://api.github.com/repos/junsy7/zykbs8u8zfyt/contents/key.json';const tok=()=>memTok||gKey();
+let memTok='';const G_LOCK='https://api.github.com/repos/junsy7/zykbs8u8zfyt/contents/y70r8sjq4rraym7z08tpd8u2rv3iwvlk/key.json';const tok=()=>memTok||gKey();
 const gMsg=t=>{$('gMsg').textContent=t};
 const clean=L=>(Array.isArray(L)?L:[]).filter(f=>f&&isFinite(f.x)&&isFinite(f.y)&&isFinite(f.w)&&isFinite(f.d)).map(f=>({n:String(f.n||'가구').slice(0,30),w:+f.w,d:+f.d,c:CATS[f.c]?f.c:'etc',x:+f.x,y:+f.y,r:[0,90,180,270].includes(+f.r)?+f.r:0}));
 const gSig=()=>JSON.stringify(['A','B','C'].map(k=>clean(st.layouts[k])));
@@ -522,7 +522,7 @@ async function gPush(force){
  }finally{$('gSave').disabled=false}
 }
 
-// ---- 비밀번호로 잠근 열쇠: key.json에는 잠긴 값만, 풀린 열쇠는 이 창 메모리에만 ----
+// ---- 비밀번호로 잠근 열쇠: y70r8sjq4rraym7z08tpd8u2rv3iwvlk/key.json에는 잠긴 값만, 풀린 열쇠는 이 창 메모리에만 ----
 const ITER=600000,te={encode:x=>new TextEncoder().encode(x)},td={decode:x=>new TextDecoder().decode(x)};
 const u8b64=u=>{let s='';for(const x of u)s+=String.fromCharCode(x);return btoa(s)};
 const b64u8=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
