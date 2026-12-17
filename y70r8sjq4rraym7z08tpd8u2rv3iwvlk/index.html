@@ -293,7 +293,7 @@ const DIMS=[
  [1253,146,1253,394,'2.48m'],[1253,394,1253,694,'3.0m'],
  [612,0,612,69,'0.69m',{s:'r'}],[612,69,612,166.5,'0.975m',{s:'r'}],[612,166.5,612,226.5,'0.6m',{s:'r'}],
  [540,372,765,372,'2.25m'],[765,372,835,372,'0.7m'],
- [345,268,345,394,'1.26m',{s:'l',ty:362}],[403,322,528,322,'1.25m'],[391,334,391,394,'0.6m',{s:'r',ty:440}],[345,394,345,512,'1.18m',{s:'l'}],[826,476,826,821,'3.45m',{s:'l',ty:745}]
+ [345,268,345,394,'1.26m',{s:'l',ty:362}],[403,322,528,322,'1.25m',{lc:'#a8d1fa'}],[391,334,391,394,'0.6m',{s:'r',ty:440,lc:'#a8d1fa'}],[345,394,345,512,'1.18m',{s:'l'}],[826,476,826,821,'3.45m',{s:'l',ty:745}]
 ];
 const CATS={bed:'#a9c7e4',sofa:'#cdb7ea',table:'#ebc79f',store:'#bddbb3',app:'#f3bab4',etc:'#e7e1a6'};
 const PRESETS=[
@@ -330,7 +330,8 @@ function ppc(){return Math.min(svg.clientWidth/vb.w,svg.clientHeight/vb.h)||1}
 
 const DCOL=(()=>{const m=new Map(),inn=d=>d[0]>=0&&d[0]<=1198&&d[1]>=0&&d[1]<=835,L=DIMS.filter(inn),ends=d=>[[d[0],d[1]],[d[2],d[3]]],vt=d=>d[0]===d[2],touch=(a,b)=>vt(a)===vt(b)&&(vt(a)?a[0]===b[0]:a[1]===b[1])&&ends(a).some(p=>ends(b).some(q=>p[0]===q[0]&&p[1]===q[1])),seen=new Set();for(const d of L){if(seen.has(d))continue;const g=[d];seen.add(d);for(let i=0;i<g.length;i++)for(const e of L)if(!seen.has(e)&&touch(g[i],e)){seen.add(e);g.push(e)}const v=vt(g[0]);g.sort((a,b)=>v?Math.min(a[1],a[3])-Math.min(b[1],b[3]):Math.min(a[0],a[2])-Math.min(b[0],b[2]));g.forEach((e,i)=>m.set(e,['#6b9fd6','#e3976a','#6db487'][i%3]))}return m})();
 function rectEl(r,cls,extra=''){return`<rect x="${r[0]}" y="${r[1]}" width="${r[2]-r[0]}" height="${r[3]-r[1]}" ${cls} ${extra}/>`}
-function draw(){
+function btnUI(){const g=i=>document.getElementById(i),e=!items().length,cb=g('clear'),ub=g('undo');if(cb){cb.style.display=e?'none':'';if(e)g('confirm')?.classList.remove('show')}if(ub)ub.style.display=hist.length?'':'none';if(g('zout'))g('zout').disabled=vb.w>=baseW-.5;if(g('zin'))g('zin').disabled=vb.w<=140.5;if(g('copy'))g('copy').disabled=e;if(g('load'))g('load').disabled=!g('paste')?.value.trim();if(g('cAdd'))g('cAdd').disabled=!(g('cName')?.value.trim()&&+g('cW')?.value&&+g('cD')?.value)}
+function draw(){btnUI();
  const k=ppc(),fs=12/k,lw=1/k;
  const FL={w:'#ead9bb',t:'#d6dadd',s:'#dcd7cf',f:'#8b8e92'};
  let h=`<defs><pattern id="wd" width="40" height="12" patternUnits="userSpaceOnUse"><rect width="40" height="12" fill="#ead9bb"/><line x1="0" y1="11.5" x2="40" y2="11.5" stroke="#d9c49f" stroke-width="1"/></pattern><pattern id="tl" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#d6dadd"/><path d="M30 0V30H0" fill="none" stroke="#c2c7cb" stroke-width="1"/></pattern></defs>`;
@@ -346,14 +347,14 @@ function draw(){
   h+=`<text x="${cx}" y="${cy}" font-size="${fs*1.05}" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="${dark?'#fff':'#4a3f30'}" opacity=".85" pointer-events="none">${rm.lb?rm.lb.map((t,i)=>`<tspan x="${cx}" dy="${i?1.2:-.6*(rm.lb.length-1)}em">${t}</tspan>`).join(''):rm.name}</text>`}
  let dimIn='';
  if(st.dims){const inn=d=>d[0]>=0&&d[0]<=1198&&d[1]>=0&&d[1]<=835;
-  for(const grp of[0,1]){const o=h;h=`<g stroke="${grp?'#8b9693':'#1f5a4c'}" stroke-width="${lw*(grp?.75:1.1)}" fill="#1f5a4c" font-size="${fs}" font-weight="${grp?400:700}" pointer-events="none">`;
-  for(const D of DIMS.filter(d=>inn(d)===!!grp)){const[x1,y1,x2,y2,l,op]=D,C=grp?DCOL.get(D):null;const hz=y1===y2,t=6/k;
+  for(const grp of[0,1]){const o=h;h=`<g stroke="${grp?'#8b9693':'#1f5a4c'}" stroke-width="${lw*(grp?.75:1.1)}" fill="#1f5a4c" font-size="${fs}" font-weight="${grp?600:700}" pointer-events="none">`;
+  for(const D of DIMS.filter(d=>inn(d)===!!grp)){const[x1,y1,x2,y2,l,op]=D,C=grp?DCOL.get(D):null,LC=op&&op.lc||C;const hz=y1===y2,t=6/k;
    const ea=`stroke-width="${lw*.8}" opacity=".7" stroke-dasharray="${4/k} ${3/k}"`;
    if(grp&&op&&op.e)op.e.forEach((A,i)=>{if(!A)return;const P=i?[x2,y2]:[x1,y1],dx=P[0]-A[0],dy=P[1]-A[1],L=Math.hypot(dx,dy)||1,o=5/k;h+=`<line x1="${A[0]}" y1="${A[1]}" x2="${P[0]+dx/L*o}" y2="${P[1]+dy/L*o}" ${ea}/>`});
    if(!grp)for(const[px,py]of[[x1,y1],[x2,y2]]){const w=ext(px,py,hz),g=4/k,o=5/k;if(w==null)continue;h+=hz?`<line x1="${px}" y1="${py<0?w-g:w+g}" x2="${px}" y2="${py<0?py-o:py+o}" ${ea}/>`:`<line x1="${px<0?w-g:w+g}" y1="${py}" x2="${px<0?px-o:px+o}" y2="${py}" ${ea}/>`}
-   if(grp){const q=7/k,tk=`stroke="${C||'#6f7b78'}" stroke-width="${lw*(C?1.3:1)}"`;h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${C?` stroke="${C}" stroke-width="${lw*1.3}"`:''}/>`;for(const[px,py]of[[x1,y1],[x2,y2]])h+=hz?`<line x1="${px}" y1="${py-q}" x2="${px}" y2="${py+q}" ${tk}/>`:`<line x1="${px-q}" y1="${py}" x2="${px+q}" y2="${py}" ${tk}/>`}else h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`+(hz?`<line x1="${x1}" y1="${y1-t}" x2="${x1}" y2="${y1+t}"/><line x1="${x2}" y1="${y2-t}" x2="${x2}" y2="${y2+t}"/>`:`<line x1="${x1-t}" y1="${y1}" x2="${x1+t}" y2="${y1}"/><line x1="${x2-t}" y1="${y2}" x2="${x2+t}" y2="${y2}"/>`);
+   if(grp){const q=7/k,tk=`stroke="${LC||'#6f7b78'}" stroke-width="${lw*(C?1.3:1)}"`;h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${C?` stroke="${LC}" stroke-width="${lw*1.3}"`:''}/>`;for(const[px,py]of[[x1,y1],[x2,y2]])h+=hz?`<line x1="${px}" y1="${py-q}" x2="${px}" y2="${py+q}" ${tk}/>`:`<line x1="${px-q}" y1="${py}" x2="${px+q}" y2="${py}" ${tk}/>`}else h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`+(hz?`<line x1="${x1}" y1="${y1-t}" x2="${x1}" y2="${y1+t}"/><line x1="${x2}" y1="${y2-t}" x2="${x2}" y2="${y2+t}"/>`:`<line x1="${x1-t}" y1="${y1}" x2="${x1+t}" y2="${y1}"/><line x1="${x2-t}" y1="${y2}" x2="${x2+t}" y2="${y2}"/>`);
    const tx=(x1+x2)/2,ty=(y1+y2)/2,an='middle';
-   h+=`<text x="${tx}" y="${ty}" stroke="#fff" stroke-width="${(grp?2.6:5)/k}" stroke-linejoin="round" paint-order="stroke" text-anchor="${an}" dominant-baseline="middle"${C?` fill="${C}" font-weight="600"`:''}>${fmtM(parseFloat(l))}</text>`}
+   h+=`<text x="${tx}" y="${ty}" stroke="#fff" stroke-width="${(grp?2.6:5)/k}" stroke-linejoin="round" paint-order="stroke" text-anchor="${an}" dominant-baseline="middle"${C?` fill="${C}"`:''}>${fmtM(parseFloat(l))}</text>`}
   h+=`</g>`;if(grp){dimIn=h;h=o}else h=o+h}}
  h+=dimIn;
  for(const f of items()){const[a,b,c,d]=fp(f),s=f.id===sel,bad=hitsWall(f)||overl(f);
@@ -449,7 +450,7 @@ function center(){return{x:sn(vb.x+vb.w/2),y:sn(vb.y+vb.h/2)}}
 function add(n,w,d,c){push();let{x,y}=center();if(!roomAt(x,y)){x=668;y=600}const f={id:nid(),n,w:+w,d:+d,c,x,y,r:0};items().push(f);sel=f.id;$('status').textContent=`${n}을(를) 놓았어요.`;render()}
 $('presets').innerHTML=PRESETS.map(([g,a])=>`<div class="cat">${g}</div><div class="chips">`+a.map(([n,w,d,c],i)=>`<button data-p="${esc(n)}|${w}|${d}|${c}"><b>${n}</b><small>${w}×${d}</small></button>`).join('')+`</div>`).join('');
 $('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const[n,w,d,c]=b.dataset.p.split('|');add(n,w,d,c)});
-$('cAdd').onclick=()=>{const m=$('cMsg'),n=$('cName').value.trim(),w=+$('cW').value,d=+$('cD').value;let e='';if(!n)e='가구 이름을 적어 주세요.';else if(!w||!d)e='가로·세로 크기를 cm로 적어 주세요.';else if(w<5||d<5||w>800||d>800)e='크기는 5~800cm 사이로 적어 주세요.';m.textContent=e;m.hidden=!e;if(e)return;add(n.slice(0,30),w,d,'etc');$('cName').value='';$('cW').value='';$('cD').value=''};
+$('cAdd').onclick=()=>{const m=$('cMsg'),n=$('cName').value.trim(),w=+$('cW').value,d=+$('cD').value;let e='';if(!n)e='가구 이름을 적어 주세요.';else if(!w||!d)e='가로·세로 크기를 cm로 적어 주세요.';else if(w<5||d<5||w>800||d>800)e='크기는 5~800cm 사이로 적어 주세요.';m.textContent=e;m.hidden=!e;if(e)return;add(n.slice(0,30),w,d,'etc');$('cName').value='';$('cW').value='';$('cD').value='';btnUI()};
 const cur=()=>items().find(x=>x.id===sel);
 const mv=(dx,dy)=>{const f=cur();if(!f)return;push();const s=st.snap?5:1;f.x+=dx*s;f.y+=dy*s;render()};
 $('nu').onclick=()=>mv(0,-1);$('nd').onclick=()=>mv(0,1);$('nl').onclick=()=>mv(-1,0);$('nr').onclick=()=>mv(1,0);
@@ -459,6 +460,7 @@ $('del').onclick=()=>{const L=items(),i=L.findIndex(x=>x.id===sel);if(i<0)return
 $('fName').addEventListener('input',e=>{const f=cur();if(!f)return;f.n=e.target.value.slice(0,30);render()});
 for(const k of['fW','fD'])$(k).addEventListener('change',e=>{const f=cur();if(!f)return;const v=Math.round(+e.target.value);if(!(v>=5&&v<=800)){panel();return}push();f[k==='fW'?'w':'d']=v;render()});
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-sel]');if(!b)return;sel=b.dataset.sel;const f=cur();if(f){const k=Math.min(vb.w,700);if(f.x<vb.x||f.x>vb.x+vb.w||f.y<vb.y||f.y>vb.y+vb.h){vb.x=f.x-vb.w/2;vb.y=f.y-vb.h/2}}render()});
+for(const i of['paste','cName','cW','cD'])document.getElementById(i)?.addEventListener('input',btnUI);
 $('undo').onclick=()=>{const s=hist.pop();if(!s)return;st.layouts[st.slot]=JSON.parse(s);sel=null;render()};
 $('snap').onclick=()=>{st.snap=!st.snap;render()};
 $('dims').onclick=()=>{st.dims=!st.dims;render()};
