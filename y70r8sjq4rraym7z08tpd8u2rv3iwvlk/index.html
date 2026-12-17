@@ -37,8 +37,9 @@ main{display:grid;gap:12px;padding:12px;max-width:1400px;margin:0 auto}
 #stage{display:flex;flex-direction:column;height:calc(100vh - var(--hh,72px) - 20px);height:calc(100svh - var(--hh,72px) - 20px);min-height:440px}
 #stage>.top{flex:none}
 .planwrap{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
-#status{flex:none}
-#selwrap{flex:none;position:relative;min-height:var(--selh,0px);border-top:1px solid var(--line);background:var(--panel)}
+#status{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);pointer-events:none;width:auto}
+#status:empty{display:none}
+#selwrap{flex:none}
 #svg{display:block;width:100%;flex:1 1 auto;height:auto;min-height:240px;touch-action:none;background:var(--plan);user-select:none;-webkit-user-select:none;cursor:grab}
 @media(min-width:980px){#stage{height:calc(100vh - var(--hh,72px) - 32px);height:calc(100svh - var(--hh,72px) - 32px)}}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -57,6 +58,7 @@ label{font-size:12.5px;color:var(--mut);display:grid;gap:4px;font-weight:500}
 h2{font-size:16px;font-weight:700;margin:0 0 12px;letter-spacing:-.02em}
 .planwrap{position:relative;border-top:1px solid var(--line)}
 #status{display:flex;align-items:flex-start;gap:6px;margin:0;font-size:12.5px;color:var(--mut);min-height:2.6em;padding:8px 14px;line-height:1.5;background:var(--panel);border-top:1px solid var(--line)}
+#status:empty::before{display:none}
 #status::before{content:"i";flex:none;width:16px;height:16px;margin-top:1px;border-radius:50%;background:var(--soft);color:var(--mut);font:700 11px/16px Georgia,serif;text-align:center}
 .grid3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -96,7 +98,7 @@ textarea{width:100%;min-height:84px;margin-top:8px;font:13px/1.45 ui-monospace,m
 #zpct{min-width:54px;font-size:13px;font-variant-numeric:tabular-nums;color:var(--mut)}
 .spacer{flex:1}
 .bar>button.sm{min-height:42px}
-#selbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;background:var(--panel);position:relative;z-index:1}
+#selbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border-top:1px solid var(--line);background:var(--panel)}
 #selbar[hidden]{display:none}
 #selName{font-weight:700;font-size:15px;flex:1 1 100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #selbar .ar{width:44px;padding:0;font-size:18px;background:var(--soft);border-color:transparent}
@@ -128,11 +130,14 @@ textarea{width:100%;min-height:84px;margin-top:8px;font:13px/1.45 ui-monospace,m
 <button id="snap" class="sm on" aria-pressed="true" title="끌 때 다른 가구·벽에 줄 맞춤">자석</button>
 <button id="dims" class="sm on" aria-pressed="true">치수</button>
 <button id="undo" class="sm" aria-label="되돌리기">↶ 되돌리기</button>
+<button id="clear" class="sm dan">모두 지우기</button>
+<button id="gSave" class="pri sm">저장</button>
 </div>
+<div id="confirm"><span class="warn">이 배치안의 가구를 모두 지울까요?</span><button id="clearYes" class="sm dan">지우기</button><button id="clearNo" class="sm">취소</button></div>
 </div>
 <div class="planwrap">
 <svg id="svg" xmlns="http://www.w3.org/2000/svg" aria-label="평면도"></svg>
-<div id="status">가구를 누르면 고를 수 있고, 벽까지 남는 거리가 보여요.</div>
+<div id="status"></div>
 </div>
 <div id="selwrap"><div id="selbar" hidden>
 <span id="selName"></span>
@@ -146,8 +151,8 @@ textarea{width:100%;min-height:84px;margin-top:8px;font:13px/1.45 ui-monospace,m
 <aside id="side">
 <section class="card" id="share">
 <h2>온라인 저장</h2>
-<p class="note" style="margin:0 0 10px">어느 기기에서 열어도 마지막으로 저장한 배치가 보여요. 저장을 누르면 배치안 A·B·C가 모두 올라가요.</p>
-<div class="row"><button id="gSave" class="pri sm">저장</button><button id="gLoad" class="sm">저장한 배치 불러오기</button></div>
+<p class="note" style="margin:0 0 10px">어느 기기에서 열어도 마지막으로 저장한 배치가 보여요. 도면 위 저장 버튼을 누르면 배치안 A·B·C가 모두 올라가요.</p>
+<div class="row"><button id="gLoad" class="sm">저장한 배치 불러오기</button></div>
 <p id="gLast" class="note" style="margin:8px 0 0;font-weight:600">마지막 저장: 확인하는 중이에요</p>
 <p id="gMsg" class="note"></p>
 <div id="gKeyBox" class="box" hidden>
@@ -221,8 +226,7 @@ textarea{width:100%;min-height:84px;margin-top:8px;font:13px/1.45 ui-monospace,m
 
 <section class="card">
 <div class="row" style="justify-content:space-between"><h2 style="margin:0">배치된 가구 <span id="cnt"></span></h2>
-<div class="row"><button id="ssave" class="sm">이 기기에 저장</button><button id="sload" class="sm">이 기기 저장 불러오기</button><button id="clear" class="sm dan">모두 지우기</button></div></div>
-<div id="confirm" style="margin-top:8px"><span class="warn">이 배치안의 가구를 모두 지울까요?</span><button id="clearYes" class="sm dan">지우기</button><button id="clearNo" class="sm">취소</button></div>
+<div class="row"><button id="ssave" class="sm">이 기기에 저장</button><button id="sload" class="sm">이 기기 저장 불러오기</button></div></div>
 <ul id="list" style="margin-top:8px"></ul>
 </section>
 
@@ -322,10 +326,11 @@ function hitsWall(f){const[a,b,c,d]=fp(f),e=1;for(let i=0;i<=4;i++)for(let j=0;j
 function overl(f){const A=fp(f);return items().some(g=>{if(g===f)return false;const B=fp(g);return A[0]<B[2]-.5&&A[2]>B[0]+.5&&A[1]<B[3]-.5&&A[3]>B[1]+.5})}
 function ppc(){return Math.min(svg.clientWidth/vb.w,svg.clientHeight/vb.h)||1}
 
+const SEAMS=(()=>{const o=[];for(let i=0;i<ROOMS.length;i++)for(let j=i+1;j<ROOMS.length;j++)for(const p of ROOMS[i].r)for(const q of ROOMS[j].r){for(const[a,b]of[[p[3],q[1]],[p[1],q[3]]])if(a===b){const lo=Math.max(p[0],q[0]),hi=Math.min(p[2],q[2]);if(hi>lo)o.push([lo,a,hi,a])}for(const[a,b]of[[p[2],q[0]],[p[0],q[2]]])if(a===b){const lo=Math.max(p[1],q[1]),hi=Math.min(p[3],q[3]);if(hi>lo)o.push([a,lo,a,hi])}}return o})();
 function rectEl(r,cls,extra=''){return`<rect x="${r[0]}" y="${r[1]}" width="${r[2]-r[0]}" height="${r[3]-r[1]}" ${cls} ${extra}/>`}
 function draw(){
  const k=ppc(),fs=12/k,lw=1/k;
- const FL={w:'#ead9bb',t:'#d6dadd',s:'#dcd7cf',f:'#8b8e92'};
+ const FL={w:'#ead9bb',t:'#d6dadd',s:'#cdc6ba',f:'#8b8e92'};
  let h=`<defs><pattern id="wd" width="40" height="12" patternUnits="userSpaceOnUse"><rect width="40" height="12" fill="#ead9bb"/><line x1="0" y1="11.5" x2="40" y2="11.5" stroke="#d9c49f" stroke-width="1"/></pattern><pattern id="tl" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#d6dadd"/><path d="M30 0V30H0" fill="none" stroke="#c2c7cb" stroke-width="1"/></pattern></defs>`;
  h+=`<g fill="#2d2f33">`;for(const r of[...ROOMS.flatMap(rm=>rm.r),...SOLID])h+=rectEl([r[0]-T,r[1]-T,r[2]+T,r[3]+T],'');h+=`</g>`;
  for(const rm of ROOMS){const f=rm.t==='w'?'url(#wd)':rm.t==='t'?'url(#tl)':FL[rm.t];for(const r of rm.r)h+=rectEl(r,`fill="${f}"`,`data-room="${rm.id}"`)}
@@ -335,13 +340,14 @@ function draw(){
  h+=rectEl(FRONT,'fill="#f6f3ec"');
  for(const w of WINS)h+=rectEl(w,'fill="#bfe0f2" stroke="#6aa9cc"',`stroke-width="${lw}"`);
  for(const x of FIX){h+=rectEl(x.r,'fill="#f7f5f0" stroke="#a9a59c"',`stroke-width="${lw}"`);if(x.sp)h+=`<line x1="${x.r[0]}" y1="${x.sp}" x2="${x.r[2]}" y2="${x.sp}" stroke="#a9a59c" stroke-width="${lw}"/>`;if(x.t){const q=x.tr||x.r,cx=(q[0]+q[2])/2,cy=(q[1]+q[3])/2,fz=Math.min(fs,(q[2]-q[0])*.85/x.t.length,(q[3]-q[1])/1.6);h+=`<text x="${cx}" y="${cy}" dy=".35em" font-size="${fz}" fill="#3d454d" text-anchor="middle" pointer-events="none">${x.t}</text>`}}
+ for(const[x1,y1,x2,y2]of SEAMS)h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#6f5f47" stroke-width="${lw*1.6}" stroke-dasharray="${8/k} ${5/k}" stroke-linecap="round" pointer-events="none"/>`;
  for(const rm of ROOMS){if(rm.nl)continue;const r=rm.r[rm.lr??0],cx=(r[0]+r[2])/2,cy=(r[1]+r[3])/2;const dark=rm.t==='f';
   h+=`<text x="${cx}" y="${cy}" font-size="${fs*1.05}" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="${dark?'#fff':'#4a3f30'}" opacity=".85" pointer-events="none">${rm.name}</text>`}
  let dimIn='';
  if(st.dims){const inn=d=>d[0]>=0&&d[0]<=1198&&d[1]>=0&&d[1]<=835;
-  for(const grp of[0,1]){const o=h;h=`<g stroke="${grp?'#8b9693':'#1f5a4c'}" stroke-width="${lw*(grp?.75:1.1)}" fill="#1f5a4c" font-size="${fs}" font-weight="${grp?400:700}" pointer-events="none">`;
+  for(const grp of[0,1]){const o=h;h=`<g stroke="${grp?'#566663':'#1f5a4c'}" stroke-width="${lw*(grp?1:1.1)}" fill="#1f5a4c" font-size="${fs}" font-weight="${grp?600:700}" pointer-events="none">`;
   for(const[x1,y1,x2,y2,l,op]of DIMS.filter(d=>inn(d)===!!grp)){const hz=y1===y2,t=6/k;
-   const ea=`stroke-width="${lw*.8}" opacity=".7" stroke-dasharray="${4/k} ${3/k}"`;
+   const ea=`stroke-width="${lw*.8}" opacity="${grp?.95:.7}" stroke-dasharray="${4/k} ${3/k}"`;
    if(grp&&op&&op.e)op.e.forEach((A,i)=>{if(!A)return;const P=i?[x2,y2]:[x1,y1],dx=P[0]-A[0],dy=P[1]-A[1],L=Math.hypot(dx,dy)||1,o=5/k;h+=`<line x1="${A[0]}" y1="${A[1]}" x2="${P[0]+dx/L*o}" y2="${P[1]+dy/L*o}" ${ea}/>`});
    if(!grp)for(const[px,py]of[[x1,y1],[x2,y2]]){const w=ext(px,py,hz),g=4/k,o=5/k;if(w==null)continue;h+=hz?`<line x1="${px}" y1="${py<0?w-g:w+g}" x2="${px}" y2="${py<0?py-o:py+o}" ${ea}/>`:`<line x1="${px<0?w-g:w+g}" y1="${py}" x2="${px<0?px-o:px+o}" y2="${py}" ${ea}/>`}
    h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`+(hz?`<line x1="${x1}" y1="${y1-t}" x2="${x1}" y2="${y1+t}"/><line x1="${x2}" y1="${y2-t}" x2="${x2}" y2="${y2+t}"/>`:`<line x1="${x1-t}" y1="${y1}" x2="${x1+t}" y2="${y1}"/><line x1="${x2-t}" y1="${y2}" x2="${x2+t}" y2="${y2}"/>`);
@@ -430,7 +436,7 @@ function up(e){
  if(pinch){if(ptrs.size<2){pinch=null;if(atFull())home()}drag=null;return}
  if(!drag)return;
  if(drag.pan&&drag.moved&&atFull())home();
- if(drag.pan&&!drag.moved){const p=toSvg(e.clientX,e.clientY),ra=roomAt(p.x,p.y);sel=null;$('status').textContent=ra?`${ra.rm.name} · 이 부분 ${N(ra.r[2]-ra.r[0])}×${M(ra.r[3]-ra.r[1])}`:'가구를 고르면 벽까지 남는 거리가 보여요.';render()}
+ if(drag.pan&&!drag.moved){const p=toSvg(e.clientX,e.clientY),ra=roomAt(p.x,p.y);sel=null;$('status').textContent=ra?`${ra.rm.name} · 이 부분 ${N(ra.r[2]-ra.r[0])}×${M(ra.r[3]-ra.r[1])}`:'';render()}
  else if(drag.f&&!drag.moved){const now=Date.now();if(lastTap.id===drag.f.id&&now-lastTap.t<400){lastTap={id:null,t:0};drag=null;$('rot').onclick();return}lastTap={id:drag.f.id,t:now}}
  else if(drag.f&&drag.moved){lastTap={id:null,t:0};hist.push(drag.start);const f=drag.f;$('status').textContent=hitsWall(f)?`${f.n}: 벽이나 방 밖에 걸려 있어요`:overl(f)?`${f.n}: 다른 가구와 겹쳐요`:`${f.n} 놓았어요`;render()}
  drag=null;
@@ -439,7 +445,7 @@ svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
 svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY<0?1.15:1/1.15)},{passive:false});
 
 function center(){return{x:sn(vb.x+vb.w/2),y:sn(vb.y+vb.h/2)}}
-function add(n,w,d,c){push();let{x,y}=center();if(!roomAt(x,y)){x=668;y=600}const f={id:nid(),n,w:+w,d:+d,c,x,y,r:0};items().push(f);sel=f.id;$('status').textContent=`${n}을(를) 놓았어요. 끌어서 옮겨 보세요.`;render()}
+function add(n,w,d,c){push();let{x,y}=center();if(!roomAt(x,y)){x=668;y=600}const f={id:nid(),n,w:+w,d:+d,c,x,y,r:0};items().push(f);sel=f.id;$('status').textContent=`${n}을(를) 놓았어요.`;render()}
 $('presets').innerHTML=PRESETS.map(([g,a])=>`<div class="cat">${g}</div><div class="chips">`+a.map(([n,w,d,c],i)=>`<button data-p="${esc(n)}|${w}|${d}|${c}"><b>${n}</b><small>${w}×${d}</small></button>`).join('')+`</div>`).join('');
 $('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const[n,w,d,c]=b.dataset.p.split('|');add(n,w,d,c)});
 $('cAdd').onclick=()=>{const m=$('cMsg'),n=$('cName').value.trim(),w=+$('cW').value,d=+$('cD').value;let e='';if(!n)e='가구 이름을 적어 주세요.';else if(!w||!d)e='가로·세로 크기를 cm로 적어 주세요.';else if(w<5||d<5||w>800||d>800)e='크기는 5~800cm 사이로 적어 주세요.';m.textContent=e;m.hidden=!e;if(e)return;add(n.slice(0,30),w,d,'etc');$('cName').value='';$('cW').value='';$('cD').value=''};
@@ -471,8 +477,8 @@ $('copy').onclick=()=>{const t=JSON.stringify({v:1,items:items()});$('paste').va
 $('load').onclick=()=>{try{const o=JSON.parse($('paste').value);const L=(o.items||o).filter(f=>f&&isFinite(f.x)&&isFinite(f.y)&&isFinite(f.w)&&isFinite(f.d)).map(f=>({id:nid(),n:String(f.n||'가구').slice(0,30),w:+f.w,d:+f.d,c:CATS[f.c]?f.c:'etc',x:+f.x,y:+f.y,r:[0,90,180,270].includes(+f.r)?+f.r:0}));push();st.layouts[st.slot]=L;sel=null;$('copyMsg').textContent=`${L.length}개를 불러왔어요.`;render()}catch(err){$('copyMsg').textContent='배치 글을 읽지 못했어요.'}};
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;const f=cur();if(!f)return;const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(m){e.preventDefault();mv(...m)}else if(e.key==='r'||e.key==='R'){$('rot').click()}else if(e.key==='Delete'||e.key==='Backspace'){$('del').click()}});
 new ResizeObserver(()=>draw()).observe(svg);
-function fitStage(){const de=document.documentElement,hd=document.querySelector('header');if(hd)de.style.setProperty('--hh',hd.offsetHeight+'px');const b=$('selbar'),n=$('selName');if(!b.hidden)return;const t=n.textContent;n.textContent='가구 · 000×000cm';b.style.visibility='hidden';b.hidden=false;const h=b.offsetHeight;b.hidden=true;b.style.visibility='';n.textContent=t;if(h)de.style.setProperty('--selh',h+'px')}
-fitStage();addEventListener('resize',fitStage);new ResizeObserver(()=>fitStage()).observe(document.querySelector('header'));
+function fitStage(){const hd=document.querySelector('header');if(hd)document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px')}
+fitStage();addEventListener('resize',fitStage);{const S=$('status');let tm=0;new MutationObserver(()=>{clearTimeout(tm);const t=S.textContent;if(t)tm=setTimeout(()=>{if(S.textContent===t&&!drag)S.textContent=''},4000)}).observe(S,{childList:true,characterData:true,subtree:true})}new ResizeObserver(()=>fitStage()).observe(document.querySelector('header'));
 
 // one-time: put a 48x48 chair against the middle of the desk's left side (alpha room wall at x=283)
 function addChair(L){if(L.some(f=>f.n==='의자'))return;const k=L.find(f=>f.n==='책상');if(!k)return;let[l,t,,b]=fp(k);if(k.x>283&&k.x<483&&k.y>527&&k.y<821&&l-48<283){k.x+=283-(l-48);l=283+48}L.push({id:nid(),n:'의자',w:48,d:48,c:'table',x:l-24,y:(t+b)/2,r:0})}
@@ -481,7 +487,7 @@ function addChair(L){if(L.some(f=>f.n==='의자'))return;const k=L.find(f=>f.n==
 const G_API='https://api.github.com/repos/junsy7/zykbs8u8zfyt/contents/y70r8sjq4rraym7z08tpd8u2rv3iwvlk/layout.json',G_KEY='home-planner-my-gkey';
 const gKey=()=>{try{return localStorage.getItem(G_KEY)||''}catch(e){return''}};
 let memTok='';const G_LOCK='https://api.github.com/repos/junsy7/zykbs8u8zfyt/contents/y70r8sjq4rraym7z08tpd8u2rv3iwvlk/key.json';const tok=()=>memTok||gKey();
-const gMsg=t=>{$('gMsg').textContent=t};
+const gMsg=t=>{$('gMsg').textContent=t;$('status').textContent=t};
 const clean=L=>(Array.isArray(L)?L:[]).filter(f=>f&&isFinite(f.x)&&isFinite(f.y)&&isFinite(f.w)&&isFinite(f.d)).map(f=>({n:String(f.n||'가구').slice(0,30),w:+f.w,d:+f.d,c:CATS[f.c]?f.c:'etc',x:+f.x,y:+f.y,r:[0,90,180,270].includes(+f.r)?+f.r:0}));
 const gSig=()=>JSON.stringify(['A','B','C'].map(k=>clean(st.layouts[k])));
 function gKeyUI(){$('gKeyRow').hidden=!(gKey()||memTok)}
@@ -509,7 +515,7 @@ async function gPull(manual){
 }
 async function gPush(force){
  const k=tok();if(!k){let L=null;try{L=await lockGet()}catch(e){gMsg('비밀번호 정보를 읽지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.');return}
-  if(L&&L.d){$('gPwBox').hidden=false;$('gPw').focus();gMsg('비밀번호를 넣어 주세요.')}else{gMsg('아직 비밀번호 세팅이 안 돼 있어요. 아래 "비밀번호 세팅"에서 토큰과 비밀번호를 먼저 넣어 주세요.');$('gSetup').open=true}return}
+  if(L&&L.d){$('gPwBox').hidden=false;$('gPwBox').scrollIntoView({block:'center',behavior:'smooth'});$('gPw').focus({preventScroll:true});gMsg('비밀번호를 넣어 주세요.')}else{gMsg('아직 비밀번호 세팅이 안 돼 있어요. 아래 "비밀번호 세팅"에서 토큰과 비밀번호를 먼저 넣어 주세요.');$('gSetup').open=true;$('gSetup').scrollIntoView({block:'center',behavior:'smooth'})}return}
  $('gSave').disabled=true;gMsg('저장하는 중이에요...');
  try{
   let g;try{g=await gGet()}catch(e){g=null;if(e&&e.st)throw e;throw{net:1}}
@@ -523,7 +529,7 @@ async function gPush(force){
  }catch(e){
   const c=e&&e.st;
   if(c===401&&memTok){memTok='';gKeyUI();gMsg('잠가 둔 토큰의 기한이 끝났거나 지워졌어요. GitHub에서 새 토큰을 만들어 아래 "토큰으로 다시 세팅"에서 새 토큰으로 세팅해 주세요.');sFreshOpen()}
-  else if(c===401){try{localStorage.removeItem(G_KEY)}catch(_){}gKeyUI();$('gKeyBox').hidden=false;gMsg('토큰이 맞지 않거나 기한이 끝났어요. 새 토큰을 넣어 주세요.')}
+  else if(c===401){try{localStorage.removeItem(G_KEY)}catch(_){}gKeyUI();$('gKeyBox').hidden=false;$('gKeyBox').scrollIntoView({block:'center',behavior:'smooth'});gMsg('토큰이 맞지 않거나 기한이 끝났어요. 새 토큰을 넣어 주세요.')}
   else if(c===403||c===404)gMsg('이 토큰으로는 저장할 수 없어요. 토큰에 이 저장소(zykbs8u8zfyt) 권한이 없어요. GitHub 토큰 설정에서 이 저장소를 추가하거나, 아래 "토큰으로 다시 세팅"에서 새 토큰으로 세팅해 주세요.');
   else if(c===409||c===422)gAsk('그사이 먼저 저장된 배치가 있어요.',[['최신 배치 불러오기','pri',()=>gPull(true)],['다시 저장','',()=>gPush(false)]]);
   else if(e&&e.net||e instanceof TypeError)gMsg('저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.');
