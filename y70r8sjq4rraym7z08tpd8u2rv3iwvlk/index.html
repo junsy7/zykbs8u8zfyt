@@ -117,7 +117,7 @@ textarea{width:100%;min-height:84px;margin-top:8px;font:13px/1.45 ui-monospace,m
 .planwrap{background:var(--plan)}#selwrap,#selwrap #selbar,#selwrap #selbar[hidden]{background:var(--plan)!important;border:0!important;box-shadow:none!important}
 @media(max-width:599px){#selwrap #selbar{flex-wrap:wrap;gap:6px;padding:6px 8px;justify-content:space-between}#selName{display:none}#selbar button{min-height:40px;padding:0 10px;font-size:14px}#selbar .ar{width:36px;padding:0;font-size:16px}#selbar .rot{min-width:0;min-height:40px;font-size:15px;padding:0 10px;flex:1 1 auto}}
 </style>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261217104016">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261217133917">
 </head>
 <body>
 <header>
@@ -250,7 +250,7 @@ textarea{width:100%;min-height:84px;margin-top:8px;font:13px/1.45 ui-monospace,m
 <ul style="padding-left:18px;margin:0">
 <li>방 크기는 사진에 적어 주신 숫자 그대로예요. 도면 숫자는 모두 m로 적었어요 (4자리 mm 값은 m로 바꿔 적음, 예: 2250mm → 2.25m). 벽 두께는 0.15m로 그렸어요.</li>
 <li>침실2 2.7×2.94m, 알파룸 2.0m, 거실 3.5m, 침실1 3.4×3.0m, 욕실1 1.5×2.1m, 현관 2.0×1.26m, 다용도실 1.95m, 주방 2.45m, 욕실2 1.5m, 드레스룸 1.7m, 드레스+파우더 2.48m.</li>
-<li>주방: 위 상판 0.69m, 통로 0.975m, 아래 상판 0.6m, 팬트리 벽에서 2.25m + 오른쪽 벽면장 0.7m. 현관 아래 복도 1.18m. 거실 오른쪽 벽 3.45m (글씨가 흐려 3.45로 읽었어요). 팬트리 1.25×0.6m.</li>
+<li>주방: 위 상판(싱크대) 0.65m, 통로 0.975m, 아래 상판 0.6m, 팬트리 벽에서 2.25m + 오른쪽 벽면장 0.7m. 현관 아래 복도 1.18m. 거실 오른쪽 벽 3.45m (글씨가 흐려 3.45로 읽었어요). 팬트리 1.25×0.6m.</li>
 <li>적힌 값이 없어 사진 비율로 그린 곳: 발코니·하향식 피난구 깊이, 욕실2와 드레스룸의 세로, 다용도실 세로, 진한 회색 칸 두 곳(팬트리 위, 주방 오른쪽)의 크기.</li>
 <li>진한 회색 칸은 사진처럼 막힌 부분이에요. 방이 아니라서 가구를 놓을 수 없어요.</li>
 <li>실제 시공 오차가 있을 수 있으니 큰 가구는 사기 전에 한 번 더 재 보세요.</li>
@@ -285,9 +285,9 @@ const DOORS=[[150,445,165,505],[190,512,262,527],[390,512,478,527],[843,394,858,
 const FRONT=[215,253,300,268];
 const WINS=[[45,821,215,836],[310,821,440,836],[530,821,800,836],[430,-15,535,0],[660,-15,780,0],[1065,131,1160,146],[880,835,1010,850]];
 const FIX=[
- {n:'상판 0.69m',r:[590,0,835,69],t:'싱크대'},
- {n:'상판 0.6m',r:[540,166.5,700,226.5]},
- {n:'벽면장 0.7m',r:[765,69,835,394],v:1,sp:196.5,t:'냉장고',tr:[765,196.5,835,394]},
+ {n:'상판 0.65m',r:[590,0,835,65],t:'싱크대'},
+ {n:'상판 0.6m',r:[540,162.5,700,222.5]},
+ {n:'벽면장 0.7m',r:[765,65,835,394],v:1,sp:196.5,t:'냉장고',tr:[765,196.5,835,394]},
  {n:'신발장',r:[165,268,211,394],v:1}
 ];
 // dims: [x1,y1,x2,y2,label]
@@ -297,7 +297,7 @@ const DIMS=[
  [0,-55,150,-55,'1.5m'],[165,-55,365,-55,'2.0m'],
  [-55,302,-55,512,'2.1m'],[-55,527,-55,821,'2.94m'],
  [1253,146,1253,394,'2.48m'],[1253,394,1253,694,'3.0m'],
- [612,0,612,69,'0.69m',{s:'r'}],[612,69,612,166.5,'0.975m',{s:'r'}],[612,166.5,612,226.5,'0.6m',{s:'r'}],
+ [612,0,612,65,'0.65m',{s:'r'}],[612,65,612,162.5,'0.975m',{s:'r'}],[612,162.5,612,222.5,'0.6m',{s:'r'}],
  [540,372,765,372,'2.25m'],[765,372,835,372,'0.7m'],
  [345,268,345,394,'1.26m',{s:'l',ty:362}],[403,322,528,322,'1.25m',{lc:'#a8d1fa'}],[391,334,391,394,'0.6m',{s:'r',ty:440,lc:'#a8d1fa'}],[345,394,345,512,'1.18m',{s:'l'}],[826,476,826,821,'3.45m',{s:'l',ty:745}]
 ];
