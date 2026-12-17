@@ -433,7 +433,7 @@ svg.addEventListener('pointermove',e=>{
  const p=toSvg(e.clientX,e.clientY),f=drag.f;let nx=p.x-drag.ox,ny=p.y-drag.oy;
  if(st.snap){const a=align(f,nx,ny);nx=a.x;ny=a.y;guides=a.g}else{nx=Math.round(nx);ny=Math.round(ny);guides=[]}
  {const o={...f,x:nx,y:ny};clampF(o);nx=o.x;ny=o.y}
- if(nx!==f.x||ny!==f.y)drag.moved=true;f.x=nx;f.y=ny;draw();if(drag.moved)$('status').textContent=`${f.n} 옮기는 중`+(guides.length?' · 줄 맞춤':'')
+ if(nx!==f.x||ny!==f.y)drag.moved=true;f.x=nx;f.y=ny;draw()
 });
 function up(e){
  ptrs.delete(e.pointerId);guides=[];
@@ -442,14 +442,14 @@ function up(e){
  if(drag.pan&&drag.moved&&atFull())home();
  if(drag.pan&&!drag.moved){const p=toSvg(e.clientX,e.clientY),ra=roomAt(p.x,p.y);sel=null;$('status').textContent=ra?`${ra.rm.name} · 이 부분 ${N(ra.r[2]-ra.r[0])}×${M(ra.r[3]-ra.r[1])}`:'';render()}
  else if(drag.f&&!drag.moved){const now=Date.now();if(lastTap.id===drag.f.id&&now-lastTap.t<400){lastTap={id:null,t:0};drag=null;$('rot').onclick();return}lastTap={id:drag.f.id,t:now};drag=null;render()}
- else if(drag.f&&drag.moved){lastTap={id:null,t:0};hist.push(drag.start);const f=drag.f;$('status').textContent=hitsWall(f)?`${f.n}: 벽이나 방 밖에 걸려 있어요`:overl(f)?`${f.n}: 다른 가구와 겹쳐요`:`${f.n} 놓았어요`;render()}
+ else if(drag.f&&drag.moved){lastTap={id:null,t:0};hist.push(drag.start);const f=drag.f;$('status').textContent=hitsWall(f)?`${f.n}: 벽이나 방 밖에 걸려 있어요`:overl(f)?`${f.n}: 다른 가구와 겹쳐요`:'';render()}
  drag=null;
 }
 svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
 svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY<0?1.15:1/1.15)},{passive:false});
 
 function center(){return{x:sn(vb.x+vb.w/2),y:sn(vb.y+vb.h/2)}}
-function add(n,w,d,c){push();let{x,y}=center();if(!roomAt(x,y)){x=668;y=600}const f={id:nid(),n,w:+w,d:+d,c,x,y,r:0};items().push(f);sel=f.id;$('status').textContent=`${n}을(를) 놓았어요.`;render()}
+function add(n,w,d,c){push();let{x,y}=center();if(!roomAt(x,y)){x=668;y=600}const f={id:nid(),n,w:+w,d:+d,c,x,y,r:0};items().push(f);sel=f.id;$('status').textContent='';render()}
 $('presets').innerHTML=PRESETS.map(([g,a])=>`<div class="cat">${g}</div><div class="chips">`+a.map(([n,w,d,c],i)=>`<button data-p="${esc(n)}|${w}|${d}|${c}"><b>${n}</b><small>${w}×${d}</small></button>`).join('')+`</div>`).join('');
 $('presets').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const[n,w,d,c]=b.dataset.p.split('|');add(n,w,d,c)});
 $('cAdd').onclick=()=>{const m=$('cMsg'),n=$('cName').value.trim(),w=+$('cW').value,d=+$('cD').value;let e='';if(!n)e='가구 이름을 적어 주세요.';else if(!w||!d)e='가로·세로 크기를 cm로 적어 주세요.';else if(w<5||d<5||w>800||d>800)e='크기는 5~800cm 사이로 적어 주세요.';m.textContent=e;m.hidden=!e;if(e)return;add(n.slice(0,30),w,d,'etc');$('cName').value='';$('cW').value='';$('cD').value='';btnUI()};
