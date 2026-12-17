@@ -326,11 +326,10 @@ function hitsWall(f){const[a,b,c,d]=fp(f),e=1;for(let i=0;i<=4;i++)for(let j=0;j
 function overl(f){const A=fp(f);return items().some(g=>{if(g===f)return false;const B=fp(g);return A[0]<B[2]-.5&&A[2]>B[0]+.5&&A[1]<B[3]-.5&&A[3]>B[1]+.5})}
 function ppc(){return Math.min(svg.clientWidth/vb.w,svg.clientHeight/vb.h)||1}
 
-const SEAMS=(()=>{const o=[];for(let i=0;i<ROOMS.length;i++)for(let j=i+1;j<ROOMS.length;j++)for(const p of ROOMS[i].r)for(const q of ROOMS[j].r){for(const[a,b]of[[p[3],q[1]],[p[1],q[3]]])if(a===b){const lo=Math.max(p[0],q[0]),hi=Math.min(p[2],q[2]);if(hi>lo)o.push([lo,a,hi,a])}for(const[a,b]of[[p[2],q[0]],[p[0],q[2]]])if(a===b){const lo=Math.max(p[1],q[1]),hi=Math.min(p[3],q[3]);if(hi>lo)o.push([a,lo,a,hi])}}return o})();
 function rectEl(r,cls,extra=''){return`<rect x="${r[0]}" y="${r[1]}" width="${r[2]-r[0]}" height="${r[3]-r[1]}" ${cls} ${extra}/>`}
 function draw(){
  const k=ppc(),fs=12/k,lw=1/k;
- const FL={w:'#ead9bb',t:'#d6dadd',s:'#cdc6ba',f:'#8b8e92'};
+ const FL={w:'#ead9bb',t:'#d6dadd',s:'#dcd7cf',f:'#8b8e92'};
  let h=`<defs><pattern id="wd" width="40" height="12" patternUnits="userSpaceOnUse"><rect width="40" height="12" fill="#ead9bb"/><line x1="0" y1="11.5" x2="40" y2="11.5" stroke="#d9c49f" stroke-width="1"/></pattern><pattern id="tl" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#d6dadd"/><path d="M30 0V30H0" fill="none" stroke="#c2c7cb" stroke-width="1"/></pattern></defs>`;
  h+=`<g fill="#2d2f33">`;for(const r of[...ROOMS.flatMap(rm=>rm.r),...SOLID])h+=rectEl([r[0]-T,r[1]-T,r[2]+T,r[3]+T],'');h+=`</g>`;
  for(const rm of ROOMS){const f=rm.t==='w'?'url(#wd)':rm.t==='t'?'url(#tl)':FL[rm.t];for(const r of rm.r)h+=rectEl(r,`fill="${f}"`,`data-room="${rm.id}"`)}
@@ -340,17 +339,16 @@ function draw(){
  h+=rectEl(FRONT,'fill="#f6f3ec"');
  for(const w of WINS)h+=rectEl(w,'fill="#bfe0f2" stroke="#6aa9cc"',`stroke-width="${lw}"`);
  for(const x of FIX){h+=rectEl(x.r,'fill="#f7f5f0" stroke="#a9a59c"',`stroke-width="${lw}"`);if(x.sp)h+=`<line x1="${x.r[0]}" y1="${x.sp}" x2="${x.r[2]}" y2="${x.sp}" stroke="#a9a59c" stroke-width="${lw}"/>`;if(x.t){const q=x.tr||x.r,cx=(q[0]+q[2])/2,cy=(q[1]+q[3])/2,fz=Math.min(fs,(q[2]-q[0])*.85/x.t.length,(q[3]-q[1])/1.6);h+=`<text x="${cx}" y="${cy}" dy=".35em" font-size="${fz}" fill="#3d454d" text-anchor="middle" pointer-events="none">${x.t}</text>`}}
- for(const[x1,y1,x2,y2]of SEAMS)h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#6f5f47" stroke-width="${lw*1.6}" stroke-dasharray="${8/k} ${5/k}" stroke-linecap="round" pointer-events="none"/>`;
  for(const rm of ROOMS){if(rm.nl)continue;const r=rm.r[rm.lr??0],cx=(r[0]+r[2])/2,cy=(r[1]+r[3])/2;const dark=rm.t==='f';
   h+=`<text x="${cx}" y="${cy}" font-size="${fs*1.05}" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="${dark?'#fff':'#4a3f30'}" opacity=".85" pointer-events="none">${rm.name}</text>`}
  let dimIn='';
  if(st.dims){const inn=d=>d[0]>=0&&d[0]<=1198&&d[1]>=0&&d[1]<=835;
-  for(const grp of[0,1]){const o=h;h=`<g stroke="${grp?'#566663':'#1f5a4c'}" stroke-width="${lw*(grp?1:1.1)}" fill="#1f5a4c" font-size="${fs}" font-weight="${grp?600:700}" pointer-events="none">`;
+  for(const grp of[0,1]){const o=h;h=`<g stroke="${grp?'#8b9693':'#1f5a4c'}" stroke-width="${lw*(grp?.75:1.1)}" fill="#1f5a4c" font-size="${fs}" font-weight="${grp?400:700}" pointer-events="none">`;
   for(const[x1,y1,x2,y2,l,op]of DIMS.filter(d=>inn(d)===!!grp)){const hz=y1===y2,t=6/k;
-   const ea=`stroke-width="${lw*.8}" opacity="${grp?.95:.7}" stroke-dasharray="${4/k} ${3/k}"`;
+   const ea=`stroke-width="${lw*.8}" opacity=".7" stroke-dasharray="${4/k} ${3/k}"`;
    if(grp&&op&&op.e)op.e.forEach((A,i)=>{if(!A)return;const P=i?[x2,y2]:[x1,y1],dx=P[0]-A[0],dy=P[1]-A[1],L=Math.hypot(dx,dy)||1,o=5/k;h+=`<line x1="${A[0]}" y1="${A[1]}" x2="${P[0]+dx/L*o}" y2="${P[1]+dy/L*o}" ${ea}/>`});
    if(!grp)for(const[px,py]of[[x1,y1],[x2,y2]]){const w=ext(px,py,hz),g=4/k,o=5/k;if(w==null)continue;h+=hz?`<line x1="${px}" y1="${py<0?w-g:w+g}" x2="${px}" y2="${py<0?py-o:py+o}" ${ea}/>`:`<line x1="${px<0?w-g:w+g}" y1="${py}" x2="${px<0?px-o:px+o}" y2="${py}" ${ea}/>`}
-   h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`+(hz?`<line x1="${x1}" y1="${y1-t}" x2="${x1}" y2="${y1+t}"/><line x1="${x2}" y1="${y2-t}" x2="${x2}" y2="${y2+t}"/>`:`<line x1="${x1-t}" y1="${y1}" x2="${x1+t}" y2="${y1}"/><line x1="${x2-t}" y1="${y2}" x2="${x2+t}" y2="${y2}"/>`);
+   if(grp){const q=7/k,tk=`stroke="#33403d" stroke-width="${lw*1.6}" stroke-linecap="round"`;h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;for(const[px,py]of[[x1,y1],[x2,y2]])h+=`<line x1="${px-q}" y1="${py+q}" x2="${px+q}" y2="${py-q}" ${tk}/><circle cx="${px}" cy="${py}" r="${1.8/k}" fill="#33403d" stroke="none"/>`}else h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`+(hz?`<line x1="${x1}" y1="${y1-t}" x2="${x1}" y2="${y1+t}"/><line x1="${x2}" y1="${y2-t}" x2="${x2}" y2="${y2+t}"/>`:`<line x1="${x1-t}" y1="${y1}" x2="${x1+t}" y2="${y1}"/><line x1="${x2-t}" y1="${y2}" x2="${x2+t}" y2="${y2}"/>`);
    const tx=(x1+x2)/2,ty=(y1+y2)/2,an='middle';
    h+=`<text x="${tx}" y="${ty}" stroke="#fff" stroke-width="${(grp?2.6:5)/k}" stroke-linejoin="round" paint-order="stroke" text-anchor="${an}" dominant-baseline="middle">${fmtM(parseFloat(l))}</text>`}
   h+=`</g>`;if(grp){dimIn=h;h=o}else h=o+h}}
