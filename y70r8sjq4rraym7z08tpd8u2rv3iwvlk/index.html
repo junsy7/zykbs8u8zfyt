@@ -39,7 +39,6 @@ main{display:grid;gap:12px;padding:12px;max-width:1400px;margin:0 auto}
 .planwrap{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
 #status{flex:none}
 #selwrap{flex:none;position:relative;min-height:var(--selh,0px);border-top:1px solid var(--line);background:var(--panel)}
-#selwrap::before{content:"가구를 누르면 여기에 회전·이동 버튼이 나와요. 가구를 두 번 누르면 90° 돌아가요.";position:absolute;inset:0;display:flex;align-items:center;padding:0 14px;font-size:12.5px;color:var(--mut)}
 #svg{display:block;width:100%;flex:1 1 auto;height:auto;min-height:240px;touch-action:none;background:var(--plan);user-select:none;-webkit-user-select:none;cursor:grab}
 @media(min-width:980px){#stage{height:calc(100vh - var(--hh,72px) - 32px);height:calc(100svh - var(--hh,72px) - 32px)}}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
