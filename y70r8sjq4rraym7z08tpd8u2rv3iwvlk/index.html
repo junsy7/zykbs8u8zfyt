@@ -117,6 +117,7 @@ textarea{width:100%;min-height:84px;margin-top:8px;font:13px/1.45 ui-monospace,m
 .planwrap{background:var(--panel)}#selwrap,#selwrap #selbar,#selwrap #selbar[hidden]{background:var(--panel)!important;border:0!important;box-shadow:none!important}
 @media(max-width:599px){#selwrap #selbar{flex-wrap:wrap;gap:6px;padding:6px 8px;justify-content:space-between}#selName{display:none}#selbar button{min-height:40px;padding:0 10px;font-size:14px}#selbar .ar{width:36px;padding:0;font-size:16px}#selbar .rot{min-width:0;min-height:40px;font-size:15px;padding:0 10px;flex:1 1 auto}}
 </style>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="202612171014">
 </head>
 <body>
 <header>
@@ -611,5 +612,6 @@ function start(d){
 start(null);
 }
 </script>
+<script>(()=>{if(!window.fetch)return;const cur=(document.querySelector('meta[name=build]')||{}).content;fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/<meta name="build" content="([^"]+)"/);if(!m||m[1]===cur)return;const u=new URL(location.href);if(u.searchParams.get('v')===m[1])return;u.searchParams.set('v',m[1]);location.replace(u.href)}).catch(()=>{})})();</script>
 </body>
 </html>
