@@ -422,7 +422,7 @@ svg.addEventListener('pointerdown',e=>{
  if(ptrs.size===2){if(drag&&drag.moved){/*keep*/}drag=null;const[p1,p2]=[...ptrs.values()];pinch={d:Math.hypot(p1.x-p2.x,p1.y-p2.y),mx:(p1.x+p2.x)/2,my:(p1.y+p2.y)/2};return}
  const g=e.target.closest('[data-id]');
  if(g){const f=items().find(x=>x.id===g.dataset.id);if(!f)return;const p=toSvg(e.clientX,e.clientY);
-  sel=f.id;drag={f,ox:p.x-f.x,oy:p.y-f.y,moved:false,start:JSON.stringify(items())};render();return}
+  sel=f.id;drag={f,ox:p.x-f.x,oy:p.y-f.y,moved:false,start:JSON.stringify(items())};draw();return}
  drag={pan:true,cx:e.clientX,cy:e.clientY,moved:false};
 });
 svg.addEventListener('pointermove',e=>{
@@ -441,7 +441,7 @@ function up(e){
  if(!drag)return;
  if(drag.pan&&drag.moved&&atFull())home();
  if(drag.pan&&!drag.moved){const p=toSvg(e.clientX,e.clientY),ra=roomAt(p.x,p.y);sel=null;$('status').textContent=ra?`${ra.rm.name} · 이 부분 ${N(ra.r[2]-ra.r[0])}×${M(ra.r[3]-ra.r[1])}`:'';render()}
- else if(drag.f&&!drag.moved){const now=Date.now();if(lastTap.id===drag.f.id&&now-lastTap.t<400){lastTap={id:null,t:0};drag=null;$('rot').onclick();return}lastTap={id:drag.f.id,t:now}}
+ else if(drag.f&&!drag.moved){const now=Date.now();if(lastTap.id===drag.f.id&&now-lastTap.t<400){lastTap={id:null,t:0};drag=null;$('rot').onclick();return}lastTap={id:drag.f.id,t:now};drag=null;render()}
  else if(drag.f&&drag.moved){lastTap={id:null,t:0};hist.push(drag.start);const f=drag.f;$('status').textContent=hitsWall(f)?`${f.n}: 벽이나 방 밖에 걸려 있어요`:overl(f)?`${f.n}: 다른 가구와 겹쳐요`:`${f.n} 놓았어요`;render()}
  drag=null;
 }
