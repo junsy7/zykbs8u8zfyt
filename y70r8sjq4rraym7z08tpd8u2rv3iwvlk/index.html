@@ -117,7 +117,7 @@ textarea{width:100%;min-height:84px;margin-top:8px;font:13px/1.45 ui-monospace,m
 .planwrap{background:var(--plan)}#selwrap,#selwrap #selbar,#selwrap #selbar[hidden]{background:var(--plan)!important;border:0!important;box-shadow:none!important}
 @media(max-width:599px){#selwrap #selbar{flex-wrap:wrap;gap:6px;padding:6px 8px;justify-content:space-between}#selName{display:none}#selbar button{min-height:40px;padding:0 10px;font-size:14px}#selbar .ar{width:36px;padding:0;font-size:16px}#selbar .rot{min-width:0;min-height:40px;font-size:15px;padding:0 10px;flex:1 1 auto}}
 </style>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261217141154">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261217225856">
 </head>
 <body>
 <header>
@@ -269,7 +269,7 @@ const ROOMS=[
  {id:'liv',name:'거실',t:'w',r:[[493,402,843,821]]},
  {id:'hall',name:'복도',nl:1,t:'w',r:[[165,402,493,512]]},
  {id:'b1',name:'침실1',t:'w',r:[[858,364,1198,664]]},
- {id:'kit',name:'주방/식당',t:'w',r:[[590,-20,843,200],[590,200,843,402],[540,152,590,402]],lr:1,lx:652.5},
+ {id:'kit',name:'주방/식당',t:'w',r:[[590,-20,835,200],[590,200,835,364],[590,364,843,402],[540,152,590,402]],lr:1,lx:652.5},
  {id:'util',name:'다용도실',t:'t',r:[[380,-20,575,137]]},
  {id:'ent',name:'현관',t:'s',r:[[165,300,365,402]]},
  {id:'pan',name:'팬트리',t:'w',r:[[403,342,528,402]]},
@@ -288,7 +288,7 @@ const WINS=[[45,821,215,836],[310,821,440,836],[530,821,800,836],[430,-35,535,-2
 const FIX=[
  {n:'상판 0.65m',r:[590,-20,835,45],t:'싱크대'},
  {n:'상판 0.6m',r:[540,136.5,655,196.5]},
- {n:'벽면장 0.7m',r:[765,45,835,402],v:1,sp:176.5,t:'냉장고',tr:[765,176.5,835,402]},
+ {n:'벽면장 0.7m',r:[765,45,835,364],v:1,sp:176.5,t:'냉장고',tr:[765,176.5,835,364]},
  {n:'신발장',r:[165,300,211,402],v:1}
 ];
 
@@ -324,7 +324,7 @@ const DIMS=[
  [-55,302,-55,512,'2.1m'],[-55,527,-55,821,'2.94m'],
  [1253,116,1253,364,'2.48m'],[1253,364,1253,664,'3.0m'],
  [612,-20,612,45,'0.65m',{s:'r'}],[612,45,612,136.5,'0.915m',{s:'r'}],[612,136.5,612,196.5,'0.6m',{s:'r'}],
- [540,380,765,380,'2.25m'],[765,380,835,380,'0.7m'],
+ [540,340,765,340,'2.25m'],[765,340,835,340,'0.7m'],
  [345,300,345,402,'1.02m',{s:'l',ty:382}],[403,330,528,330,'1.25m',{lc:'#a8d1fa'}],[391,342,391,402,'0.6m',{s:'r',ty:448,lc:'#a8d1fa'}],[345,402,345,512,'1.1m',{s:'l'}],[826,446,826,821,'3.75m',{s:'l',ty:745}]
 ];
 const CATS={bed:'#a9c7e4',sofa:'#cdb7ea',table:'#ebc79f',store:'#bddbb3',app:'#f3bab4',etc:'#e7e1a6'};
