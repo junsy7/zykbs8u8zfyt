@@ -113,7 +113,7 @@ textarea{width:100%;min-height:84px;margin-top:8px;font:13px/1.45 ui-monospace,m
 #confirm{display:none;gap:6px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--danger) 8%,var(--panel))}
 #confirm.show{display:flex}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media (min-width:980px),(hover:hover) and (pointer:fine){#selwrap{position:static;flex:none}#selwrap #selbar{box-shadow:none;flex-wrap:nowrap;background:transparent;border-top:0}#selwrap #selbar[hidden]{display:flex;visibility:hidden}#selName{flex:1 1 auto;min-width:0}}
+@media (min-width:980px),(hover:hover) and (pointer:fine){#selwrap{position:static;flex:none}#selwrap #selbar{box-shadow:none;flex-wrap:nowrap;background:transparent;border-top:0}#selwrap #selbar[hidden]{display:flex!important;visibility:hidden}#selName{flex:1 1 auto;min-width:0}}
 .planwrap{background:var(--plan)}
 </style>
 </head>
