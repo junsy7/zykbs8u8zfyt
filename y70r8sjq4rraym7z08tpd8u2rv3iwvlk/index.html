@@ -271,7 +271,7 @@ const ROOMS=[
  {id:'dress',name:'드레스룸',t:'w',r:[[1028,146,1198,280]]},
  {id:'powder',name:'파우더룸',t:'w',r:[[1028,288,1198,394]]},
  {id:'balc',name:'발코니',t:'t',r:[[868,709,1021,835]]},
- {id:'esc',name:'하향식 피난구',t:'t',r:[[1036,709,1198,835]]}
+ {id:'esc',name:'하향식 피난구',lb:['하향식','피난구'],t:'t',r:[[1036,709,1198,835]]}
 ];
 const SOLID=[[380,172,528,311],[843,0,890,200]];
 const BUILTIN=[{r:[0,527,145,592],n:['붙박이장','(유상옵션)'],sz:'145×65'}];
@@ -343,7 +343,7 @@ function draw(){
  for(const w of WINS)h+=rectEl(w,'fill="#bfe0f2" stroke="#6aa9cc"',`stroke-width="${lw}"`);
  for(const x of FIX){h+=rectEl(x.r,'fill="#f7f5f0" stroke="#a9a59c"',`stroke-width="${lw}"`);if(x.sp)h+=`<line x1="${x.r[0]}" y1="${x.sp}" x2="${x.r[2]}" y2="${x.sp}" stroke="#a9a59c" stroke-width="${lw}"/>`;if(x.t){const q=x.tr||x.r,cx=(q[0]+q[2])/2,cy=(q[1]+q[3])/2,fz=Math.min(fs,(q[2]-q[0])*.85/x.t.length,(q[3]-q[1])/1.6);h+=`<text x="${cx}" y="${cy}" dy=".35em" font-size="${fz}" fill="#3d454d" text-anchor="middle" pointer-events="none">${x.t}</text>`}}
  for(const rm of ROOMS){if(rm.nl)continue;const r=rm.r[rm.lr??0],cx=rm.lx??(r[0]+r[2])/2,cy=(r[1]+r[3])/2;const dark=rm.t==='f';
-  h+=`<text x="${cx}" y="${cy}" font-size="${fs*1.05}" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="${dark?'#fff':'#4a3f30'}" opacity=".85" pointer-events="none">${rm.name}</text>`}
+  h+=`<text x="${cx}" y="${cy}" font-size="${fs*1.05}" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="${dark?'#fff':'#4a3f30'}" opacity=".85" pointer-events="none">${rm.lb?rm.lb.map((t,i)=>`<tspan x="${cx}" dy="${i?1.2:-.6*(rm.lb.length-1)}em">${t}</tspan>`).join(''):rm.name}</text>`}
  let dimIn='';
  if(st.dims){const inn=d=>d[0]>=0&&d[0]<=1198&&d[1]>=0&&d[1]<=835;
   for(const grp of[0,1]){const o=h;h=`<g stroke="${grp?'#8b9693':'#1f5a4c'}" stroke-width="${lw*(grp?.75:1.1)}" fill="#1f5a4c" font-size="${fs}" font-weight="${grp?400:700}" pointer-events="none">`;
