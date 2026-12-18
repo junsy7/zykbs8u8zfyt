@@ -117,7 +117,7 @@ textarea{width:100%;min-height:84px;margin-top:8px;font:13px/1.45 ui-monospace,m
 .planwrap{background:var(--plan)}#selwrap,#selwrap #selbar,#selwrap #selbar[hidden]{background:var(--plan)!important;border:0!important;box-shadow:none!important}
 @media(max-width:599px){#selwrap #selbar{flex-wrap:wrap;gap:6px;padding:6px 8px;justify-content:space-between}#selName{display:none}#selbar button{min-height:40px;padding:0 10px;font-size:14px}#selbar .ar{width:36px;padding:0;font-size:16px}#selbar .rot{min-width:0;min-height:40px;font-size:15px;padding:0 10px;flex:1 1 auto}}
 </style>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261217230230">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261218025436">
 </head>
 <body>
 <header>
@@ -250,7 +250,7 @@ textarea{width:100%;min-height:84px;margin-top:8px;font:13px/1.45 ui-monospace,m
 <ul style="padding-left:18px;margin:0">
 <li>방 크기는 사진에 적어 주신 숫자 그대로예요. 도면 숫자는 모두 m로 적었어요 (4자리 mm 값은 m로 바꿔 적음, 예: 2250mm → 2.25m). 벽 두께는 0.15m로 그렸어요.</li>
 <li>침실2 2.7×2.94m, 알파룸 2.0m, 거실 3.5m, 침실1 3.4×3.0m, 욕실1 1.5×2.1m, 현관 2.0×1.02m, 다용도실 1.95m, 주방 2.45m, 욕실2 1.5m, 드레스룸 1.7m, 드레스+파우더 2.48m.</li>
-<li>주방: 위 상판(싱크대) 0.65m, 싱크대와 아래 상판 사이 0.915m, 아래 상판 0.6m, 팬트리 벽에서 2.25m + 오른쪽 벽면장 0.7m. 현관 아래 복도 1.1m. 거실 오른쪽 벽 3.75m. 팬트리 1.25×0.6m.</li>
+<li>주방: 위 상판(싱크대) 0.65m, 싱크대와 아래 상판 사이 0.975m, 아래 상판 0.6m, 팬트리 벽에서 2.25m + 오른쪽 벽면장 0.7m. 현관 아래 복도 1.1m. 거실 오른쪽 벽 3.75m. 팬트리 1.25×0.6m.</li>
 <li>적힌 값이 없어 사진 비율로 그린 곳: 발코니·하향식 피난구 깊이(1.42m), 침실1 문 폭(0.82m), 침실1·욕실2·드레스룸·파우더룸의 위아래 위치, 욕실2·드레스룸·파우더룸의 세로, 다용도실·주방 윗부분 위치, 아래 상판 가로 길이(1.15m), 진한 회색 칸(팬트리 둘레, 주방 오른쪽, 욕실1 위)의 크기, 욕조·변기·세면대·싱크볼 같은 설비 그림.</li>
 <li>도면 그림은 보내 주신 평면도 사진을 본떠 다시 그렸어요. 침실2·알파룸 사이 회색 벽도 사진처럼 넣었어요.</li>
 <li>진한 회색 칸은 사진처럼 막힌 부분이에요. 방이 아니라서 가구를 놓을 수 없어요.</li>
@@ -282,19 +282,26 @@ const ROOMS=[
 ];
 const SOLID=[[380,152,528,290],[380,300,528,332],[380,332,395,402],[858,-20,890,195],[0,256,143,287]];
 const BUILTIN=[{r:[0,527,145,592],n:['붙박이장','(유상옵션)'],sz:'145×65'}];
-const DOORS=[[150,445,165,505],[190,512,262,527],[390,512,478,527],[843,364,858,446],[575,5,590,120],[1008,290,1028,345],[1028,349,1121,364],[885,664,1005,679],[1021,715,1036,785]];
-const FRONT=[215,285,300,300];
-const WINS=[[45,821,215,836],[310,821,440,836],[530,821,800,836],[430,-35,535,-20],[660,-35,780,-20],[1065,101,1160,116],[880,821,1010,836],[885,664,1005,679],[1066,821,1171,836]];
+const DOORS=[[150,445,165,505],[165,512,270,527],[403,512,483,527],[843,364,858,446],[575,5,590,120],[1008,290,1028,345],[1028,349,1121,364],[1121,349,1198,351],[1121,362,1198,364],[885,664,1005,679],[1021,715,1036,785]];
+const DJ=[[150,445,165,505],[165,512,270,527],[403,512,483,527],[843,364,858,446],[575,5,590,120],[1008,290,1028,345],[1028,349,1121,364],[1021,715,1036,785]];
+const FRONT=[215,270,300,300];
+const WINS=[[45,821,215,836],[310,821,440,836],[530,821,800,836],[430,-35,535,-20],[660,-35,780,-20],[1065,101,1160,116],[880,821,1010,836],[885,664,1005,679]];
+const SILL=[[45,836,215,851],[310,836,440,851],[530,836,800,851],[430,-50,535,-35],[660,-50,780,-35],[1065,86,1160,101],[880,836,1010,851]];
+const OPEN=[[1066,821,1171,851]];
+const OUTW=[[362, -50, 908, -35], [905, -35, 908, 88], [1010, 86, 1216, 88], [905, 88, 1216, 101], [905, 101, 1013, 103], [-18, 226, 161, 241], [158, 241, 161, 270], [362, -35, 365, 270], [158, 270, 365, 285], [-18, 241, -15, 836], [1213, 101, 1216, 836], [-18, 836, 1216, 851]];
 const FIX=[
- {n:'상판 0.65m',r:[590,-20,835,45],t:'싱크대'},
- {n:'상판 0.6m',r:[540,136.5,655,196.5]},
- {n:'벽면장 0.7m',r:[765,45,835,364],v:1,sp:176.5,t:'냉장고',tr:[765,176.5,835,364]},
+ {n:'상판 0.65m',r:[590,-20,835,45]},
+ {n:'상판 0.6m',r:[540,142.5,655,202.5]},
+ {n:'벽면장 0.7m',r:[765,45,835,364],v:1,sp:176.5},
  {n:'신발장',r:[165,300,211,402],v:1}
 ];
 
 // 사진을 본뜬 고정 설비(그림만, 가구 배치에는 영향 없음)
-const PART=[[270,527,283,821],[483,527,493,821],[1110,226,1198,232]];
+const PART=[[270,527,283,821],[483,512,493,821],[1110,226,1198,232],[1121,351,1198,362]];
 const EXTRA=[[324,300,365,402]];
+function FXTOP(lw){const R=(r,a,rx=0)=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]-r[0]}" height="${r[3]-r[1]}" rx="${rx}" ${a}/>`;let o='<g pointer-events="none">';o+=R([765.6,43,834.4,47],'fill="#e2dfd5"');o+=R([666,10,754,41],'fill="#d3d6d8" stroke="#6f7478" stroke-width="1.4"',4)+R([672,14,748,37],'fill="#eceeef" stroke="#a3a8ac" stroke-width="'+lw+'"',3)+`<circle cx="712" cy="19" r="4" fill="#e4e6e7" stroke="#8c9195" stroke-width="1.2"/><circle cx="712" cy="19" r="1.5" fill="#8c9195"/>`;for(let x=675;x<=703;x+=4)o+=`<line x1="${x}" y1="29" x2="${x}" y2="36" stroke="#7e8387" stroke-width="1"/>`;o+=`<line x1="674" y1="36" x2="746" y2="36" stroke="#5e6367" stroke-width="1.4"/><line x1="674" y1="15" x2="674" y2="36" stroke="#5e6367" stroke-width="1.2"/>`;
+ o+=R([790,84,808,162],'fill="#d8e1e6" stroke="#b6c3ca" stroke-width="'+lw+'"',1.5)+R([779,94,792,153],'fill="#b9bcbe" stroke="#7d8286" stroke-width="'+lw+'"',1.5)+R([780.5,96,790.5,110],'fill="#3c3f42" stroke="#1f2224" stroke-width=".9"',1.5)+R([780.5,112,790.5,126],'fill="#3c3f42" stroke="#1f2224" stroke-width=".9"',1.5);for(const y of[133,140,147])o+=`<path d="M782.5 ${y-1.5}L785.5 ${y+1}L788.5 ${y-1.5}" fill="none" stroke="#55595c" stroke-width=".9"/>`;
+ return o+'</g>'}
 function FXSVG(lw){const W='fill="#f4f4f2" stroke="#9fa3a6" stroke-width="'+lw+'"',G='fill="#e2dfd5" stroke="#b3aea2" stroke-width="'+lw+'"';let o='<g pointer-events="none">';
  const R=(r,a,rx=0)=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]-r[0]}" height="${r[3]-r[1]}" rx="${rx}" ${a}/>`,E=(cx,cy,rx,ry,a)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" ${a}/>`;
  for(const r of EXTRA)o+=R(r,G);
@@ -304,14 +311,12 @@ function FXSVG(lw){const W='fill="#f4f4f2" stroke="#9fa3a6" stroke-width="'+lw+'
  o+=R([2,378,50,420],W,3)+E(24,399,15,11,'fill="#fbfbfa" stroke="#c3c7ca" stroke-width="'+lw+'"');
  o+=R([4,444,20,490],W,3)+E(42,467,24,18,W);
  // 욕실2: 샤워 유리·배수구, 세면대·변기
- o+=`<line x1="905" y1="206" x2="1008" y2="206" stroke="#c9dbe4" stroke-width="3"/><circle cx="975" cy="150" r="5" fill="#8d8f8b" stroke="#c8c9c4" stroke-width="${lw}"/>`;
+ o+=`<line x1="905" y1="206" x2="1008" y2="206" stroke="#c9dbe4" stroke-width="3"/><path d="M948 205L1000 183" stroke="#e8edef" stroke-width="2.6" fill="none"/><path d="M948 205L1000 183" stroke="#9fa5a9" stroke-width=".8" fill="none"/>`+R([906,132,920,178],'fill="#f6f6f4" stroke="#a9adb0" stroke-width="'+lw+'"',2)+`<line x1="915" y1="146" x2="962" y2="146" stroke="#8a8f93" stroke-width="1.5"/>`+R([956,134,982,160],'fill="#b4b6b2" stroke="#93968f" stroke-width="'+lw+'"',8)+`<circle cx="969" cy="147" r="3" fill="#7f827b"/>`;
  o+=R([860,222,902,266],W,3)+E(881,244,13,11,'fill="#fbfbfa" stroke="#c3c7ca" stroke-width="'+lw+'"');
  o+=R([860,284,876,330],W,3)+E(898,307,24,18,W);
  // 주방: 싱크볼·쿡탑, 다용도실·주방 사이 유리문
- o+=R([668,-8,752,30],'fill="#c8cbcd" stroke="#8f9497" stroke-width="'+lw+'"',4)+`<circle cx="710" cy="11" r="3" fill="#7d8287"/>`;
- o+=R([782,80,822,160],'fill="#45484b" stroke="#2f3235" stroke-width="'+lw+'"',4);for(const y of[98,120,142])o+=`<circle cx="802" cy="${y}" r="7" fill="none" stroke="#8a8e92" stroke-width="1.5"/>`;
  o+=R([576,5,589,120],'fill="#e6eef2" stroke="#9fb1bc" stroke-width="'+lw+'"')+`<line x1="582.5" y1="7" x2="582.5" y2="118" stroke="#b7c8d1" stroke-width="1"/>`;
- o+=R([392,80,446,130],W,6);
+ o+=R([422,108,472,143],W,6);
  // 발코니·피난구 사이 문틀, 하향식 피난구 표시, 팬트리 선반
  o+=R([1023,715,1034,785],'fill="#d9dcde" stroke="#8f9497" stroke-width="'+lw+'"');
  o+=`<g fill="none" stroke="#6f7377" stroke-width="1.6" stroke-dasharray="6 4"><rect x="1050" y="704" width="136" height="82"/><path d="M1050 786L1090 704L1130 786"/></g>`;
@@ -319,6 +324,15 @@ function FXSVG(lw){const W='fill="#f4f4f2" stroke="#9fa3a6" stroke-width="'+lw+'
  // 드레스룸 선반, 파우더룸 세면대
  o+=R([1030,118,1196,150],G)+R([1160,150,1196,224],G);for(const x of[1071,1112,1153])o+=`<line x1="${x}" y1="118" x2="${x}" y2="150" stroke="#b3aea2" stroke-width="${lw}"/>`;
  o+=R([1158,238,1196,345],G)+E(1177,291,11,22,'fill="#fbfbfa" stroke="#c3c7ca" stroke-width="'+lw+'"');
+ o+='<g stroke="#7a6f64" stroke-width="1.3" stroke-dasharray="7 5" opacity=".8"><line x1="601" y1="80" x2="765" y2="80"/><line x1="380" y1="116" x2="557" y2="116"/><line x1="557" y1="34" x2="557" y2="116"/><line x1="1035" y1="220" x2="1158" y2="220"/><line x1="1035" y1="258" x2="1136" y2="258"/><line x1="0" y1="715" x2="263" y2="715"/><line x1="283" y1="715" x2="478" y2="715"/><line x1="493" y1="682" x2="843" y2="682"/><line x1="493" y1="722" x2="843" y2="722"/></g>';
+
+ // 여닫이문(문짝+열림 호), 미닫이문
+ {const SW=[[300,270,300,185,215,270],[150,505,90,505,150,445],[267.5,527,267.5,632,165,527],[480.5,527,480.5,607,403,527],[858,366.5,940,366.5,858,446],[1008,345,953,345,1008,290]];
+  for(const[hx,hy,ox,oy,cx,cy]of SW){const r=Math.hypot(ox-hx,oy-hy),sw=((ox-hx)*(cy-hy)-(oy-hy)*(cx-hx))>0?1:0;
+   o+=`<path d="M${ox} ${oy}A${r} ${r} 0 0 ${sw} ${cx} ${cy}" fill="none" stroke="#7d8286" stroke-width="1" stroke-dasharray="3 2.5"/>`;
+   const ux=(ox-hx)/r,uy=(oy-hy)/r,t=2.2;o+=`<path d="M${hx-uy*t} ${hy+ux*t}L${ox-uy*t} ${oy+ux*t}L${ox+uy*t} ${oy-ux*t}L${hx+uy*t} ${hy-ux*t}Z" fill="#f7f6f2" stroke="#55595d" stroke-width="1.1"/>`}
+  const SL=[];o+=R([410,399.8,464.5,404.2],'fill="#f7f6f2" stroke="#55595d" stroke-width="1.1"')+R([465.5,399.8,520,404.2],'fill="#f7f6f2" stroke="#55595d" stroke-width="1.1"');
+  for(const[a,b,y]of SL){const m=(a+b)/2;o+=R([a,y-4.5,m+4,y-.5],'fill="#f7f6f2" stroke="#55595d" stroke-width="1.1"')+R([m-4,y+.5,b,y+4.5],'fill="#f7f6f2" stroke="#55595d" stroke-width="1.1"')}}
  return o+'</g>'}
 // dims: [x1,y1,x2,y2,label]
 const DIMS=[
@@ -327,7 +341,7 @@ const DIMS=[
  [0,-75,150,-75,'1.5m'],[165,-75,365,-75,'2.0m'],
  [-55,302,-55,512,'2.1m'],[-55,527,-55,821,'2.94m'],
  [1253,116,1253,364,'2.48m'],[1253,364,1253,664,'3.0m'],
- [612,-20,612,45,'0.65m',{s:'r'}],[612,45,612,136.5,'0.915m',{s:'r'}],[612,136.5,612,196.5,'0.6m',{s:'r'}],
+ [612,-20,612,45,'0.65m',{s:'r'}],[612,45,612,142.5,'0.975m',{s:'r'}],[612,142.5,612,202.5,'0.6m',{s:'r'}],
  [540,340,765,340,'2.25m'],[765,340,835,340,'0.7m'],
  [345,300,345,402,'1.02m',{s:'l',ty:382}],[403,330,528,330,'1.25m',{lc:'#a8d1fa'}],[391,342,391,402,'0.6m',{s:'r',ty:448,lc:'#a8d1fa'}],[345,402,345,512,'1.1m',{s:'l'}],[826,446,826,821,'3.75m',{s:'l',ty:745}]
 ];
@@ -371,14 +385,15 @@ function draw(){btnUI();
  const k=ppc(),fs=12/k,lw=1/k;
  const FL={w:'#bfb3a3',t:'#9d9d96',s:'#d6d3cd',f:'#8b8e92'};
  let h=`<defs><pattern id="wd" width="120" height="42" patternUnits="userSpaceOnUse"><rect width="120" height="42" fill="#bfb3a3"/><rect y="14" width="120" height="14" fill="#c3b7a7"/><rect y="28" width="120" height="14" fill="#bbaf9f"/><g stroke="#ada190" stroke-width=".8"><line x1="0" y1="13.6" x2="120" y2="13.6"/><line x1="0" y1="27.6" x2="120" y2="27.6"/><line x1="0" y1="41.6" x2="120" y2="41.6"/><line x1="70" y1="0" x2="70" y2="14"/><line x1="25" y1="14" x2="25" y2="28"/><line x1="100" y1="28" x2="100" y2="42"/></g></pattern><pattern id="tl" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#9d9d96"/><path d="M30 0V30H0" fill="none" stroke="#b8b8b1" stroke-width="1.2"/></pattern><pattern id="et" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="#d6d3cd"/><path d="M50 0V50H0" fill="none" stroke="#bdb9b2" stroke-width="1"/></pattern><pattern id="st" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#8f877c"/><circle cx="1.5" cy="1.5" r=".8" fill="#a39b90"/><circle cx="4.5" cy="4" r=".7" fill="#7c756b"/></pattern></defs>`;
- h+=`<g fill="#141414">`;for(const r of[...ROOMS.flatMap(rm=>rm.r),...SOLID])h+=rectEl([r[0]-T,r[1]-T,r[2]+T,r[3]+T],'');h+=`</g>`;
+ h+=`<g fill="#141414">`;for(const r of[...ROOMS.flatMap(rm=>rm.r),...SOLID])h+=rectEl([r[0]-T,r[1]-T,r[2]+T,r[3]+T],'');h+=`</g>`;h+=`<g fill="#141414" shape-rendering="crispEdges">`;for(const r of OUTW)h+=rectEl(r,'');h+=`</g>`;
  for(const rm of ROOMS){const f=rm.t==='w'?'url(#wd)':rm.t==='t'?'url(#tl)':rm.t==='s'?'url(#et)':FL[rm.t];for(const r of rm.r)h+=rectEl(r,`fill="${f}"`,`data-room="${rm.id}" shape-rendering="crispEdges"`)}
  for(const r of SOLID)h+=rectEl(r,'fill="#5d5f62"');for(const r of PART)h+=rectEl(r,'fill="#5e5f5e"');
  for(const b of BUILTIN){const r=b.r,cx=(r[0]+r[2])/2,cy=(r[1]+r[3])/2,fz=Math.min(fs,(r[2]-r[0])*.9/5.6,(r[3]-r[1])/3.9);h+=rectEl(r,'fill="#b9bdc2"')+`<text x="${cx}" y="${cy}" font-size="${fz}" fill="#1d2630" text-anchor="middle" pointer-events="none"><tspan x="${cx}" dy="-.725em">${b.n[0]}</tspan><tspan x="${cx}" dy="1.15em">${b.n[1]}</tspan><tspan x="${cx}" dy="1.15em" font-size="${fz*.85}" fill="#3d454d">${b.sz}</tspan></text>`}
- for(const d of DOORS)h+=rectEl(d,'fill="#bfb3a3"');
- h+=rectEl(FRONT,'fill="#d6d3cd"')+`<line x1="${FRONT[0]}" y1="${FRONT[1]+6}" x2="${FRONT[2]}" y2="${FRONT[1]+6}" stroke="#7d8287" stroke-width="3"/>`;
+ for(const d of DOORS)h+=rectEl(d,'fill="#bfb3a3"');for(const d of DJ){const hz=d[2]-d[0]>d[3]-d[1],J=5,o=2;const js=hz?[[d[0],d[1]-o,d[0]+J,d[3]+o],[d[2]-J,d[1]-o,d[2],d[3]+o]]:[[d[0]-o,d[1],d[2]+o,d[1]+J],[d[0]-o,d[3]-J,d[2]+o,d[3]]];for(const r of js)h+=rectEl(r,'fill="#dedbd4" stroke="#a8a49c"',`stroke-width="${lw*.8}"`)}
+ h+=rectEl(FRONT,'fill="#d6d3cd"')+`<line x1="${FRONT[0]}" y1="${FRONT[3]-9}" x2="${FRONT[2]}" y2="${FRONT[3]-9}" stroke="#7d8287" stroke-width="3"/>`;
+ for(const w of SILL){h+=rectEl(w,'fill="#dcdedf"');const hz=w[2]-w[0]>w[3]-w[1];h+=hz?`<line x1="${w[0]}" y1="${(w[1]+w[3])/2}" x2="${w[2]}" y2="${(w[1]+w[3])/2}" stroke="#c6c9cb" stroke-width="${lw}"/>`:''}for(const w of OPEN)h+=rectEl(w,'fill="#a9abad"');
  for(const w of WINS){const hz=w[2]-w[0]>w[3]-w[1],L=hz?w[2]-w[0]:w[3]-w[1],D=hz?w[3]-w[1]:w[2]-w[0];h+=rectEl(w,'fill="#f2f3f4" stroke="#a7acaf"',`stroke-width="${lw}"`);const ln=(p,q,c,sw)=>hz?`<line x1="${w[0]+p}" y1="${w[1]+q}" x2="${w[0]+c}" y2="${w[1]+q}" stroke="#b9bec1" stroke-width="${sw}"/>`:`<line x1="${w[0]+q}" y1="${w[1]+p}" x2="${w[0]+q}" y2="${w[1]+c}" stroke="#b9bec1" stroke-width="${sw}"/>`;h+=ln(4,D*.38,L-4,1.2)+ln(4,D*.62,L-4,1.2);for(const p of[4,L/2-3,L-10]){const r=hz?[w[0]+p,w[1]+2,w[0]+p+6,w[3]-2]:[w[0]+2,w[1]+p,w[2]-2,w[1]+p+6];h+=rectEl(r,'fill="#e3e6e8" stroke="#a7acaf"',`stroke-width="${lw*.8}"`)}}
- h+=FXSVG(lw);for(const x of FIX){h+=rectEl(x.r,'fill="#e2dfd5" stroke="#b3aea2"',`stroke-width="${lw}"`);if(x.sp)h+=`<line x1="${x.r[0]}" y1="${x.sp}" x2="${x.r[2]}" y2="${x.sp}" stroke="#a9a59c" stroke-width="${lw}"/>`;if(x.t){const q=x.tr||x.r,cx=(q[0]+q[2])/2,cy=(q[1]+q[3])/2,fz=Math.min(fs,(q[2]-q[0])*.85/x.t.length,(q[3]-q[1])/1.6);h+=`<text x="${cx}" y="${cy}" dy=".35em" font-size="${fz}" fill="#3d454d" text-anchor="middle" pointer-events="none">${x.t}</text>`}}
+ h+=FXSVG(lw);for(const x of FIX){h+=rectEl(x.r,'fill="#e2dfd5" stroke="#b3aea2"',`stroke-width="${lw}"`);if(x.sp)h+=`<line x1="${x.r[0]}" y1="${x.sp}" x2="${x.r[2]}" y2="${x.sp}" stroke="#a9a59c" stroke-width="${lw}"/>`;if(x.t){const q=x.tr||x.r,cx=(q[0]+q[2])/2,cy=(q[1]+q[3])/2,fz=Math.min(fs,(q[2]-q[0])*.85/x.t.length,(q[3]-q[1])/1.6);h+=`<text x="${cx}" y="${cy}" dy=".35em" font-size="${fz}" fill="#3d454d" text-anchor="middle" pointer-events="none">${x.t}</text>`}}h+=FXTOP(lw);
  for(const rm of ROOMS){if(rm.nl)continue;const r=rm.r[rm.lr??0],cx=rm.lx??(r[0]+r[2])/2,cy=(r[1]+r[3])/2;const dark=rm.t==='f';
   h+=`<text x="${cx}" y="${cy}" font-size="${fs*1.05}" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="${dark?'#fff':'#1b1b1b'}" stroke="#fff" stroke-width="${3.2/k}" stroke-linejoin="round" paint-order="stroke" pointer-events="none">${rm.lb?rm.lb.map((t,i)=>`<tspan x="${cx}" dy="${i?1.2:-.6*(rm.lb.length-1)}em">${t}</tspan>`).join(''):rm.name}</text>`}
  let dimIn='';
@@ -387,7 +402,6 @@ function draw(){btnUI();
   for(const D of DIMS.filter(d=>inn(d)===!!grp)){const[x1,y1,x2,y2,l,op]=D,C=grp?DCOL.get(D):null,LC=op&&op.lc||C;const hz=y1===y2,t=6/k;
    const ea=`stroke-width="${lw*.8}" opacity=".7" stroke-dasharray="${4/k} ${3/k}"`;
    if(grp&&op&&op.e)op.e.forEach((A,i)=>{if(!A)return;const P=i?[x2,y2]:[x1,y1],dx=P[0]-A[0],dy=P[1]-A[1],L=Math.hypot(dx,dy)||1,o=5/k;h+=`<line x1="${A[0]}" y1="${A[1]}" x2="${P[0]+dx/L*o}" y2="${P[1]+dy/L*o}" ${ea}/>`});
-   if(!grp)for(const[px,py]of[[x1,y1],[x2,y2]]){const w=ext(px,py,hz),g=4/k,o=5/k;if(w==null)continue;h+=hz?`<line x1="${px}" y1="${py<0?w-g:w+g}" x2="${px}" y2="${py<0?py-o:py+o}" ${ea}/>`:`<line x1="${px<0?w-g:w+g}" y1="${py}" x2="${px<0?px-o:px+o}" y2="${py}" ${ea}/>`}
    if(grp){const q=7/k,tk=`stroke="${LC||'#6f7b78'}" stroke-width="${lw*(C?1.3:1)}"`;h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${C?` stroke="${LC}" stroke-width="${lw*1.3}"`:''}/>`;for(const[px,py]of[[x1,y1],[x2,y2]])h+=hz?`<line x1="${px}" y1="${py-q}" x2="${px}" y2="${py+q}" ${tk}/>`:`<line x1="${px-q}" y1="${py}" x2="${px+q}" y2="${py}" ${tk}/>`}else h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`+(hz?`<line x1="${x1}" y1="${y1-t}" x2="${x1}" y2="${y1+t}"/><line x1="${x2}" y1="${y2-t}" x2="${x2}" y2="${y2+t}"/>`:`<line x1="${x1-t}" y1="${y1}" x2="${x1+t}" y2="${y1}"/><line x1="${x2-t}" y1="${y2}" x2="${x2+t}" y2="${y2}"/>`);
    const tx=(x1+x2)/2,ty=(y1+y2)/2,an='middle';
    h+=`<text x="${tx}" y="${ty}" stroke="#fff" stroke-width="${(grp?2.6:5)/k}" stroke-linejoin="round" paint-order="stroke" text-anchor="${an}" dominant-baseline="middle"${C?` fill="${C}"`:''}>${+parseFloat(l).toFixed(3)}</text>`}
