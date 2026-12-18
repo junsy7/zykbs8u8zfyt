@@ -116,8 +116,18 @@ textarea{width:100%;min-height:84px;margin-top:8px;font:13px/1.45 ui-monospace,m
 @media all{#selwrap{position:static;flex:none}#selwrap #selbar{box-shadow:none;flex-wrap:nowrap;background:transparent;border-top:0}#selwrap #selbar[hidden]{display:flex!important;visibility:hidden}#selName{flex:1 1 auto;min-width:0}}
 .planwrap{background:var(--plan)}#selwrap,#selwrap #selbar,#selwrap #selbar[hidden]{background:var(--plan)!important;border:0!important;box-shadow:none!important}
 @media(max-width:599px){#selwrap #selbar{flex-wrap:wrap;gap:6px;padding:6px 8px;justify-content:space-between}#selName{display:none}#selbar button{min-height:40px;padding:0 10px;font-size:14px}#selbar .ar{width:36px;padding:0;font-size:16px}#selbar .rot{min-width:0;min-height:40px;font-size:15px;padding:0 10px;flex:1 1 auto}}
+.tg{display:inline-flex;align-items:center;gap:7px;background:var(--soft);border-color:transparent;color:var(--mut);padding:4px 12px 4px 8px}
+.tg .trk{flex:none;width:34px;height:20px;border-radius:999px;background:light-dark(#c3c9cf,#4a525c);position:relative;transition:background .15s}
+.tg .trk::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}
+.tg .tst{font-size:12px;font-weight:700}.tg .tst::before{content:"끔"}
+button.tg.on{background:color-mix(in srgb,var(--brand) 12%,var(--panel));color:var(--ink);border-color:color-mix(in srgb,var(--brand) 45%,transparent)}
+.tg.on .trk{background:var(--brand)}.tg.on .trk::after{left:16px}.tg.on .tst{color:var(--brand)}.tg.on .tst::before{content:"켬"}
+#gNew{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:30;width:min(560px,calc(100% - 20px));display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:light-dark(#fff7e0,#3a2f12);border:1.5px solid light-dark(#f0b429,#c9971f);box-shadow:0 8px 24px rgba(17,24,39,.18)}
+#gNew[hidden]{display:none}#gNew .ic{flex:none;width:30px;height:30px;border-radius:50%;background:#f0b429;color:#3a2a00;display:grid;place-items:center;font-weight:800;font-size:17px}
+#gNew .tx{flex:1 1 220px;min-width:0;font-size:14px;line-height:1.45;color:var(--ink)}#gNew .tx b{display:block;font-size:15px}#gNew .tx small{color:var(--mut);font-size:12.5px}
+#gNew .bt{display:flex;gap:6px;margin-left:auto}#gNew button{min-height:40px}#gNewX{min-width:40px;padding:0;font-size:18px;background:transparent;border-color:transparent;color:var(--mut)}
 </style>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261218031215">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261218031751">
 </head>
 <body>
 <header>
@@ -134,15 +144,15 @@ textarea{width:100%;min-height:84px;margin-top:8px;font:13px/1.45 ui-monospace,m
 <div class="seg" id="slot" role="group" aria-label="배치안"><span class="lab">배치안</span><button data-s="A">A</button><button data-s="B">B</button><button data-s="C">C</button></div>
 <div class="zoom"><button id="zout" class="sm" aria-label="축소">−</button><button id="zpct" class="sm" aria-label="전체 맞춤">100%</button><button id="zin" class="sm" aria-label="확대">+</button></div>
 <span class="spacer"></span>
-<button id="snap" class="sm on" aria-pressed="true" title="끌 때 다른 가구·벽에 줄 맞춤">자석</button>
-<button id="dims" class="sm on" aria-pressed="true">치수</button>
+<button id="snap" class="sm tg on" aria-pressed="true" title="끌 때 다른 가구·벽에 줄 맞춤"><span class="trk"></span>자석 <span class="tst"></span></button>
+<button id="dims" class="sm tg on" aria-pressed="true" title="도면 치수 숫자 보이기·숨기기"><span class="trk"></span>치수 <span class="tst"></span></button>
 <button id="undo" class="sm" aria-label="되돌리기">↶ 되돌리기</button>
 <button id="clear" class="sm dan">모두 지우기</button>
 <button id="gSave" class="pri sm">저장</button>
 </div>
 <div id="confirm"><span class="warn">이 배치안의 가구를 모두 지울까요?</span><button id="clearYes" class="sm dan">지우기</button><button id="clearNo" class="sm">취소</button></div>
 </div>
-<div class="planwrap">
+<div class="planwrap"><div id="gNew" role="status" aria-live="polite" hidden><span class="ic">!</span><div class="tx"><b>새로 저장된 배치가 있어요</b><span id="gNewT"></span><small id="gNewW" hidden><br>불러오면 이 기기에서 저장하지 않고 고친 내용은 사라져요.</small></div><div class="bt"><button id="gNewGo" class="sm pri">불러오기</button><button id="gNewX" class="sm" aria-label="닫기">✕</button></div></div>
 <div id="unit">단위: 도면 치수 m · 가구 cm</div>
 <svg id="svg" xmlns="http://www.w3.org/2000/svg" aria-label="평면도"></svg>
 <div id="status"></div>
@@ -556,14 +566,18 @@ async function gGet(){
  const j=await r.json();let d=null;try{d=JSON.parse(b64d(j.content||''))}catch(e){}
  return{sha:j.sha,d:d&&d.layouts?d:null};
 }
-function gApply(d){st.layouts={A:clean(d.layouts.A).map(f=>({...f,id:nid()})),B:clean(d.layouts.B).map(f=>({...f,id:nid()})),C:clean(d.layouts.C).map(f=>({...f,id:nid()}))};st.gt=d.t||0;st.gsig=gSig();sel=null;hist=[];render();gMsg(`저장한 배치(${hm(st.gt)})를 불러왔어요.`)}
+let gNewD=null,gNewSkip=0;
+function gNewShow(d){if(!d||!d.t||d.t===st.gt||d.t===gNewSkip)return;gNewD=d;$('gNewT').textContent=`${hm(d.t)}에 저장했어요. 지금 화면과 달라요.`;$('gNewW').hidden=!gDirty();$('gNew').hidden=false}
+function gNewHide(){$('gNew').hidden=true;gNewD=null}
+let gNewBusy=0,gNewAt=0;async function gNewCheck(){if(gNewBusy||document.hidden||Date.now()-gNewAt<20000)return;gNewBusy=1;gNewAt=Date.now();try{const g=await gGet();if(g&&g.d&&g.d.t){gLast(g.d.t);gNewShow(g.d)}}catch(e){}finally{gNewBusy=0}}
+function gApply(d){gNewHide();st.layouts={A:clean(d.layouts.A).map(f=>({...f,id:nid()})),B:clean(d.layouts.B).map(f=>({...f,id:nid()})),C:clean(d.layouts.C).map(f=>({...f,id:nid()}))};st.gt=d.t||0;st.gsig=gSig();sel=null;hist=[];render();gMsg(`저장한 배치(${hm(st.gt)})를 불러왔어요.`)}
 const gDirty=()=>gSig()!==st.gsig&&!(st.gsig===''&&['A','B','C'].every(k=>!st.layouts[k].length));
 async function gPull(manual){
  let g;try{g=await gGet()}catch(e){const L=document.getElementById('gLast');if(L&&/확인하는/.test(L.textContent))L.textContent='마지막 저장: 확인하지 못했어요';gMsg(manual?'저장한 배치를 읽지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.':'저장한 배치를 읽지 못해서 이 기기 배치를 보여 드려요.');return}
  if(g.none||!g.d){gLast(0);if(manual)gMsg('아직 저장한 배치가 없어요.');return}
  const d=g.d;gLast(d.t);
  if(!manual&&d.t===st.gt){if(gDirty())gMsg('저장한 뒤 이 기기에서 고친 게 있어요. 저장을 눌러야 다른 기기에서도 보여요.');return}
- if(gDirty())gAsk(manual?'불러오면 이 기기에서 저장하지 않고 고친 내용이 사라져요.':`저장한 새 배치(${hm(d.t)})가 있어요. 불러오면 이 기기에서 저장하지 않고 고친 내용이 사라져요.`,[['새 배치 불러오기','pri',()=>gApply(d)],['이 기기 배치 그대로 두기','',()=>gMsg('이 기기 배치를 그대로 뒀어요.')]]);
+ if(gDirty()){if(manual)gAsk('불러오면 이 기기에서 저장하지 않고 고친 내용이 사라져요.',[['새 배치 불러오기','pri',()=>gApply(d)],['이 기기 배치 그대로 두기','',()=>gMsg('이 기기 배치를 그대로 뒀어요.')]]);else gNewShow(d)}
  else gApply(d);
 }
 async function gPush(force){
@@ -577,7 +591,7 @@ async function gPush(force){
   const t=Date.now(),body={message:'배치 저장',branch:'main',content:b64e(JSON.stringify({v:1,t,layouts:{A:clean(st.layouts.A),B:clean(st.layouts.B),C:clean(st.layouts.C)}},null,1))};
   if(g&&g.sha)body.sha=g.sha;
   const r=await fetch(G_API,{method:'PUT',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+k,'Content-Type':'application/json'},body:JSON.stringify(body)});
-  if(r.ok){st.gt=t;st.gsig=gSig();save();gLast(t);gMsg(`저장했어요 (${hm(t)}). 다른 기기에서 페이지를 다시 열면 이 배치가 보여요.`);return}
+  if(r.ok){gNewHide();st.gt=t;st.gsig=gSig();save();gLast(t);gMsg(`저장했어요 (${hm(t)}). 다른 기기에서 페이지를 다시 열면 이 배치가 보여요.`);return}
   throw{st:r.status};
  }catch(e){
   const c=e&&e.st;
@@ -641,6 +655,8 @@ $('sGo').onclick=async()=>{const m=t=>{$('sMsg').textContent=t},t=$('sTok').valu
   else m('세팅하지 못했어요. 잠시 뒤 다시 눌러 주세요.');
  }catch(e){m(e instanceof DOMException?'이 브라우저에서는 비밀번호 세팅을 쓸 수 없어요.':'세팅하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.')}finally{$('sGo').disabled=false}};
 $('gSave').onclick=()=>gPush(false);
+$('gNewGo').onclick=()=>{const d=gNewD;if(d)gApply(d)};$('gNewX').onclick=()=>{if(gNewD)gNewSkip=gNewD.t;gNewHide()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)gNewCheck()});addEventListener('focus',()=>gNewCheck());
 $('gLoad').onclick=()=>gPull(true);
 $('gKeyOk').onclick=()=>{const v=$('gKey').value.trim();if(!v){gMsg('토큰 칸이 비어 있어요.');return}try{localStorage.setItem(G_KEY,v)}catch(e){gMsg('이 기기에 토큰을 보관하지 못했어요.');return}$('gKey').value='';$('gKeyBox').hidden=true;gKeyUI();gPush(false)};
 $('gKeyNo').onclick=()=>{$('gKey').value='';$('gKeyBox').hidden=true;gMsg('')};
