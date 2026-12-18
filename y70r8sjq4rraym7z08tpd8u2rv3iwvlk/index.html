@@ -127,7 +127,7 @@ button.tg.on{background:color-mix(in srgb,var(--brand) 12%,var(--panel));color:v
 #gNew .tx{flex:1 1 220px;min-width:0;font-size:14px;line-height:1.45;color:var(--ink)}#gNew .tx b{display:block;font-size:15px}#gNew .tx small{color:var(--mut);font-size:12.5px}
 #gNew .bt{display:flex;gap:6px;margin-left:auto}#gNew button{min-height:40px}#gNewX{min-width:40px;padding:0;font-size:18px;background:transparent;border-color:transparent;color:var(--mut)}
 </style>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261218032049">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261218032823">
 </head>
 <body>
 <header>
@@ -557,25 +557,42 @@ function gKeyUI(){$('gKeyRow').hidden=!(gKey()||memTok)}
 function gAsk(txt,btns){$('gAskTxt').textContent=txt;const r=$('gAskBtns');r.textContent='';for(const[l,cls,fn]of btns){const b=document.createElement('button');b.className='sm '+(cls||'');b.textContent=l;b.onclick=()=>{$('gAsk').hidden=true;fn&&fn()};r.appendChild(b)}$('gAsk').hidden=false}
 const b64d=c=>new TextDecoder().decode(Uint8Array.from(atob(c.replace(/\s/g,'')),ch=>ch.charCodeAt(0)));
 const b64e=t=>{const u=new TextEncoder().encode(t);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
-async function gGet(){
- const h={Accept:'application/vnd.github+json'},k=tok();if(k)h.Authorization='Bearer '+k;
- let r=await fetch(G_API+'?ref=main&_='+Date.now(),{headers:h,cache:'no-store'});
- if(r.status===401&&k)r=await fetch(G_API+'?ref=main&_='+Date.now(),{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
+const G_RAW='https://raw.githubusercontent.com/junsy7/zykbs8u8zfyt/main/y70r8sjq4rraym7z08tpd8u2rv3iwvlk/';
+let gApiBad=0;
+async function rawGet(f){const r=await fetch(G_RAW+f+'?_='+Date.now(),{cache:'no-store'});if(r.status===404)return{none:true};if(!r.ok)throw{st:r.status};return{sha:null,raw:1,txt:await r.text()}}
+async function apiGet(url,k,strict){
+ const h={Accept:'application/vnd.github+json'};if(k)h.Authorization='Bearer '+k;
+ let r=await fetch(url+'?ref=main&_='+Date.now(),{headers:h,cache:'no-store'});
+ if((r.status===401||r.status===403)&&k&&!strict)r=await fetch(url+'?ref=main&_='+Date.now(),{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});
  if(r.status===404)return{none:true};
- if(!r.ok)throw{st:r.status};
- const j=await r.json();let d=null;try{d=JSON.parse(b64d(j.content||''))}catch(e){}
- return{sha:j.sha,d:d&&d.layouts?d:null};
+ if(!r.ok)throw{st:r.status,lim:r.status===403||r.status===429};
+ const j=await r.json();gApiBad=0;return{sha:j.sha,txt:b64d(j.content||'')};
+}
+// 읽기만 할 때(sha 필요 없음)는 GitHub API가 막혀도(요청 한도 등) raw 파일로 읽음
+async function readJson(url,file,k,needSha,preferRaw,strict){
+ let g;
+ if(preferRaw&&!needSha){try{g=await rawGet(file)}catch(e){g=null}}
+ if(!g){try{g=await apiGet(url,k,strict)}catch(e){gApiBad=Date.now();if(needSha)throw e;try{g=await rawGet(file)}catch(e2){throw e}}}
+ if(g.none)return{none:true};
+ let d=null;try{d=JSON.parse(g.txt)}catch(e){}
+ return{sha:g.sha,raw:g.raw,d};
+}
+async function gGet(needSha,preferRaw){
+ const g=await readJson(G_API,'layout.json',tok(),needSha,preferRaw);
+ if(g.none)return g;
+ return{sha:g.sha,raw:g.raw,d:g.d&&g.d.layouts?g.d:null};
 }
 let gNewD=null,gNewSkip=0;
-function gNewShow(d){if(!d||!d.t||d.t===st.gt||d.t===gNewSkip)return;gNewD=d;$('gNewT').textContent=`${hm(d.t)}에 저장했어요. 지금 화면과 달라요.`;$('gNewW').hidden=!gDirty();$('gNew').hidden=false}
+function gNewShow(d){if(!d||!d.t||d.t<=(st.gt||0)||d.t===gNewSkip)return;gNewD=d;$('gNewT').textContent=`${hm(d.t)}에 저장했어요. 지금 화면과 달라요.`;$('gNewW').hidden=!gDirty();$('gNew').hidden=false}
 function gNewHide(){$('gNew').hidden=true;gNewD=null}
-let gNewBusy=0,gNewAt=0;async function gNewCheck(){if(gNewBusy||document.hidden||Date.now()-gNewAt<20000)return;gNewBusy=1;gNewAt=Date.now();try{const g=await gGet();if(g&&g.d&&g.d.t){gLast(g.d.t);gNewShow(g.d)}}catch(e){}finally{gNewBusy=0}}
+let gNewBusy=0,gNewAt=0;async function gNewCheck(){if(gNewBusy||document.hidden||Date.now()-gNewAt<60000)return;gNewBusy=1;gNewAt=Date.now();try{const g=await gGet(false,true);if(g&&g.d&&g.d.t){gLast(g.d.t);gNewShow(g.d)}}catch(e){}finally{gNewBusy=0}}
 function gApply(d){gNewHide();st.layouts={A:clean(d.layouts.A).map(f=>({...f,id:nid()})),B:clean(d.layouts.B).map(f=>({...f,id:nid()})),C:clean(d.layouts.C).map(f=>({...f,id:nid()}))};st.gt=d.t||0;st.gsig=gSig();sel=null;hist=[];render();gMsg(`저장한 배치(${hm(st.gt)})를 불러왔어요.`)}
 const gDirty=()=>gSig()!==st.gsig&&!(st.gsig===''&&['A','B','C'].every(k=>!st.layouts[k].length));
 async function gPull(manual){
- let g;try{g=await gGet()}catch(e){const L=document.getElementById('gLast');if(L&&/확인하는/.test(L.textContent))L.textContent='마지막 저장: 확인하지 못했어요';gMsg(manual?'저장한 배치를 읽지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.':'저장한 배치를 읽지 못해서 이 기기 배치를 보여 드려요.');return}
+ let g;try{g=await gGet()}catch(e){const L=document.getElementById('gLast');if(L&&/확인하는/.test(L.textContent))L.textContent='마지막 저장: 확인하지 못했어요';gMsg(manual?'저장한 배치를 읽지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.':'저장한 배치를 지금 읽지 못해서 이 기기 배치를 보여 드려요. 잠시 뒤 새로고침해 보세요.');return}
  if(g.none||!g.d){gLast(0);if(manual)gMsg('아직 저장한 배치가 없어요.');return}
  const d=g.d;gLast(d.t);
+ if(g.raw&&st.gt&&d.t<st.gt){gLast(st.gt);return}
  if(!manual&&d.t===st.gt){if(gDirty())gMsg('저장한 뒤 이 기기에서 고친 게 있어요. 저장을 눌러야 다른 기기에서도 보여요.');return}
  if(gDirty()){if(manual)gAsk('불러오면 이 기기에서 저장하지 않고 고친 내용이 사라져요.',[['새 배치 불러오기','pri',()=>gApply(d)],['이 기기 배치 그대로 두기','',()=>gMsg('이 기기 배치를 그대로 뒀어요.')]]);else gNewShow(d)}
  else gApply(d);
@@ -585,7 +602,7 @@ async function gPush(force){
   if(L&&L.d){$('gPwBox').hidden=false;$('gPwBox').scrollIntoView({block:'center',behavior:'smooth'});$('gPw').focus({preventScroll:true});gMsg('비밀번호를 넣어 주세요.')}else{gMsg('아직 비밀번호 세팅이 안 돼 있어요. 아래 "비밀번호 세팅"에서 토큰과 비밀번호를 먼저 넣어 주세요.');$('gSetup').open=true;$('gSetup').scrollIntoView({block:'center',behavior:'smooth'})}return}
  $('gSave').disabled=true;gMsg('저장하는 중이에요...');
  try{
-  let g;try{g=await gGet()}catch(e){g=null;if(e&&e.st)throw e;throw{net:1}}
+  let g;try{g=await gGet(true)}catch(e){g=null;if(e&&e.st)throw e;throw{net:1}}
   if(g&&g.d)gLast(g.d.t);
   if(!force&&g&&g.d&&g.d.t&&g.d.t!==st.gt){const d=g.d;gMsg('');gAsk(`${hm(d.t)}에 먼저 저장된 새 배치가 있어요.`,[['최신 배치 불러오기','pri',()=>gApply(d)],['이 기기 배치로 덮어쓰기','dan',()=>gPush(true)],['취소','',()=>gMsg('저장을 취소했어요.')]]);return}
   const t=Date.now(),body={message:'배치 저장',branch:'main',content:b64e(JSON.stringify({v:1,t,layouts:{A:clean(st.layouts.A),B:clean(st.layouts.B),C:clean(st.layouts.C)}},null,1))};
@@ -611,7 +628,7 @@ const b64u8=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 async function aesKey(pw,salt,iter){const base=await crypto.subtle.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function lockTok(t,pw){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await aesKey(pw,salt,ITER),te.encode(t)));return{v:1,kdf:'PBKDF2-SHA256',iter:ITER,alg:'AES-GCM',salt:u8b64(salt),iv:u8b64(iv),ct:u8b64(ct)}}
 async function unlockTok(L,pw){const k=await aesKey(pw,b64u8(L.salt),L.iter||ITER);return td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u8(L.iv)},k,b64u8(L.ct)))}
-async function lockGet(auth){const h={Accept:'application/vnd.github+json'};if(auth)h.Authorization='Bearer '+auth;const r=await fetch(G_LOCK+'?ref=main&_='+Date.now(),{headers:h,cache:'no-store'});if(r.status===404)return{none:true};if(!r.ok)throw{st:r.status};const j=await r.json();let d=null;try{d=JSON.parse(b64d(j.content||''));if(!d.ct||!d.salt||!d.iv)d=null}catch(e){}return{sha:j.sha,d}}
+async function lockGet(auth,preferRaw){const g=await readJson(G_LOCK,'key.json',auth,!!auth,preferRaw&&!auth,!!auth);if(g.none)return{none:true};let d=g.d;if(!d||!d.ct||!d.salt||!d.iv)d=null;return{sha:g.sha,raw:g.raw,d}}
 $('gPwOk').onclick=async()=>{const pw=$('gPw').value;if(!pw){gMsg('비밀번호 칸이 비어 있어요.');return}
  $('gPwOk').disabled=true;gMsg('비밀번호를 확인하는 중이에요...');
  try{const L=await lockGet();if(!L.d){gMsg('아직 비밀번호 세팅이 안 돼 있어요.');return}
@@ -622,7 +639,7 @@ $('gPwNo').onclick=()=>{$('gPw').value='';$('gPwBox').hidden=true;gMsg('')};
 function sMode(has){$('sSum').textContent=has?'비밀번호 변경':'비밀번호 세팅';$('sChange').hidden=!has;$('sFresh').hidden=has;$('sGo').textContent=has?'토큰으로 다시 세팅하기':'세팅하기';$('sFreshNote').textContent=has?'새 GitHub 토큰과 새 비밀번호로 처음부터 다시 잠가요. 예전 비밀번호는 더 이상 쓰이지 않아요.':'처음 한 번만 해요. 토큰은 비밀번호로 잠가서 저장소에 올라가고, 그다음부터는 어느 기기에서든 비밀번호만 치면 저장할 수 있어요.'}
 function sFreshOpen(){$('gSetup').open=true;$('sFresh').hidden=false}
 $('sFreshLink').onclick=e=>{e.preventDefault();$('sFresh').hidden=!$('sFresh').hidden};
-async function sCheck(){try{const L=await lockGet();sMode(!!(L&&L.d))}catch(e){}}
+async function sCheck(){try{const L=await lockGet(null,true);sMode(!!(L&&L.d))}catch(e){}}
 $('cGo').onclick=async()=>{const m=t=>{$('cMsg').textContent=t},cur=$('cPw').value,p=$('cPw1').value,p2=$('cPw2').value;
  if(!cur){m('지금 비밀번호 칸이 비어 있어요.');return}
  if(!p){m('새 비밀번호 칸이 비어 있어요.');return}
@@ -632,6 +649,7 @@ $('cGo').onclick=async()=>{const m=t=>{$('cMsg').textContent=t},cur=$('cPw').val
   let L;try{L=await lockGet()}catch(e){m('비밀번호 정보를 읽지 못했어요. 잠시 뒤 다시 눌러 주세요.');return}
   if(!L.d){sMode(false);m('');$('sMsg').textContent='아직 세팅이 안 돼 있어요. 토큰과 비밀번호로 먼저 세팅해 주세요.';return}
   let t;try{t=await unlockTok(L.d,cur)}catch(e){$('cPw').value='';m('지금 비밀번호가 맞지 않아요.');return}
+  if(!L.sha){try{L.sha=(await lockGet(t)).sha}catch(e){m('비밀번호 정보를 읽지 못했어요. 잠시 뒤 다시 눌러 주세요.');return}}
   const body={message:'비밀번호 변경',branch:'main',sha:L.sha,content:b64e(JSON.stringify(await lockTok(t,p),null,1))};
   const r=await fetch(G_LOCK,{method:'PUT',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(body)});
   if(r.ok){memTok=t;gKeyUI();$('cPw').value='';$('cPw1').value='';$('cPw2').value='';m('비밀번호를 바꿨어요. 이제 어느 기기에서든 새 비밀번호로 저장하면 돼요.'+(p.length<12?' 짧은 비밀번호는 풀리기 쉬워요. 나중에 길게 바꿔 두면 더 안전해요.':''));return}
