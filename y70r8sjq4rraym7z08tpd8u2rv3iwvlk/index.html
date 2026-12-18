@@ -117,7 +117,7 @@ textarea{width:100%;min-height:84px;margin-top:8px;font:13px/1.45 ui-monospace,m
 .planwrap{background:var(--plan)}#selwrap,#selwrap #selbar,#selwrap #selbar[hidden]{background:var(--plan)!important;border:0!important;box-shadow:none!important}
 @media(max-width:599px){#selwrap #selbar{flex-wrap:wrap;gap:6px;padding:6px 8px;justify-content:space-between}#selName{display:none}#selbar button{min-height:40px;padding:0 10px;font-size:14px}#selbar .ar{width:36px;padding:0;font-size:16px}#selbar .rot{min-width:0;min-height:40px;font-size:15px;padding:0 10px;flex:1 1 auto}}
 </style>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261218025436">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261218030207">
 </head>
 <body>
 <header>
@@ -299,7 +299,7 @@ const FIX=[
 // 사진을 본뜬 고정 설비(그림만, 가구 배치에는 영향 없음)
 const PART=[[270,527,283,821],[483,512,493,821],[1110,226,1198,232],[1121,351,1198,362]];
 const EXTRA=[[324,300,365,402]];
-function FXTOP(lw){const R=(r,a,rx=0)=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]-r[0]}" height="${r[3]-r[1]}" rx="${rx}" ${a}/>`;let o='<g pointer-events="none">';o+=R([765.6,43,834.4,47],'fill="#e2dfd5"');o+=R([666,10,754,41],'fill="#d3d6d8" stroke="#6f7478" stroke-width="1.4"',4)+R([672,14,748,37],'fill="#eceeef" stroke="#a3a8ac" stroke-width="'+lw+'"',3)+`<circle cx="712" cy="19" r="4" fill="#e4e6e7" stroke="#8c9195" stroke-width="1.2"/><circle cx="712" cy="19" r="1.5" fill="#8c9195"/>`;for(let x=675;x<=703;x+=4)o+=`<line x1="${x}" y1="29" x2="${x}" y2="36" stroke="#7e8387" stroke-width="1"/>`;o+=`<line x1="674" y1="36" x2="746" y2="36" stroke="#5e6367" stroke-width="1.4"/><line x1="674" y1="15" x2="674" y2="36" stroke="#5e6367" stroke-width="1.2"/>`;
+function FXTOP(lw){const R=(r,a,rx=0)=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]-r[0]}" height="${r[3]-r[1]}" rx="${rx}" ${a}/>`;let o='<g pointer-events="none">';o+=R([765.6,43,834.4,47],'fill="#e2dfd5"');o+=`<path d="M590 10H807V176.5H765V45H590Z" fill="#d4d2c9" stroke="#b3aea2" stroke-width="${lw}"/>`;o+=R([666,10,754,41],'fill="#d3d6d8" stroke="#6f7478" stroke-width="1.4"',4)+R([672,14,748,37],'fill="#eceeef" stroke="#a3a8ac" stroke-width="'+lw+'"',3)+`<circle cx="712" cy="19" r="4" fill="#e4e6e7" stroke="#8c9195" stroke-width="1.2"/><circle cx="712" cy="19" r="1.5" fill="#8c9195"/>`;for(let x=675;x<=703;x+=4)o+=`<line x1="${x}" y1="29" x2="${x}" y2="36" stroke="#7e8387" stroke-width="1"/>`;o+=`<line x1="674" y1="36" x2="746" y2="36" stroke="#5e6367" stroke-width="1.4"/><line x1="674" y1="15" x2="674" y2="36" stroke="#5e6367" stroke-width="1.2"/>`;
  o+=R([790,84,808,162],'fill="#d8e1e6" stroke="#b6c3ca" stroke-width="'+lw+'"',1.5)+R([779,94,792,153],'fill="#b9bcbe" stroke="#7d8286" stroke-width="'+lw+'"',1.5)+R([780.5,96,790.5,110],'fill="#3c3f42" stroke="#1f2224" stroke-width=".9"',1.5)+R([780.5,112,790.5,126],'fill="#3c3f42" stroke="#1f2224" stroke-width=".9"',1.5);for(const y of[133,140,147])o+=`<path d="M782.5 ${y-1.5}L785.5 ${y+1}L788.5 ${y-1.5}" fill="none" stroke="#55595c" stroke-width=".9"/>`;
  return o+'</g>'}
 function FXSVG(lw){const W='fill="#f4f4f2" stroke="#9fa3a6" stroke-width="'+lw+'"',G='fill="#e2dfd5" stroke="#b3aea2" stroke-width="'+lw+'"';let o='<g pointer-events="none">';
