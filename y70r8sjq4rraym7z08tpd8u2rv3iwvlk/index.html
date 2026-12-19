@@ -128,7 +128,7 @@ button.tg.on{background:color-mix(in srgb,var(--brand) 12%,var(--panel));color:v
 #gNew .tx{flex:1 1 220px;min-width:0;font-size:14px;line-height:1.45;color:var(--ink)}#gNew .tx b{display:block;font-size:15px}#gNew .tx small{color:var(--mut);font-size:12.5px}
 #gNew .bt{display:flex;gap:6px;margin-left:auto}#gNew button{min-height:40px}#gNewX{min-width:40px;padding:0;font-size:18px;background:transparent;border-color:transparent;color:var(--mut)}
 </style>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261219132856">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261219134604">
 </head>
 <body>
 <header>
@@ -165,7 +165,7 @@ button.tg.on{background:color-mix(in srgb,var(--brand) 12%,var(--panel));color:v
 <button id="nl" class="ar" aria-label="왼쪽으로">←</button><button id="nu" class="ar" aria-label="위로">↑</button><button id="nd" class="ar" aria-label="아래로">↓</button><button id="nr" class="ar" aria-label="오른쪽으로">→</button>
 <button id="dup">복제</button>
 <button id="del" class="dan">삭제</button>
-</div><div id="wallbar" hidden><span id="wTxt"></span><button id="wl" class="ar" aria-label="벽을 왼쪽으로">←</button><button id="wr" class="ar" aria-label="벽을 오른쪽으로">→</button><button id="wDel" class="dan">벽 없애기</button><button id="wReset">원래대로</button><button id="wBi">붙박이장 넣기</button><button id="wAll">모든 벽 원래대로</button><button id="wDone" class="pri">끝내기</button></div></div>
+</div><div id="wallbar" hidden><span id="wTxt"></span><button id="wl" class="ar" aria-label="벽을 왼쪽으로">←</button><button id="wr" class="ar" aria-label="벽을 오른쪽으로">→</button><button id="wu" class="ar" aria-label="위로" hidden>↑</button><button id="wd" class="ar" aria-label="아래로" hidden>↓</button><button id="wDel" class="dan">벽 없애기</button><button id="wReset">원래대로</button><button id="wBi">붙박이장 넣기</button><button id="wAll">전부 원래대로</button><button id="wDone" class="pri">끝내기</button></div></div>
 </section>
 
 <aside id="side">
@@ -319,7 +319,7 @@ function FXTOP(lw){const R=(r,a,rx=0)=>`<rect x="${r[0]}" y="${r[1]}" width="${r
 function FXSVG(lw){const W='fill="#f4f4f2" stroke="#9fa3a6" stroke-width="'+lw+'"',G='fill="#e2dfd5" stroke="#b3aea2" stroke-width="'+lw+'"';let o='<g pointer-events="none">';
  const R=(r,a,rx=0)=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]-r[0]}" height="${r[3]-r[1]}" rx="${rx}" ${a}/>`,E=(cx,cy,rx,ry,a)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" ${a}/>`;
  for(const r of EXTRA)o+=R(r,G);
- o+=R([211,386,324,402],'fill="url(#st)"');
+ o+=R(ESTR,'fill="url(#st)"');
  // 욕실1: 욕조·세면대·변기
  o+=R([2,304,148,370],W,6)+R([12,312,140,362],'fill="#fbfbfa" stroke="#c3c7ca" stroke-width="'+lw+'"',14)+`<circle cx="20" cy="337" r="3" fill="#b4b9bd"/>`;
  o+=R([2,378,50,420],W,3)+E(24,399,15,11,'fill="#fbfbfa" stroke="#c3c7ca" stroke-width="'+lw+'"');
@@ -368,16 +368,17 @@ const WALLS=[
  {id:'U1',ax:'x',L:'util',R:'kit',a:575,b:590,s0:-20,s1:144.5,cut:[144.5],mn:-80,mx:50,minL:100,fillR:1,lbl:'b',dims:[[[380,-75,575,-75],1],[[590,-75,835,-75],0]],dmerge:[[380,-75,575,-75],[590,-75,835,-75]],dmv:[[612,-20,612,45],[612,45,612,142.5],[612,142.5,612,202.5]],dash:[[[601,80,765,80],0],[[380,116,557,116],1]],dashmv:[[557,34,557,116]],att:['gls']},
  {id:'U2',ax:'y',L:'util',R:'solid',nm:'다용도실 아래 벽(수납장 쪽)',a:137,b:152,s0:380,s1:534,cut:[534],mn:0,mx:120,minR:15,noDel:1},
  {id:'P1',ax:'y',L:'solid',R:'pan',Rx:['solid'],nm:'팬트리 위 벽(수납장 쪽)',a:332,b:342,s0:380,s1:528,cut:[],mn:-32,mx:20,minL:0,minR:40,noDel:1,dims:[[[391,342,391,402],0]],dmv:[[403,330,528,330]]},
- {id:'P2',ax:'x',L:'pan',R:'kit',a:528,b:540,s0:337,s1:402,cut:[337],mn:-45,mx:35,minR:15,lbl:'b',dims:[[[403,330,528,330],1],[[540,340,765,340],0]]},
+ {id:'P2',ax:'x',L:'pan',Lx:['solid'],R:'kit',nm:'팬트리 오른쪽 벽(위로 쭉, 주방 쪽)',a:528,b:540,s0:150,s1:402,cut:[],mn:-45,mx:35,minR:15,lbl:'b',att:[['fix1','lo']],dims:[[[403,330,528,330],1],[[540,340,765,340],0]]},
+ {id:'P3',ax:'x',L:'ent',R:'pan',Rx:['solid'],nm:'팬트리 왼쪽 벽(현관 쪽)',a:365,b:403,s0:300,s1:402,cut:[],mn:-60,mx:45,minL:120,fillR:1,lbl:'b',att:[['ext','mv'],['estr','hi']],dims:[[[403,330,528,330],0],[[165,-75,365,-75],1]],dmv:[[345,300,345,402],[391,342,391,402]]},
  {id:'D1',ax:'y',L:'dress',R:'powder',a:226,b:232,s0:1028,s1:1198,cut:[],mn:-40,mx:5,minL:70,minR:110,dash:[],dashmv:[[1035,220,1158,220]]},
- {id:'A1',ax:'y',L:'hall',Lx:['liv'],R:'alpha',nm:'알파룸 위 벽(복도 쪽)',a:512,b:527,s0:165,s1:843,cut:[],mn:0,mx:0,auto:1},
- {id:'B2T',ax:'y',L:'hall',R:'b2',nm:'침실2 위 벽(복도 쪽)',a:512,b:527,s0:0,s1:493,cut:[],mn:0,mx:0,auto:1},
+ {id:'A1',ax:'y',L:'hall',Lx:['liv'],R:'alpha',nm:'알파룸 위 벽(복도 쪽)',a:512,b:527,s0:165,s1:843,cut:[],mn:0,mx:0},
+ {id:'B2T',ax:'y',L:'hall',R:'b2',nm:'침실2 위 벽(복도 쪽)',a:512,b:527,s0:0,s1:493,cut:[],mn:0,mx:0},
  {id:'D4',ax:'y',L:'powder',R:'b1',a:349,b:364,s0:1018,s1:1198,cut:[1018],mn:0,mx:100,minL:120,minR:150,lbl:'b',dims:[[[1253,116,1253,364],1],[[1253,364,1253,664],0]],dmerge:[[1253,116,1253,364],[1253,364,1253,664]]}
 ];
 const RN=id=>id==='solid'?'수납장':ROOMS.find(r=>r.id===id).name;
 const WNAME=W=>W.nm||`${RN(W.L)} | ${RN(W.R)} 벽`;
-const GLS=[576,5,589,120];
-const W0={rooms:ROOMS.map(rm=>rm.r.map(r=>r.slice())),solid:SOLID.map(r=>r.slice()),part:PART.map(r=>r.slice()),doors:DOORS.map(r=>r.slice()),dj:DJ.map(r=>r.slice()),wins:WINS.map(r=>r.slice()),dims:DIMS.slice(),dash:DASH.map(r=>r.slice()),sw:SWL.map(r=>r.slice()),gls:GLS.slice(),bi:BUILTIN.slice(),fix0:FIX[0].r.slice()};
+const GLS=[576,5,589,120],ESTR=[211,386,324,402];
+const W0={rooms:ROOMS.map(rm=>rm.r.map(r=>r.slice())),solid:SOLID.map(r=>r.slice()),part:PART.map(r=>r.slice()),doors:DOORS.map(r=>r.slice()),dj:DJ.map(r=>r.slice()),wins:WINS.map(r=>r.slice()),dims:DIMS.slice(),dash:DASH.map(r=>r.slice()),sw:SWL.map(r=>r.slice()),gls:GLS.slice(),bi:BUILTIN.slice(),fix0:FIX[0].r.slice(),fix1:FIX[1].r.slice(),ext:EXTRA[0].slice(),estr:ESTR.slice()};
 const sameR=(a,b)=>a.length>=4&&a.every((v,i)=>i>3||v===b[i]);
 const djOf=W0.dj.map(d=>W0.doors.findIndex(e=>sameR(d,e))),winOf=W0.wins.map(w=>W0.doors.findIndex(e=>sameR(w,e)));
 const swOf=W0.sw.map(s=>W0.doors.findIndex(d=>s[0]>=d[0]-3&&s[0]<=d[2]+3&&s[1]>=d[1]-3&&s[1]<=d[3]+3));
@@ -393,8 +394,16 @@ function doorRange(dr,rects,sides){const hz=dr[2]-dr[0]>=dr[3]-dr[1],u0=hz?0:1,v
  return A&&B?{lo:Math.max(A[0],B[0]),hi:Math.min(A[1],B[1]),a:ia,b:ib}:null}
 const roomRects=rs=>rs.flatMap((L,i)=>L.map(r=>({id:ROOMS[i].id,r})));
 const DR0=W0.doors.map(d=>doorRange(d,roomRects(W0.rooms)));
+// 문이 달린 벽: 그 문 양쪽 방이 다른 벽을 없애서 이미 이어지면, 이 벽은 혼자 남아 이상하니 같이 없앰
+for(const W of WALLS){const n0=W.ax==='x'?0:1,n1=n0+2,s0=1-n0,s1=s0+2,inB=v=>v>=W.a-2&&v<=W.b+2,mL=[W.L,...(W.Lx||[])],mR=[W.R,...(W.Rx||[])];
+ W.auto=!W.noDel&&W0.doors.some((d,i)=>{const S=DR0[i];return S&&inB(d[n0])&&inB(d[n1])&&Math.min(d[s1],W.s1)-Math.max(d[s0],W.s0)>.5&&([...S.a].some(id=>mL.includes(id))&&[...S.b].some(id=>mR.includes(id))||[...S.b].some(id=>mL.includes(id))&&[...S.a].some(id=>mR.includes(id)))})}
 function wState(){const w=(st.walls||{})[st.slot]||{};return WALLS.map(W=>{const x=w[W.id]||{};return{W,d:Math.round(+x.d||0),o:!!x.o&&!W.noDel}})}
 const biOn=()=>!!(((st.walls||{})[st.slot]||{}).bi);
+// 아일랜드(아래 상판 0.6) 옮기기: 원래 자리에서 x,y만큼, o=없앰
+const ISLX=[-10,188],ISLY=[-97,618];
+const islSt=()=>{const s=((st.walls||{})[st.slot]||{}).isl||{};return{x:Math.max(ISLX[0],Math.min(ISLX[1],Math.round(+s.x||0))),y:Math.max(ISLY[0],Math.min(ISLY[1],Math.round(+s.y||0))),o:!!s.o}};
+const islSet=ch=>{st.walls=st.walls||{};const w=st.walls[st.slot]=st.walls[st.slot]||{},v={...islSt(),...ch};v.x=Math.max(ISLX[0],Math.min(ISLX[1],v.x));v.y=Math.max(ISLY[0],Math.min(ISLY[1],v.y));if(v.x||v.y||v.o)w.isl=v;else delete w.isl};
+const I975=W0.dims.findIndex(D=>sameR(D,[612,45,612,142.5])),I06=W0.dims.findIndex(D=>sameR(D,[612,142.5,612,202.5]));
 const OPENR=['hall','liv','kit','ent'];
 const memL=W=>[W.L,...(W.Lx||[])],memR=W=>[W.R,...(W.Rx||[])];
 // 없앤 벽 때문에 방이 거실·복도 쪽과 트이면, 그 방과 복도 사이 벽(문 포함)도 같이 없앰
@@ -403,7 +412,7 @@ function effWalls(ws){const par={},f=x=>par[x]&&par[x]!==x?f(par[x]):x,u=(a,b)=>
  let ch=true;while(ch){ch=false;for(const x of out){if(x.o||!x.W.auto)continue;if(f(x.W.L)===f(x.W.R)){x.o=true;x.auto=true;u(x.W.L,x.W.R);ch=true}}}return out}
 function derive(ws){ws=effWalls(ws);
  const R=W0.rooms.map((rs,k)=>rs.map(r=>({id:ROOMS[k].id,r:r.slice(),g:r,sp:0})));const S=W0.solid.map(r=>({id:'solid',r:r.slice(),g:r,sp:0}));let part=W0.part.map(r=>r.slice());
- const dm=W0.doors.map(r=>({r:r.slice(),gone:0,inw:0,nv:0,nax:0}));const merges=[];let ok=true;const at={gls:W0.gls.slice()};
+ const dm=W0.doors.map(r=>({r:r.slice(),gone:0,inw:0,nv:0,nax:0}));const merges=[];let ok=true;const at={gls:W0.gls.slice(),fix1:W0.fix1.slice(),ext:W0.ext.slice(),estr:W0.estr.slice()};
  for(const{W,d,o}of ws){if(!d&&!o)continue;
   const n0=W.n0,n1=n0+2,s0=1-n0,s1=s0+2,mid=(W.a+W.b)/2,inB=v=>v>=W.a-2&&v<=W.b+2,ov=q=>Math.min(q[s1],W.s1)-Math.max(q[s0],W.s0)>.5;
   const lists=[...R,S];
@@ -417,10 +426,11 @@ function derive(ws){ws=effWalls(ws);
   for(const{p,sz}of Lr){const m=p.id==='solid'?(W.minL??15):(W.minL??80);if(p.r[n1]-p.r[n0]<Math.min(m,sz)-.01)ok=false}
   for(const{p,sz}of Rr){const m=p.id==='solid'?(W.minR??15):(W.minR??80);if(p.r[n1]-p.r[n0]<Math.min(m,sz)-.01)ok=false}
   part=part.filter(q=>{if(inB(q[n0])&&inB(q[n1])&&ov(q)){if(o)return false;q[n0]+=d;q[n1]+=d}return true});
+  for(const p of S){const q=p.r;if(mem.has('solid')&&inB(q[n0])&&inB(q[n1])&&ov(q)){if(o){q[n1]=q[n0]}else{q[n0]+=d;q[n1]+=d}}}
   const dOk=i=>{const S=DR0[i];if(!S)return true;return[...S.a,...S.b].every(id=>mem.has(id))&&[...S.a].some(id=>mL.has(id))&&[...S.b].some(id=>mR.has(id))||[...S.b].some(id=>mL.has(id))&&[...S.a].some(id=>mR.has(id))};
   for(const[di,m]of dm.entries()){const q=m.r;if(!m.gone&&inB(q[n0])&&inB(q[n1])&&ov(q)&&dOk(di)){m.inw=1;if(o)m.gone=1;else{q[n0]+=d;q[n1]+=d;m.nv+=d;m.nax=n0}}}
-  for(const k of W.att||[]){const q=at[k];if(!q)continue;if(o)at[k]=null;else{q[n0]+=d;q[n1]+=d}}
-  if(o){const Lq=Lr.map(x=>x.p.r),Rq=Rr.map(x=>x.p.r);if(Lq.length&&Rq.length){const y0=Math.max(Math.min(...Lq.map(q=>q[s0])),Math.min(...Rq.map(q=>q[s0]))),y1=Math.min(Math.max(...Lq.map(q=>q[s1])),Math.max(...Rq.map(q=>q[s1])));
+  for(const A of W.att||[]){const[k,md]=Array.isArray(A)?A:[A,'del'];const q=at[k];if(!q)continue;if(md==='del'){if(o)at[k]=null;else{q[n0]+=d;q[n1]+=d}}else if(md==='mv'){q[n0]+=d;q[n1]+=d}else if(md==='lo')q[n0]+=d;else if(md==='hi')q[n1]+=d}
+  if(o){const Lq=Lr.filter(x=>x.p.id!=='solid').map(x=>x.p.r),Rq=Rr.filter(x=>x.p.id!=='solid').map(x=>x.p.r);if(Lq.length&&Rq.length){const y0=Math.max(Math.min(...Lq.map(q=>q[s0])),Math.min(...Rq.map(q=>q[s0]))),y1=Math.min(Math.max(...Lq.map(q=>q[s1])),Math.max(...Rq.map(q=>q[s1])));
    if(y1>y0&&Math.min(...Rq.map(q=>q[n0]))-Math.max(...Lq.map(q=>q[n1]))>1){const f=[0,0,0,0];f[n0]=W.a+d;f[n1]=W.b+d;f[s0]=y0;f[s1]=y1;const rid=W.fillR?W.R:W.L,li=ROOMS.findIndex(r=>r.id===rid);R[li].push({id:rid,r:f,g:null,sp:1,fill:1})}}merges.push([W.L,W.R,W.lbl])}}
  const all=R.flat();
  for(let i=0;i<dm.length;i++){const m=dm[i];if(m.gone||m.inw)continue;const A0=DR0[i];if(!A0)continue;const q=m.r,hz=q[2]-q[0]>=q[3]-q[1],u=hz?0:1;
@@ -447,11 +457,12 @@ function derive(ws){ws=effWalls(ws);
   for(const[i,e]of W.dashI)if(i>=0&&dash[hr(i)])dash[hr(i)][e?n1:n0]+=d;
   for(const i of W.dashmvI)if(i>=0&&dash[hr(i)]){dash[hr(i)][n0]+=d;dash[hr(i)][n1]+=d}
   if(o)for(const[i,j]of W.djI){const a=dash[hr(i)],b=dash[hr(j)];if(a&&b&&a!==b&&a[1]===a[3]&&b[1]===b[3]&&a[1]===b[1]){a[2]=b[2];dash[hr(j)]=null;hal[hr(j)]=hr(i)}}}
+ {const I=islSt();if(I.o){if(I975>=0)dims[dr(I975)]=null;if(I06>=0)dims[dr(I06)]=null}else if(I.y){const a=I975>=0&&cw(I975);if(a)a[3]+=I.y;const b=I06>=0&&cw(I06);if(b){b[1]+=I.y;b[3]+=I.y}}}
  for(const D of dims)if(D&&D._o){D[4]=+(((D[0]===D[2]?D[3]-D[1]:D[2]-D[0]))/100).toFixed(3)+'m'}
  const solid=S.filter(p=>p.r[2]-p.r[0]>=1&&p.r[3]-p.r[1]>=1).map(p=>p.r);
  return{ok,R,solid,part,doors,dj,wins,sw,dims:dims.filter(Boolean),dash:dash.filter(Boolean),merges,at}}
 let wKey=null;
-function applyWalls(){const ws=effWalls(wState()),bi=biOn(),k=JSON.stringify([ws.map(x=>[x.d,x.o]),bi]);if(k===wKey)return;wKey=k;SPR.clear();
+function applyWalls(){const ws=effWalls(wState()),bi=biOn(),k=JSON.stringify([ws.map(x=>[x.d,x.o]),bi,islSt()]);if(k===wKey)return;wKey=k;SPR.clear();
  const G=derive(ws);
  ROOMS.forEach((rm,i)=>{rm.r=G.R[i].map(p=>{if(p.sp)SPR.add(p.r);return p.r});delete rm._lb;delete rm._nm;delete rm._hide;
   const g0=W0.rooms[i][rm.lr??0],gp=G.R[i].filter(p=>p.g===g0);if(gp.length>1||(gp[0]&&gp[0].r.some((v,j)=>v!==g0[j])))rm._lb=[Math.min(...gp.map(p=>p.r[0])),Math.min(...gp.map(p=>p.r[1])),Math.max(...gp.map(p=>p.r[2])),Math.max(...gp.map(p=>p.r[3]))]});
@@ -466,16 +477,25 @@ function applyWalls(){const ws=effWalls(wState()),bi=biOn(),k=JSON.stringify([ws
  PART.splice(0,PART.length,...G.part);DOORS.splice(0,DOORS.length,...G.doors);DJ.splice(0,DJ.length,...G.dj);WINS.splice(0,WINS.length,...G.wins);
  DIMS.splice(0,DIMS.length,...G.dims);for(const D of DIMS)if(D._o&&typeof DCOL!=='undefined'&&DCOL.has(D._o))DCOL.set(D,DCOL.get(D._o));
  DASH.splice(0,DASH.length,...G.dash);SWL.splice(0,SWL.length,...G.sw);
- GLS.splice(0,GLS.length,...(G.at.gls||[]));BUILTIN.splice(0,BUILTIN.length,...(bi?W0.bi:[]));
+ GLS.splice(0,GLS.length,...(G.at.gls||[]));{const I=islSt(),f=G.at.fix1;FIX[1].r.splice(0,4,f[0]+I.x,f[1]+I.y,f[2]+I.x,f[3]+I.y);FIX[1].hide=I.o;FIX[1]._b=f}EXTRA.splice(0,EXTRA.length,G.at.ext);ESTR.splice(0,4,...G.at.estr);BUILTIN.splice(0,BUILTIN.length,...(bi?W0.bi:[]));
  {const kit=ROOMS.find(r=>r.id==='kit');FIX[0].r[0]=kit.r[0][0]}
  for(const x of ws){const W=x.W,n0=W.n0,n1=n0+2,s0=1-n0,s1=s0+2,a=W.a+x.d,b=W.b+x.d,ov=q=>Math.min(q[s1],W.s1)-Math.max(q[s0],W.s0)>.5,pick=id=>id==='solid'?SOLID:ROOMS.find(r=>r.id===id).r,pk=ids=>[...new Set(ids)].flatMap(pick);
   const L=pk(memL(W)).filter(q=>ov(q)&&Math.abs(q[n1]-a)<=(W.a===W.b?2:Math.max(2,(W.b-W.a)/2+1))&&(q[n0]+q[n1])/2<(a+b)/2),Rr=pk(memR(W)).filter(q=>ov(q)&&Math.abs(q[n0]-b)<=Math.max(2,(W.b-W.a)/2+1)&&(q[n0]+q[n1])/2>(a+b)/2);
   if(!L.length||!Rr.length){W._ext=null;continue}const y0=Math.max(Math.min(...L.map(q=>q[s0])),Math.min(...Rr.map(q=>q[s0]))),y1=Math.min(Math.max(...L.map(q=>q[s1])),Math.max(...Rr.map(q=>q[s1])));
   const e=[0,0,0,0];e[n0]=a;e[n1]=b;e[s0]=y0;e[s1]=y1;W._ext=e;W._lw=Math.max(...L.map(q=>q[n1]-q[n0]));W._rw=Math.max(...Rr.map(q=>q[n1]-q[n0]));W._mw=Math.max(...Rr.map(q=>q[n1]))-Math.min(...L.map(q=>q[n0]))}}
+// 자석: 옮기는 벽 면이 다른 벽 면과 줄이 맞으면 붙고 정렬선 표시
+function wSnap(id,raw){const x=wState().find(q=>q.W.id===id),W=x.W,n0=W.n0,n1=n0+2,s0=1-n0,s1=s0+2,cur=x.d,th=8/ppc(),e=W._ext;if(!e)return null;
+ const ca=W.a+cur,cb=W.b+cur;let best=null;
+ for(const q of[...ROOMS.flatMap(r=>r.r),...SOLID,...PART]){const ovs=Math.min(q[s1],W.s1)-Math.max(q[s0],W.s0)>.5;for(const v of[q[n0],q[n1]]){if(ovs&&v>=ca-2.5&&v<=cb+2.5)continue;
+  for(const off of[W.a,W.b]){const dd=v-(off+raw);if(Math.abs(dd)<=th&&(!best||Math.abs(dd)<Math.abs(best.dd)))best={dd,v,t:Math.round(v-off),q}}}}
+ if(!best)return null;const o=12/ppc(),lo=Math.min(e[s0],best.q[s0])-o,hi=Math.max(e[s1],best.q[s1])+o;return{t:best.t,g:n0===0?[best.v,lo,best.v,hi]:[lo,best.v,hi,best.v]}}
+function islSnap(nx,ny){const f=FIX[1]._b||FIX[1].r,th=8/ppc(),r=[f[0]+nx,f[1]+ny,f[2]+nx,f[3]+ny],R=[...ROOMS.flatMap(q=>q.r),...SOLID,...PART,...FIX.filter((x,i)=>i!==1).map(x=>x.r),...BUILTIN.map(b=>b.r)],g=[],o=12/ppc();
+ let bx=null,by=null;for(const q of R){for(const v of[q[0],q[2]])for(const e of[r[0],r[2]]){const dd=v-e;if(Math.abs(dd)<=th&&(!bx||Math.abs(dd)<Math.abs(bx.dd)))bx={dd,v,q}}for(const v of[q[1],q[3]])for(const e of[r[1],r[3]]){const dd=v-e;if(Math.abs(dd)<=th&&(!by||Math.abs(dd)<Math.abs(by.dd)))by={dd,v,q}}}
+ if(bx){nx=Math.round(nx+bx.dd);g.push([bx.v,Math.min(r[1],bx.q[1])-o,bx.v,Math.max(r[3],bx.q[3])+o])}if(by){ny=Math.round(ny+by.dd);g.push([Math.min(r[0],by.q[0])-o,by.v,Math.max(r[2],by.q[2])+o,by.v])}return{nx,ny,g,hx:!!bx,hy:!!by}}
 function wSet(id,ch){st.walls=st.walls||{};const s=st.walls[st.slot]=st.walls[st.slot]||{};s[id]={...(s[id]||{d:0,o:false}),...ch};if(!s[id].d&&!s[id].o)delete s[id]}
 function wTry(id,d){const ws=wState().map(x=>x.W.id===id?{...x,d}:x);return derive(ws).ok}
 function wBest(id,target){const W=WALLS.find(w=>w.id===id),cur=wState().find(x=>x.W.id===id).d;target=Math.max(W.mn,Math.min(W.mx,target));if(wTry(id,target))return target;const s=target>cur?1:-1;let b=cur;for(let v=cur+s;s>0?v<=target:v>=target;v+=s){if(wTry(id,v))b=v;else break}return b}
-const cleanWalls=o=>{const r={};for(const k of['A','B','C']){const s=o&&o[k];if(!s||typeof s!=='object')continue;for(const W of WALLS){const x=s[W.id];if(!x)continue;const d=Math.max(W.mn,Math.min(W.mx,Math.round(+x.d||0))),ob=!!x.o&&!W.noDel;if(d||ob){(r[k]=r[k]||{})[W.id]={d,o:ob}}}if(s.bi)(r[k]=r[k]||{}).bi=1}return r};
+const cleanWalls=o=>{const r={};for(const k of['A','B','C']){const s=o&&o[k];if(!s||typeof s!=='object')continue;for(const W of WALLS){const x=s[W.id];if(!x)continue;const d=Math.max(W.mn,Math.min(W.mx,Math.round(+x.d||0))),ob=!!x.o&&!W.noDel;if(d||ob){(r[k]=r[k]||{})[W.id]={d,o:ob}}}if(s.bi)(r[k]=r[k]||{}).bi=1;if(s.isl){const x=Math.max(ISLX[0],Math.min(ISLX[1],Math.round(+s.isl.x||0))),y=Math.max(ISLY[0],Math.min(ISLY[1],Math.round(+s.isl.y||0))),o=!!s.isl.o;if(x||y||o)(r[k]=r[k]||{}).isl={x,y,o}}}return r};
 const wAny=()=>Object.keys(cleanWalls(st.walls)).length>0;
 let wMode=false,wSel=null,wDrag=null;
 const CATS={bed:'#a9c7e4',sofa:'#cdb7ea',table:'#ebc79f',store:'#bddbb3',app:'#f3bab4',etc:'#e7e1a6'};
@@ -526,7 +546,7 @@ function draw(){applyWalls();btnUI();
  h+=rectEl(FRONT,'fill="#d6d3cd"')+`<line x1="${FRONT[0]}" y1="${FRONT[3]-9}" x2="${FRONT[2]}" y2="${FRONT[3]-9}" stroke="#7d8287" stroke-width="3"/>`;
  for(const w of SILL){h+=rectEl(w,'fill="#dcdedf"');const hz=w[2]-w[0]>w[3]-w[1];h+=hz?`<line x1="${w[0]}" y1="${(w[1]+w[3])/2}" x2="${w[2]}" y2="${(w[1]+w[3])/2}" stroke="#c6c9cb" stroke-width="${lw}"/>`:''}for(const w of OPEN)h+=rectEl(w,'fill="#a9abad"');
  for(const w of WINS){const hz=w[2]-w[0]>w[3]-w[1],L=hz?w[2]-w[0]:w[3]-w[1],D=hz?w[3]-w[1]:w[2]-w[0];h+=rectEl(w,'fill="#f2f3f4" stroke="#a7acaf"',`stroke-width="${lw}"`);const ln=(p,q,c,sw)=>hz?`<line x1="${w[0]+p}" y1="${w[1]+q}" x2="${w[0]+c}" y2="${w[1]+q}" stroke="#b9bec1" stroke-width="${sw}"/>`:`<line x1="${w[0]+q}" y1="${w[1]+p}" x2="${w[0]+q}" y2="${w[1]+c}" stroke="#b9bec1" stroke-width="${sw}"/>`;h+=ln(4,D*.38,L-4,1.2)+ln(4,D*.62,L-4,1.2);for(const p of[4,L/2-3,L-10]){const r=hz?[w[0]+p,w[1]+2,w[0]+p+6,w[3]-2]:[w[0]+2,w[1]+p,w[2]-2,w[1]+p+6];h+=rectEl(r,'fill="#e3e6e8" stroke="#a7acaf"',`stroke-width="${lw*.8}"`)}}
- h+=FXSVG(lw);for(const x of FIX){h+=rectEl(x.r,'fill="#e2dfd5" stroke="#b3aea2"',`stroke-width="${lw}"`);if(x.sp)h+=`<line x1="${x.r[0]}" y1="${x.sp}" x2="${x.r[2]}" y2="${x.sp}" stroke="#a9a59c" stroke-width="${lw}"/>`;if(x.t){const q=x.tr||x.r,cx=(q[0]+q[2])/2,cy=(q[1]+q[3])/2,fz=Math.min(fs,(q[2]-q[0])*.85/x.t.length,(q[3]-q[1])/1.6);h+=`<text x="${cx}" y="${cy}" dy=".35em" font-size="${fz}" fill="#3d454d" text-anchor="middle" pointer-events="none">${x.t}</text>`}}h+=FXTOP(lw);
+ h+=FXSVG(lw);for(const x of FIX){if(x.hide)continue;h+=rectEl(x.r,'fill="#e2dfd5" stroke="#b3aea2"',`stroke-width="${lw}"`);if(x.sp)h+=`<line x1="${x.r[0]}" y1="${x.sp}" x2="${x.r[2]}" y2="${x.sp}" stroke="#a9a59c" stroke-width="${lw}"/>`;if(x.t){const q=x.tr||x.r,cx=(q[0]+q[2])/2,cy=(q[1]+q[3])/2,fz=Math.min(fs,(q[2]-q[0])*.85/x.t.length,(q[3]-q[1])/1.6);h+=`<text x="${cx}" y="${cy}" dy=".35em" font-size="${fz}" fill="#3d454d" text-anchor="middle" pointer-events="none">${x.t}</text>`}}h+=FXTOP(lw);
  for(const rm of ROOMS){if(rm.nl||rm._hide)continue;const r=rm._lb||rm.r[rm.lr??0],cx=(rm._lb?null:rm.lx)??(r[0]+r[2])/2,cy=(r[1]+r[3])/2;const dark=rm.t==='f';
   h+=`<text x="${cx}" y="${cy}" font-size="${fs*1.05}" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="${dark?'#fff':'#1b1b1b'}" stroke="#fff" stroke-width="${3.2/k}" stroke-linejoin="round" paint-order="stroke" pointer-events="none">${rm._nm?esc(rm._nm):rm.lb?rm.lb.map((t,i)=>`<tspan x="${cx}" dy="${i?1.2:-.6*(rm.lb.length-1)}em">${t}</tspan>`).join(''):rm.name}</text>`}
  let dimIn='';
@@ -547,6 +567,10 @@ function draw(){applyWalls();btnUI();
  if(wMode)for(const x of effWalls(wState())){const e=x.W._ext;if(!e)continue;const s=x.W.id===wSel,vx=x.W.ax==='x',mn=26/k,R=11/k,cx=(e[0]+e[2])/2,cy=(e[1]+e[3])/2,bw=vx?Math.max(e[2]-e[0],mn):e[2]-e[0],bh=vx?e[3]-e[1]:Math.max(e[3]-e[1],mn);
   h+=`<g data-wall="${x.W.id}" style="cursor:${x.o||!(x.W.mn||x.W.mx)?'pointer':vx?'ew-resize':'ns-resize'}"><rect x="${cx-bw/2}" y="${cy-bh/2}" width="${bw}" height="${bh}" fill="#f08a24" fill-opacity="${x.o?(s?.22:.1):s?.6:.35}" stroke="#d9661a" stroke-width="${(s?2.2:1.2)*lw}"${x.o?` stroke-dasharray="${6/k} ${4/k}"`:''}/>`;
   if(!x.o&&(x.W.mn||x.W.mx))h+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${s?'#d9661a':'#fff'}" stroke="#d9661a" stroke-width="${1.5*lw}"/><path d="${vx?`M${cx-R*.7} ${cy}l${R*.38} ${-R*.34}v${R*.68}zM${cx+R*.7} ${cy}l${-R*.38} ${-R*.34}v${R*.68}z`:`M${cx} ${cy-R*.7}l${-R*.34} ${R*.38}h${R*.68}zM${cx} ${cy+R*.7}l${-R*.34} ${-R*.38}h${R*.68}z`}" fill="${s?'#fff':'#d9661a'}"/>`;
+  h+='</g>'}
+ if(wMode){const I=islSt(),f=FIX[1]._b||FIX[1].r,q=I.o?f:FIX[1].r,s=wSel==='ISL',R=11/k,cx=(q[0]+q[2])/2,cy=(q[1]+q[3])/2;
+  h+=`<g data-isl="1" style="cursor:${I.o?'pointer':'move'}"><rect x="${q[0]}" y="${q[1]}" width="${q[2]-q[0]}" height="${q[3]-q[1]}" rx="${2/k}" fill="#3a86c8" fill-opacity="${I.o?(s?.2:.08):s?.5:.28}" stroke="#2f6fa8" stroke-width="${(s?2.2:1.2)*lw}"${I.o?` stroke-dasharray="${6/k} ${4/k}"`:''}/>`;
+  if(!I.o)h+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${s?'#2f6fa8':'#fff'}" stroke="#2f6fa8" stroke-width="${1.5*lw}"/><path d="M${cx-R*.7} ${cy}l${R*.3} ${-R*.26}v${R*.52}zM${cx+R*.7} ${cy}l${-R*.3} ${-R*.26}v${R*.52}zM${cx} ${cy-R*.7}l${-R*.26} ${R*.3}h${R*.52}zM${cx} ${cy+R*.7}l${-R*.26} ${-R*.3}h${R*.52}z" fill="${s?'#fff':'#2f6fa8'}"/>`;
   h+='</g>'}
  for(const[x1,y1,x2,y2]of guides)h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e0218a" stroke-width="${lw*1.6}" stroke-dasharray="${6/k} ${3/k}" pointer-events="none"/>`;
  const sf=items().find(f=>f.id===sel);
@@ -606,6 +630,7 @@ svg.addEventListener('pointerdown',e=>{
  svg.setPointerCapture(e.pointerId);
  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(ptrs.size===2){if(drag&&drag.moved){/*keep*/}drag=null;const[p1,p2]=[...ptrs.values()];pinch={d:Math.hypot(p1.x-p2.x,p1.y-p2.y),mx:(p1.x+p2.x)/2,my:(p1.y+p2.y)/2};return}
+ if(wMode&&e.target.closest('[data-isl]')){const p=toSvg(e.clientX,e.clientY),I=islSt();wSel='ISL';wMsg='';wDrag={isl:1,x0:p.x,y0:p.y,ix:I.x,iy:I.y,moved:false,o:I.o};panel();draw();return}
  if(wMode){const wg=e.target.closest('[data-wall]');if(wg){const p=toSvg(e.clientX,e.clientY),x=wState().find(q=>q.W.id===wg.dataset.wall);wSel=x.W.id;wMsg='';wDrag={id:x.W.id,x0:x.W.ax==='x'?p.x:p.y,vx:x.W.ax==='x',d0:x.d,moved:false,o:x.o};panel();draw();return}drag={pan:true,cx:e.clientX,cy:e.clientY,moved:false};return}
  const g=e.target.closest('[data-id]');
  if(g){const f=items().find(x=>x.id===g.dataset.id);if(!f)return;const p=toSvg(e.clientX,e.clientY);
@@ -615,7 +640,8 @@ svg.addEventListener('pointerdown',e=>{
 svg.addEventListener('pointermove',e=>{
  if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(pinch&&ptrs.size>=2){const[p1,p2]=[...ptrs.values()];const d=Math.hypot(p1.x-p2.x,p1.y-p2.y),mx=(p1.x+p2.x)/2,my=(p1.y+p2.y)/2;const k=ppc();vb.x-=(mx-pinch.mx)/k;vb.y-=(my-pinch.my)/k;pinch.mx=mx;pinch.my=my;if(pinch.d>0)zoomAt(mx,my,d/pinch.d);pinch.d=d;return}
- if(wDrag){if(wDrag.o)return;const p=toSvg(e.clientX,e.clientY);let t=wDrag.d0+((wDrag.vx?p.x:p.y)-wDrag.x0);t=st.snap?Math.round(t/5)*5:Math.round(t);const cur=wState().find(q=>q.W.id===wDrag.id).d,b=wBest(wDrag.id,t);wMsg=b!==t?'더 옮기면 문이나 방이 너무 좁아져서 여기까지만 옮겨져요.':'';if(b!==cur){wSet(wDrag.id,{d:b});wDrag.moved=true;draw()}wUI();return}
+ if(wDrag&&wDrag.isl){if(wDrag.o)return;const p=toSvg(e.clientX,e.clientY),r=v=>st.snap?Math.round(v/5)*5:Math.round(v),rx=wDrag.ix+p.x-wDrag.x0,ry=wDrag.iy+p.y-wDrag.y0;let nx=r(rx),ny=r(ry);guides=[];if(st.snap){const sn=islSnap(rx,ry);if(sn.hx)nx=sn.nx;if(sn.hy)ny=sn.ny;guides=sn.g}const I=islSt();islSet({x:nx,y:ny});const J=islSt();wMsg=(J.x!==nx||J.y!==ny)?'아일랜드는 주방·거실 안에서만 옮길 수 있어요.':'';if(J.x!==I.x||J.y!==I.y)wDrag.moved=true;draw();wUI();return}
+ if(wDrag){if(wDrag.o)return;const p=toSvg(e.clientX,e.clientY);const raw=wDrag.d0+((wDrag.vx?p.x:p.y)-wDrag.x0);let t=st.snap?Math.round(raw/5)*5:Math.round(raw);guides=[];if(st.snap){const sn=wSnap(wDrag.id,raw);if(sn){t=sn.t;guides=[sn.g]}}const cur=wState().find(q=>q.W.id===wDrag.id).d,b=wBest(wDrag.id,t);wMsg=b!==t?'더 옮기면 문이나 방이 너무 좁아져서 여기까지만 옮겨져요.':'';if(b!==cur){wSet(wDrag.id,{d:b});wDrag.moved=true}if(b!==t)guides=[];draw();wUI();return}
  if(!drag)return;
  if(drag.pan){const dx=e.clientX-drag.cx,dy=e.clientY-drag.cy;if(Math.abs(dx)+Math.abs(dy)>3)drag.moved=true;const k=ppc();vb.x-=dx/k;vb.y-=dy/k;drag.cx=e.clientX;drag.cy=e.clientY;draw();return}
  const p=toSvg(e.clientX,e.clientY),f=drag.f;let nx=p.x-drag.ox,ny=p.y-drag.oy;
@@ -658,21 +684,29 @@ $('snap').onclick=()=>{st.snap=!st.snap;render()};
 $('dims').onclick=()=>{st.dims=!st.dims;render()};
 let wMsg='';
 function wUI(){const b=$('wallMode');if(!b)return;b.classList.toggle('on',wMode);b.setAttribute('aria-pressed',wMode);$('wallbar').hidden=!wMode;if(!wMode)return;
- const x=wSel&&effWalls(wState()).find(q=>q.W.id===wSel),show=(i,v)=>{$(i).hidden=!v},vx=!x||x.W.ax==='x',mv=x&&!x.o&&(x.W.mn||x.W.mx);
- show('wl',mv);show('wr',mv);show('wDel',x&&!x.W.noDel&&!x.auto);show('wReset',x&&!x.o&&x.d!==0);show('wAll',!x&&Object.keys((cleanWalls(st.walls)[st.slot])||{}).some(k=>k!=='bi'));show('wBi',!x);
+ const show=(i,v)=>{$(i).hidden=!v},chg=Object.keys((cleanWalls(st.walls)[st.slot])||{}).some(k=>k!=='bi');
+ if(wSel==='ISL'){const I=islSt();show('wl',!I.o);show('wr',!I.o);show('wu',!I.o);show('wd',!I.o);show('wDel',true);show('wReset',!I.o&&(I.x||I.y));show('wAll',false);show('wBi',false);
+  $('wl').textContent='←';$('wr').textContent='→';$('wl').setAttribute('aria-label','아일랜드를 왼쪽으로');$('wr').setAttribute('aria-label','아일랜드를 오른쪽으로');
+  $('wDel').textContent=I.o?'아일랜드 되살리기':'아일랜드 없애기';$('wDel').className=I.o?'':'dan';
+  const mv=[I.x?`${I.x<0?'왼쪽':'오른쪽'} ${N(Math.abs(I.x))}m`:'',I.y?`${I.y<0?'위':'아래'} ${N(Math.abs(I.y))}m`:''].filter(Boolean).join(' · ');
+  $('wTxt').textContent=I.o?'아일랜드(아래 상판) · 없앰':`아일랜드(아래 상판) · ${mv?mv+' 옮김':'원래 자리'}`;$('status').textContent=wMsg||(I.o?'아일랜드를 없앤 상태예요. 되살리기로 돌아와요.':'아일랜드는 끌어서 아무 방향으로 옮겨요. 화살표는 한 번에 '+(st.snap?5:1)+'cm예요.');return}
+ show('wu',false);show('wd',false);
+ const x=wSel&&effWalls(wState()).find(q=>q.W.id===wSel),vx=!x||x.W.ax==='x',mv=x&&!x.o&&(x.W.mn||x.W.mx);
+ show('wl',mv);show('wr',mv);show('wDel',x&&!x.W.noDel&&!x.auto);show('wReset',x&&!x.o&&x.d!==0);show('wAll',!x&&chg);show('wBi',!x);
  $('wl').textContent=vx?'←':'↑';$('wr').textContent=vx?'→':'↓';$('wl').setAttribute('aria-label',vx?'벽을 왼쪽으로':'벽을 위로');$('wr').setAttribute('aria-label',vx?'벽을 오른쪽으로':'벽을 아래로');
  $('wBi').textContent=biOn()?'붙박이장 빼기':'붙박이장 넣기';
  if(x){$('wDel').textContent=x.o?'벽 되살리기':'벽 없애기';$('wDel').className=x.o?'':'dan'}
- let t,s;if(!x){t='주황색 벽을 끌어서 옮기거나, 눌러서 고르세요';s='벽 고치기: 주황색 벽을 끌거나 눌러서 골라요. 가구는 잠시 흐리게 보여요.'}
+ let t,s;if(!x){t='주황색 벽·파란 아일랜드를 끌어서 옮기거나, 눌러서 고르세요';s='벽 고치기: 주황색 벽과 파란 아일랜드를 끌거나 눌러서 골라요. 가구는 잠시 흐리게 보여요.'}
  else{const W=x.W,nm=WNAME(W),Ln=RN(W.L),Rn=RN(W.R),dir=x.d<0?(vx?'왼쪽':'위'):(vx?'오른쪽':'아래'),ax=vx?'가로':'세로';
   t=x.auto?`${nm} · 옆 벽을 없애서 같이 없어졌어요`:x.o?`${nm} · 없앰`:`${nm} · ${x.d?`원래보다 ${N(Math.abs(x.d))}m ${dir}`:'원래 자리'}`;
   const parts=[];if(W.L!=='solid')parts.push(`${Ln} ${N(W._lw||0)}m`);if(W.R!=='solid')parts.push(`${Rn} ${N(W._rw||0)}m`);
-  s=x.auto?'거실·복도 쪽과 트여서 이 벽과 문도 같이 없앴어요. 옆 벽을 되살리면 돌아와요.':W.mn===0&&W.mx===0&&!x.o?'이 벽은 옮길 수는 없고 없앨 수만 있어요.':x.o?`${Ln}+${Rn} ${ax} ${N(W._mw||0)}m (벽 없앤 상태)`:`${ax} ${parts.join(' · ')}`}
+  s=x.auto?'양쪽이 다른 벽을 없애서 이미 이어져서, 혼자 남는 이 벽과 문도 같이 없앴어요. 옆 벽을 되살리면 돌아와요.':W.mn===0&&W.mx===0&&!x.o?'이 벽은 옮길 수는 없고 없앨 수만 있어요.':x.o?`${Ln}+${Rn} ${ax} ${N(W._mw||0)}m (벽 없앤 상태)`:`${ax} ${parts.join(' · ')}`}
  $('wTxt').textContent=t;$('status').textContent=wMsg||s}
-const wStep=dir=>{const x=wSel&&wState().find(q=>q.W.id===wSel);if(!x||x.o)return;const t=x.d+dir*(st.snap?5:1),b=wBest(x.W.id,t);wMsg=b===x.d?'이쪽으로는 더 옮길 수 없어요. 문이나 방이 너무 좁아져요.':'';if(b!==x.d)wSet(x.W.id,{d:b});render()};
-$('wl').onclick=()=>wStep(-1);$('wr').onclick=()=>wStep(1);
-$('wDel').onclick=()=>{const x=wSel&&wState().find(q=>q.W.id===wSel);if(!x)return;const ws=wState().map(q=>q.W.id===x.W.id?{...q,o:!x.o}:q);if(!derive(ws).ok){wMsg='지금 상태에서는 바꿀 수 없어요.';wUI();return}wMsg='';wSet(x.W.id,{o:!x.o});render()};
-$('wReset').onclick=()=>{const x=wSel&&wState().find(q=>q.W.id===wSel);if(!x)return;const ws=wState().map(q=>q.W.id===x.W.id?{...q,d:0,o:false}:q);if(!derive(ws).ok){wMsg='다른 벽 때문에 지금은 원래대로 못 돌려요. 옆 벽을 먼저 원래대로 해 주세요.';wUI();return}wMsg='';wSet(x.W.id,{d:0,o:false});render()};
+const islStep=(dx,dy)=>{const I=islSt(),k=st.snap?5:1;islSet({x:I.x+dx*k,y:I.y+dy*k});const J=islSt();wMsg=(J.x===I.x&&J.y===I.y)?'아일랜드는 이쪽으로 더 옮길 수 없어요.':'';render()};
+const wStep=dir=>{if(wSel==='ISL'){islStep(dir,0);return}const x=wSel&&wState().find(q=>q.W.id===wSel);if(!x||x.o)return;const t=x.d+dir*(st.snap?5:1),b=wBest(x.W.id,t);wMsg=b===x.d?'이쪽으로는 더 옮길 수 없어요. 문이나 방이 너무 좁아져요.':'';if(b!==x.d)wSet(x.W.id,{d:b});render()};
+$('wl').onclick=()=>wStep(-1);$('wr').onclick=()=>wStep(1);$('wu').onclick=()=>islStep(0,-1);$('wd').onclick=()=>islStep(0,1);
+$('wDel').onclick=()=>{if(wSel==='ISL'){islSet({o:!islSt().o});wMsg='';render();return}const x=wSel&&wState().find(q=>q.W.id===wSel);if(!x)return;const ws=wState().map(q=>q.W.id===x.W.id?{...q,o:!x.o}:q);if(!derive(ws).ok){wMsg='지금 상태에서는 바꿀 수 없어요.';wUI();return}wMsg='';wSet(x.W.id,{o:!x.o});render()};
+$('wReset').onclick=()=>{if(wSel==='ISL'){islSet({x:0,y:0,o:false});wMsg='';render();return}const x=wSel&&wState().find(q=>q.W.id===wSel);if(!x)return;const ws=wState().map(q=>q.W.id===x.W.id?{...q,d:0,o:false}:q);if(!derive(ws).ok){wMsg='다른 벽 때문에 지금은 원래대로 못 돌려요. 옆 벽을 먼저 원래대로 해 주세요.';wUI();return}wMsg='';wSet(x.W.id,{d:0,o:false});render()};
 $('wAll').onclick=()=>{st.walls=st.walls||{};const bi=biOn();st.walls[st.slot]=bi?{bi:1}:{};wSel=null;wMsg='';render()};
 $('wBi').onclick=()=>{st.walls=st.walls||{};const s=st.walls[st.slot]=st.walls[st.slot]||{};if(s.bi)delete s.bi;else s.bi=1;wMsg='';render()};
 $('wDone').onclick=()=>{wMode=false;wSel=null;wMsg='';$('status').textContent='';render()};
