@@ -128,7 +128,7 @@ button.tg.on{background:color-mix(in srgb,var(--brand) 12%,var(--panel));color:v
 #gNew .tx{flex:1 1 220px;min-width:0;font-size:14px;line-height:1.45;color:var(--ink)}#gNew .tx b{display:block;font-size:15px}#gNew .tx small{color:var(--mut);font-size:12.5px}
 #gNew .bt{display:flex;gap:6px;margin-left:auto}#gNew button{min-height:40px}#gNewX{min-width:40px;padding:0;font-size:18px;background:transparent;border-color:transparent;color:var(--mut)}
 </style>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261219141508">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261219142235">
 </head>
 <body>
 <header>
@@ -381,7 +381,7 @@ const WALLS=[
 const RN=id=>id==='solid'?'수납장':ROOMS.find(r=>r.id===id).name;
 const WNAME=W=>W.nm||`${RN(W.L)} | ${RN(W.R)} 벽`;
 const GLS=[576,5,589,120],ESTR=[211,386,324,402],EFR=[1023,715,1034,785];
-const W0={rooms:ROOMS.map(rm=>rm.r.map(r=>r.slice())),solid:SOLID.map(r=>r.slice()),part:PART.map(r=>r.slice()),doors:DOORS.map(r=>r.slice()),dj:DJ.map(r=>r.slice()),wins:WINS.map(r=>r.slice()),dims:DIMS.slice(),dash:DASH.map(r=>r.slice()),sw:SWL.map(r=>r.slice()),gls:GLS.slice(),bi:BUILTIN.slice(),fix0:FIX[0].r.slice(),fix1:FIX[1].r.slice(),ext:EXTRA[0].slice(),estr:ESTR.slice(),efr:EFR.slice()};
+const W0={rooms:ROOMS.map(rm=>rm.r.map(r=>r.slice())),solid:SOLID.map(r=>r.slice()),part:PART.map(r=>r.slice()),doors:DOORS.map(r=>r.slice()),dj:DJ.map(r=>r.slice()),wins:WINS.map(r=>r.slice()),dims:DIMS.slice(),dash:DASH.map(r=>r.slice()),sw:SWL.map(r=>r.slice()),gls:GLS.slice(),bi:BUILTIN.slice(),fix0:FIX[0].r.slice(),fix1:FIX[1].r.slice(),ext:EXTRA[0].slice(),estr:ESTR.slice(),efr:EFR.slice(),sill:SILL.map(r=>r.slice()),open:OPEN.map(r=>r.slice())};
 const sameR=(a,b)=>a.length>=4&&a.every((v,i)=>i>3||v===b[i]);
 const djOf=W0.dj.map(d=>W0.doors.findIndex(e=>sameR(d,e))),winOf=W0.wins.map(w=>W0.doors.findIndex(e=>sameR(w,e)));
 const swOf=W0.sw.map(s=>W0.doors.findIndex(d=>s[0]>=d[0]-3&&s[0]<=d[2]+3&&s[1]>=d[1]-3&&s[1]<=d[3]+3));
@@ -397,6 +397,9 @@ function doorRange(dr,rects,sides){const hz=dr[2]-dr[0]>=dr[3]-dr[1],u0=hz?0:1,v
  return A&&B?{lo:Math.max(A[0],B[0]),hi:Math.min(A[1],B[1]),a:ia,b:ib}:null}
 const roomRects=rs=>rs.flatMap((L,i)=>L.map(r=>({id:ROOMS[i].id,r})));
 const DR0=W0.doors.map(d=>doorRange(d,roomRects(W0.rooms)));
+// 바깥 창문·피난구 트인 곳: 어느 방 벽에 붙었는지(안쪽 면), 원래 방 끝에서 떨어진 거리
+function winOwn(w){const hz=w[2]-w[0]>=w[3]-w[1],u=hz?0:1,v=hz?1:0;for(const L of roomRects(W0.rooms)){const r=L.r;if(Math.min(r[u+2],w[u+2])-Math.max(r[u],w[u])<=.5)continue;if(Math.abs(r[v+2]-w[v])<=2)return{id:L.id,u,face:w[v],side:'hi',gl:w[u]-r[u],gr:r[u+2]-w[u+2]};if(Math.abs(r[v]-w[v+2])<=2)return{id:L.id,u,face:w[v+2],side:'lo',gl:w[u]-r[u],gr:r[u+2]-w[u+2]}}return null}
+const WOWN=W0.wins.map(w=>winOwn(w)),OOWN=W0.open.map(w=>winOwn(w));
 // 문이 달린 벽: 그 문 양쪽 방이 다른 벽을 없애서 이미 이어지면, 이 벽은 혼자 남아 이상하니 같이 없앰
 for(const W of WALLS){const n0=W.ax==='x'?0:1,n1=n0+2,s0=1-n0,s1=s0+2,inB=v=>v>=W.a-2&&v<=W.b+2,mL=[W.L,...(W.Lx||[])],mR=[W.R,...(W.Rx||[])];
  W.auto=!W.noDel&&!W.noAuto&&W0.doors.some((d,i)=>{const S=DR0[i];return S&&inB(d[n0])&&inB(d[n1])&&Math.min(d[s1],W.s1)-Math.max(d[s0],W.s0)>.5&&([...S.a].some(id=>mL.includes(id))&&[...S.b].some(id=>mR.includes(id))||[...S.b].some(id=>mL.includes(id))&&[...S.a].some(id=>mR.includes(id)))})}
@@ -448,9 +451,17 @@ function derive(ws){ws=effWalls(ws);
  // 문 하나의 변화: 문 길이 방향 [a,b]→[na,nb], 벽 따라 옮긴 만큼(nv)
  const dmap=i=>{const o=W0.doors[i],q=dm[i].r,hz=o[2]-o[0]>=o[3]-o[1],u=hz?0:1,a=o[u],b=o[u+2],na=q[u],nb=q[u+2];return{u,a,na,s:(nb-na)/(b-a||1),nv:dm[i].nv}};
  const mapRect=(r,i)=>{const t=dmap(i),v=1-t.u,o=r.slice();o[t.u]=t.na+(r[t.u]-t.a)*t.s;o[t.u+2]=t.na+(r[t.u+2]-t.a)*t.s;o[v]+=t.nv;o[v+2]+=t.nv;return o};
+ // 벽을 옮겨 창문 칸이 좁아지면 창문도 그만큼 줄임(너무 좁으면 없앰). 이어진 바닥(벽 없앤 곳)은 한 칸으로 봄
+ const winFit=(w,o)=>{if(!o)return w.slice();const u=o.u,v=1-u,rs=all.map(p=>p.r).filter(r=>o.side==='hi'?Math.abs(r[v+2]-o.face)<=2:Math.abs(r[v]-o.face)<=2);
+  const own=all.filter(p=>p.id===o.id).map(p=>p.r),ovl=r=>Math.min(r[u+2],w[u+2])-Math.max(r[u],w[u]);let cand=rs.filter(r=>own.includes(r)&&ovl(r)>0);if(!cand.length)cand=rs.filter(r=>ovl(r)>0);if(!cand.length)return null;cand.sort((a,b)=>ovl(b)-ovl(a));let seed=[cand[0]],lo,hi;
+  lo=Math.min(...seed.map(r=>r[u]));hi=Math.max(...seed.map(r=>r[u+2]));let ch=true;while(ch){ch=false;for(const r of rs){if(r[u]<=hi+1&&r[u+2]>=lo-1&&(r[u]<lo||r[u+2]>hi)){lo=Math.min(lo,r[u]);hi=Math.max(hi,r[u+2]);ch=true}}}
+  const n=w.slice();n[u]=Math.max(w[u],lo+Math.min(o.gl,10));n[u+2]=Math.min(w[u+2],hi-Math.min(o.gr,10));return n[u+2]-n[u]<40?null:n};
+ const winMap=new Map();W0.wins.forEach((w,j)=>{if(winOf[j]<0)winMap.set(j,winFit(w,WOWN[j]))});
+ const sill=W0.sill.map(sl=>{const j=W0.wins.findIndex((w,k)=>winOf[k]<0&&w[0]===sl[0]&&w[2]===sl[2]&&w[1]!==sl[1]);if(j<0)return sl.slice();const n=winMap.get(j);if(!n)return null;const o=sl.slice();o[0]=n[0];o[2]=n[2];return o}).filter(Boolean);
+ const opn=W0.open.map((w,j)=>winFit(w,OOWN[j])).filter(Boolean);
  const doors=[],dj=[],sw=[];dm.forEach(m=>{if(!m.gone)doors.push(m.r)});
  W0.dj.forEach((d,j)=>{const i=djOf[j];if(i<0)dj.push(d.slice());else if(!dm[i].gone&&!dm[i].open)dj.push(mapRect(d,i))});
- const wins=W0.wins.map((w,j)=>{const i=winOf[j];return i<0?w.slice():dm[i].gone||dm[i].open?null:mapRect(w,i)}).filter(Boolean);
+ const wins=W0.wins.map((w,j)=>{const i=winOf[j];return i<0?winMap.get(j):dm[i].gone||dm[i].open?null:mapRect(w,i)}).filter(Boolean);
  W0.sw.forEach((s,j)=>{const i=swOf[j];if(i<0){sw.push(s.slice());return}if(dm[i].gone||dm[i].open)return;const t=dmap(i),v=1-t.u,hu=s[t.u],hv=s[v],nh=t.na+(hu-t.a)*t.s,o=[];
   for(let k=0;k<6;k+=2){const P=[s[k],s[k+1]],Q=[];Q[t.u]=nh+(P[t.u]-hu)*t.s;Q[v]=hv+(P[v]-hv)*t.s+t.nv;o.push(Q[0],Q[1])}sw.push(o)});
  // 치수, 점선
@@ -467,7 +478,7 @@ function derive(ws){ws=effWalls(ws);
  {const I=islSt();if(I.o){if(I975>=0)dims[dr(I975)]=null;if(I06>=0)dims[dr(I06)]=null}else if(I.y){const a=I975>=0&&cw(I975);if(a)a[3]+=I.y;const b=I06>=0&&cw(I06);if(b){b[1]+=I.y;b[3]+=I.y}}}
  for(const D of dims)if(D&&D._o){D[4]=+(((D[0]===D[2]?D[3]-D[1]:D[2]-D[0]))/100).toFixed(3)+'m'}
  const solid=S.filter(p=>p.r[2]-p.r[0]>=1&&p.r[3]-p.r[1]>=1).map(p=>p.r);
- return{ok,R,solid,part,doors,dj,wins,sw,dims:dims.filter(Boolean),dash:dash.filter(Boolean),merges,at}}
+ return{ok,R,solid,part,doors,dj,wins,sill,opn,sw,dims:dims.filter(Boolean),dash:dash.filter(Boolean),merges,at}}
 let wKey=null;
 function applyWalls(){const ws=effWalls(wState()),bi=biOn(),k=JSON.stringify([ws.map(x=>[x.d,x.o]),bi,islSt()]);if(k===wKey)return;wKey=k;SPR.clear();
  const G=derive(ws);
@@ -481,7 +492,7 @@ function applyWalls(){const ws=effWalls(wState()),bi=biOn(),k=JSON.stringify([ws
   else L=[Math.min(...bx.map(b=>b[0])),Math.min(...bx.map(b=>b[1])),Math.max(...bx.map(b=>b[2])),Math.max(...bx.map(b=>b[3]))];
   host._nm=g.filter(rm=>!rm.nl).map(rm=>rm.name).join('+');if(L)host._lb=L;for(const rm of g)if(rm!==host)rm._hide=1}
  SOLID.splice(0,SOLID.length,...G.solid);
- PART.splice(0,PART.length,...G.part);DOORS.splice(0,DOORS.length,...G.doors);DJ.splice(0,DJ.length,...G.dj);WINS.splice(0,WINS.length,...G.wins);
+ PART.splice(0,PART.length,...G.part);DOORS.splice(0,DOORS.length,...G.doors);DJ.splice(0,DJ.length,...G.dj);WINS.splice(0,WINS.length,...G.wins);SILL.splice(0,SILL.length,...G.sill);OPEN.splice(0,OPEN.length,...G.opn);
  DIMS.splice(0,DIMS.length,...G.dims);for(const D of DIMS)if(D._o&&typeof DCOL!=='undefined'&&DCOL.has(D._o))DCOL.set(D,DCOL.get(D._o));
  DASH.splice(0,DASH.length,...G.dash);SWL.splice(0,SWL.length,...G.sw);
  GLS.splice(0,GLS.length,...(G.at.gls||[]));{const I=islSt(),f=G.at.fix1;FIX[1].r.splice(0,4,f[0]+I.x,f[1]+I.y,f[2]+I.x,f[3]+I.y);FIX[1].hide=I.o;FIX[1]._b=f}EXTRA.splice(0,EXTRA.length,G.at.ext);ESTR.splice(0,4,...G.at.estr);EFR.splice(0,4,...G.at.efr);BUILTIN.splice(0,BUILTIN.length,...(bi?W0.bi:[]));
