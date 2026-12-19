@@ -128,7 +128,7 @@ button.tg.on{background:color-mix(in srgb,var(--brand) 12%,var(--panel));color:v
 #gNew .tx{flex:1 1 220px;min-width:0;font-size:14px;line-height:1.45;color:var(--ink)}#gNew .tx b{display:block;font-size:15px}#gNew .tx small{color:var(--mut);font-size:12.5px}
 #gNew .bt{display:flex;gap:6px;margin-left:auto}#gNew button{min-height:40px}#gNewX{min-width:40px;padding:0;font-size:18px;background:transparent;border-color:transparent;color:var(--mut)}
 </style>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261219141425">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261219141508">
 </head>
 <body>
 <header>
@@ -147,7 +147,7 @@ button.tg.on{background:color-mix(in srgb,var(--brand) 12%,var(--panel));color:v
 <span class="spacer"></span>
 <button id="snap" class="sm tg on" aria-pressed="true" title="끌 때 다른 가구·벽에 줄 맞춤"><span class="trk"></span>자석 <span class="tst"></span></button>
 <button id="dims" class="sm tg on" aria-pressed="true" title="도면 치수 숫자 보이기·숨기기"><span class="trk"></span>치수 <span class="tst"></span></button>
-<button id="wallMode" class="sm tg" aria-pressed="false" title="안쪽 칸막이 벽을 옮기거나 없애 보기"><span class="trk"></span>벽 고치기 <span class="tst"></span></button>
+<button id="wallMode" class="sm tg" aria-pressed="false" title="안쪽 칸막이 벽을 옮기거나 없애 보기"><span class="trk"></span>구조 변경 <span class="tst"></span></button>
 <button id="undo" class="sm" aria-label="되돌리기">↶ 되돌리기</button>
 <button id="clear" class="sm dan">모두 지우기</button>
 <button id="gSave" class="pri sm">저장</button>
@@ -754,7 +754,7 @@ function wUI(){const b=$('wallMode');if(!b)return;b.classList.toggle('on',wMode)
  const x=wSel&&effWalls(wState()).find(q=>q.W.id===wSel),vx=!x||x.W.ax==='x';
  show('wDel',x&&!x.W.noDel&&!x.auto);show('wReset',x&&!x.o&&x.d!==0);show('wAll',!x&&chg);show('wBi',!x);
  if(x){$('wDel').textContent=x.o?'벽 되살리기':'벽 없애기';$('wDel').className=x.o?'':'dan'}
- let t,s;if(!x){t='주황색 벽·파란 아일랜드를 끌어서 옮기거나, 눌러서 고르세요';s='벽 고치기: 주황색 벽과 파란 아일랜드를 끌거나 눌러서 골라요. 가구는 잠시 흐리게 보여요.'}
+ let t,s;if(!x){t='주황색 벽·파란 아일랜드를 끌어서 옮기거나, 눌러서 고르세요';s='구조 변경: 주황색 벽과 파란 아일랜드를 끌거나 눌러서 골라요. 가구는 잠시 흐리게 보여요.'}
  else{const W=x.W,nm=WNAME(W),Ln=RN(W.L),Rn=RN(W.R),dir=x.d<0?(vx?'왼쪽':'위'):(vx?'오른쪽':'아래'),ax=vx?'가로':'세로';
   t=x.auto?`${nm} · 옆 벽을 없애서 같이 없어졌어요`:x.o?`${nm} · 없앰`:`${nm} · ${x.d?`원래보다 ${N(Math.abs(x.d))}m ${dir}`:'원래 자리'}`;
   const parts=[];if(W.L!=='solid')parts.push(`${Ln} ${N(W._lw||0)}m`);if(W.R!=='solid')parts.push(`${Rn} ${N(W._rw||0)}m`);
