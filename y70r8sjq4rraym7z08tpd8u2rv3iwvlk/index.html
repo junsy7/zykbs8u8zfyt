@@ -128,7 +128,7 @@ button.tg.on{background:color-mix(in srgb,var(--brand) 12%,var(--panel));color:v
 #gNew .tx{flex:1 1 220px;min-width:0;font-size:14px;line-height:1.45;color:var(--ink)}#gNew .tx b{display:block;font-size:15px}#gNew .tx small{color:var(--mut);font-size:12.5px}
 #gNew .bt{display:flex;gap:6px;margin-left:auto}#gNew button{min-height:40px}#gNewX{min-width:40px;padding:0;font-size:18px;background:transparent;border-color:transparent;color:var(--mut)}
 </style>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261219134604">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261219135224">
 </head>
 <body>
 <header>
@@ -332,7 +332,7 @@ function FXSVG(lw){const W='fill="#f4f4f2" stroke="#9fa3a6" stroke-width="'+lw+'
  if(GLS.length){const g=GLS,cx=(g[0]+g[2])/2;o+=R(g,'fill="#e6eef2" stroke="#9fb1bc" stroke-width="'+lw+'"')+`<line x1="${cx}" y1="${g[1]+2}" x2="${cx}" y2="${g[3]-2}" stroke="#b7c8d1" stroke-width="1"/>`}
  o+=R([422,108,472,143],W,6);
  // 발코니·피난구 사이 문틀, 하향식 피난구 표시, 팬트리 선반
- o+=R([1023,715,1034,785],'fill="#d9dcde" stroke="#8f9497" stroke-width="'+lw+'"');
+ o+=R(EFR,'fill="#d9dcde" stroke="#8f9497" stroke-width="'+lw+'"');
  o+=`<g fill="none" stroke="#6f7377" stroke-width="1.6" stroke-dasharray="6 4"><rect x="1050" y="704" width="136" height="82"/><path d="M1050 786L1090 704L1130 786"/></g>`;
  {const p=ROOMS.find(r=>r.id==='pan').r[0],x0=p[0]+2,x1=p[2]-2,y0=p[1]+2;o+=R([x0,y0,x1,y0+18],G);for(const t of[40/121,80/121]){const x=x0+(x1-x0)*t;o+=`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0+18}" stroke="#b3aea2" stroke-width="${lw}"/>`}}
  // 드레스룸 선반, 파우더룸 세면대
@@ -370,6 +370,10 @@ const WALLS=[
  {id:'P1',ax:'y',L:'solid',R:'pan',Rx:['solid'],nm:'팬트리 위 벽(수납장 쪽)',a:332,b:342,s0:380,s1:528,cut:[],mn:-32,mx:20,minL:0,minR:40,noDel:1,dims:[[[391,342,391,402],0]],dmv:[[403,330,528,330]]},
  {id:'P2',ax:'x',L:'pan',Lx:['solid'],R:'kit',nm:'팬트리 오른쪽 벽(위로 쭉, 주방 쪽)',a:528,b:540,s0:150,s1:402,cut:[],mn:-45,mx:35,minR:15,lbl:'b',att:[['fix1','lo']],dims:[[[403,330,528,330],1],[[540,340,765,340],0]]},
  {id:'P3',ax:'x',L:'ent',R:'pan',Rx:['solid'],nm:'팬트리 왼쪽 벽(현관 쪽)',a:365,b:403,s0:300,s1:402,cut:[],mn:-60,mx:45,minL:120,fillR:1,lbl:'b',att:[['ext','mv'],['estr','hi']],dims:[[[403,330,528,330],0],[[165,-75,365,-75],1]],dmv:[[345,300,345,402],[391,342,391,402]]},
+ {id:'BB1',ax:'y',L:'b1',R:'balc',nm:'침실1 | 발코니 벽',a:664,b:679,s0:853,s1:1028.5,cut:[1028.5],mn:-80,mx:60,minL:200,minR:80},
+ {id:'BB2',ax:'y',L:'b1',R:'esc',nm:'침실1 | 하향식 피난구 벽',a:664,b:679,s0:1028.5,s1:1198,cut:[1028.5],mn:-80,mx:20,minL:200,minR:120,noDel:1},
+ {id:'BE',ax:'x',L:'balc',R:'esc',nm:'발코니 | 하향식 피난구 벽',a:1021,b:1036,s0:679,s1:821,cut:[],mn:-60,mx:9,minL:90,minR:150,noDel:1,att:[['efr','mv']]},
+ {id:'LB',ax:'x',L:'liv',R:'balc',nm:'거실 | 발코니 벽',a:843,b:868,s0:671.5,s1:836,cut:[671.5],mn:-80,mx:60,minL:200,minR:90,dims:[[[493,890,843,890],1]],hide:[[826,446,826,821]]},
  {id:'D1',ax:'y',L:'dress',R:'powder',a:226,b:232,s0:1028,s1:1198,cut:[],mn:-40,mx:5,minL:70,minR:110,dash:[],dashmv:[[1035,220,1158,220]]},
  {id:'A1',ax:'y',L:'hall',Lx:['liv'],R:'alpha',nm:'알파룸 위 벽(복도 쪽)',a:512,b:527,s0:165,s1:843,cut:[],mn:0,mx:0},
  {id:'B2T',ax:'y',L:'hall',R:'b2',nm:'침실2 위 벽(복도 쪽)',a:512,b:527,s0:0,s1:493,cut:[],mn:0,mx:0},
@@ -377,8 +381,8 @@ const WALLS=[
 ];
 const RN=id=>id==='solid'?'수납장':ROOMS.find(r=>r.id===id).name;
 const WNAME=W=>W.nm||`${RN(W.L)} | ${RN(W.R)} 벽`;
-const GLS=[576,5,589,120],ESTR=[211,386,324,402];
-const W0={rooms:ROOMS.map(rm=>rm.r.map(r=>r.slice())),solid:SOLID.map(r=>r.slice()),part:PART.map(r=>r.slice()),doors:DOORS.map(r=>r.slice()),dj:DJ.map(r=>r.slice()),wins:WINS.map(r=>r.slice()),dims:DIMS.slice(),dash:DASH.map(r=>r.slice()),sw:SWL.map(r=>r.slice()),gls:GLS.slice(),bi:BUILTIN.slice(),fix0:FIX[0].r.slice(),fix1:FIX[1].r.slice(),ext:EXTRA[0].slice(),estr:ESTR.slice()};
+const GLS=[576,5,589,120],ESTR=[211,386,324,402],EFR=[1023,715,1034,785];
+const W0={rooms:ROOMS.map(rm=>rm.r.map(r=>r.slice())),solid:SOLID.map(r=>r.slice()),part:PART.map(r=>r.slice()),doors:DOORS.map(r=>r.slice()),dj:DJ.map(r=>r.slice()),wins:WINS.map(r=>r.slice()),dims:DIMS.slice(),dash:DASH.map(r=>r.slice()),sw:SWL.map(r=>r.slice()),gls:GLS.slice(),bi:BUILTIN.slice(),fix0:FIX[0].r.slice(),fix1:FIX[1].r.slice(),ext:EXTRA[0].slice(),estr:ESTR.slice(),efr:EFR.slice()};
 const sameR=(a,b)=>a.length>=4&&a.every((v,i)=>i>3||v===b[i]);
 const djOf=W0.dj.map(d=>W0.doors.findIndex(e=>sameR(d,e))),winOf=W0.wins.map(w=>W0.doors.findIndex(e=>sameR(w,e)));
 const swOf=W0.sw.map(s=>W0.doors.findIndex(d=>s[0]>=d[0]-3&&s[0]<=d[2]+3&&s[1]>=d[1]-3&&s[1]<=d[3]+3));
@@ -404,15 +408,15 @@ const ISLX=[-10,188],ISLY=[-97,618];
 const islSt=()=>{const s=((st.walls||{})[st.slot]||{}).isl||{};return{x:Math.max(ISLX[0],Math.min(ISLX[1],Math.round(+s.x||0))),y:Math.max(ISLY[0],Math.min(ISLY[1],Math.round(+s.y||0))),o:!!s.o}};
 const islSet=ch=>{st.walls=st.walls||{};const w=st.walls[st.slot]=st.walls[st.slot]||{},v={...islSt(),...ch};v.x=Math.max(ISLX[0],Math.min(ISLX[1],v.x));v.y=Math.max(ISLY[0],Math.min(ISLY[1],v.y));if(v.x||v.y||v.o)w.isl=v;else delete w.isl};
 const I975=W0.dims.findIndex(D=>sameR(D,[612,45,612,142.5])),I06=W0.dims.findIndex(D=>sameR(D,[612,142.5,612,202.5]));
-const OPENR=['hall','liv','kit','ent'];
+const OPENR=['hall','liv','kit','ent'],NOJOIN=new Set(['balc','esc']);// 발코니로 이어진 건 같은 공간으로 안 봄
 const memL=W=>[W.L,...(W.Lx||[])],memR=W=>[W.R,...(W.Rx||[])];
 // 없앤 벽 때문에 방이 거실·복도 쪽과 트이면, 그 방과 복도 사이 벽(문 포함)도 같이 없앰
 function effWalls(ws){const par={},f=x=>par[x]&&par[x]!==x?f(par[x]):x,u=(a,b)=>{a=f(a);b=f(b);if(a!==b)par[b]=a};OPENR.forEach(r=>u(OPENR[0],r));
- const out=ws.map(x=>({...x,auto:false}));for(const x of out)if(x.o)u(x.W.L,x.W.R);
+ const out=ws.map(x=>({...x,auto:false}));for(const x of out)if(x.o&&!NOJOIN.has(x.W.L)&&!NOJOIN.has(x.W.R))u(x.W.L,x.W.R);
  let ch=true;while(ch){ch=false;for(const x of out){if(x.o||!x.W.auto)continue;if(f(x.W.L)===f(x.W.R)){x.o=true;x.auto=true;u(x.W.L,x.W.R);ch=true}}}return out}
 function derive(ws){ws=effWalls(ws);
  const R=W0.rooms.map((rs,k)=>rs.map(r=>({id:ROOMS[k].id,r:r.slice(),g:r,sp:0})));const S=W0.solid.map(r=>({id:'solid',r:r.slice(),g:r,sp:0}));let part=W0.part.map(r=>r.slice());
- const dm=W0.doors.map(r=>({r:r.slice(),gone:0,inw:0,nv:0,nax:0}));const merges=[];let ok=true;const at={gls:W0.gls.slice(),fix1:W0.fix1.slice(),ext:W0.ext.slice(),estr:W0.estr.slice()};
+ const dm=W0.doors.map(r=>({r:r.slice(),gone:0,inw:0,nv:0,nax:0}));const merges=[];let ok=true;const at={gls:W0.gls.slice(),fix1:W0.fix1.slice(),ext:W0.ext.slice(),estr:W0.estr.slice(),efr:W0.efr.slice()};
  for(const{W,d,o}of ws){if(!d&&!o)continue;
   const n0=W.n0,n1=n0+2,s0=1-n0,s1=s0+2,mid=(W.a+W.b)/2,inB=v=>v>=W.a-2&&v<=W.b+2,ov=q=>Math.min(q[s1],W.s1)-Math.max(q[s0],W.s0)>.5;
   const lists=[...R,S];
@@ -466,7 +470,7 @@ function applyWalls(){const ws=effWalls(wState()),bi=biOn(),k=JSON.stringify([ws
  const G=derive(ws);
  ROOMS.forEach((rm,i)=>{rm.r=G.R[i].map(p=>{if(p.sp)SPR.add(p.r);return p.r});delete rm._lb;delete rm._nm;delete rm._hide;
   const g0=W0.rooms[i][rm.lr??0],gp=G.R[i].filter(p=>p.g===g0);if(gp.length>1||(gp[0]&&gp[0].r.some((v,j)=>v!==g0[j])))rm._lb=[Math.min(...gp.map(p=>p.r[0])),Math.min(...gp.map(p=>p.r[1])),Math.max(...gp.map(p=>p.r[2])),Math.max(...gp.map(p=>p.r[3]))]});
- const par={},big={},f=x=>par[x]&&par[x]!==x?f(par[x]):x;for(const[a,b,l]of G.merges){const ra=f(a),rb=f(b);if(ra!==rb)par[rb]=ra;if(l==='b')big[f(a)]=1}
+ const par={},big={},f=x=>par[x]&&par[x]!==x?f(par[x]):x;const gsz={},bump=x=>{};for(const[a,b,l]of G.merges){const ra=f(a),rb=f(b);if(ra===rb)continue;const nb=id=>!NOJOIN.has(id),has=r=>ROOMS.some(rm=>nb(rm.id)&&f(rm.id)===r);if((NOJOIN.has(a)&&has(ra))&&(NOJOIN.has(b)?false:has(rb)))continue;if((NOJOIN.has(b)&&has(rb))&&has(ra))continue;par[rb]=ra;if(l==='b')big[f(a)]=1}
  const grp={};for(const rm of ROOMS){const r=f(rm.id);(grp[r]=grp[r]||[]).push(rm)}
  for(const k of Object.keys(grp))grp[k]=grp[k].filter(rm=>!rm.nl).length>1?grp[k]:[grp[k][0]];
  for(let[root,g]of Object.entries(grp)){if(g.length<2)continue;g=g.filter(rm=>!rm.nl);const bx=g.map(rm=>rm._lb||rm.r[rm.lr??0]);let host=g[0],L;
@@ -477,7 +481,7 @@ function applyWalls(){const ws=effWalls(wState()),bi=biOn(),k=JSON.stringify([ws
  PART.splice(0,PART.length,...G.part);DOORS.splice(0,DOORS.length,...G.doors);DJ.splice(0,DJ.length,...G.dj);WINS.splice(0,WINS.length,...G.wins);
  DIMS.splice(0,DIMS.length,...G.dims);for(const D of DIMS)if(D._o&&typeof DCOL!=='undefined'&&DCOL.has(D._o))DCOL.set(D,DCOL.get(D._o));
  DASH.splice(0,DASH.length,...G.dash);SWL.splice(0,SWL.length,...G.sw);
- GLS.splice(0,GLS.length,...(G.at.gls||[]));{const I=islSt(),f=G.at.fix1;FIX[1].r.splice(0,4,f[0]+I.x,f[1]+I.y,f[2]+I.x,f[3]+I.y);FIX[1].hide=I.o;FIX[1]._b=f}EXTRA.splice(0,EXTRA.length,G.at.ext);ESTR.splice(0,4,...G.at.estr);BUILTIN.splice(0,BUILTIN.length,...(bi?W0.bi:[]));
+ GLS.splice(0,GLS.length,...(G.at.gls||[]));{const I=islSt(),f=G.at.fix1;FIX[1].r.splice(0,4,f[0]+I.x,f[1]+I.y,f[2]+I.x,f[3]+I.y);FIX[1].hide=I.o;FIX[1]._b=f}EXTRA.splice(0,EXTRA.length,G.at.ext);ESTR.splice(0,4,...G.at.estr);EFR.splice(0,4,...G.at.efr);BUILTIN.splice(0,BUILTIN.length,...(bi?W0.bi:[]));
  {const kit=ROOMS.find(r=>r.id==='kit');FIX[0].r[0]=kit.r[0][0]}
  for(const x of ws){const W=x.W,n0=W.n0,n1=n0+2,s0=1-n0,s1=s0+2,a=W.a+x.d,b=W.b+x.d,ov=q=>Math.min(q[s1],W.s1)-Math.max(q[s0],W.s0)>.5,pick=id=>id==='solid'?SOLID:ROOMS.find(r=>r.id===id).r,pk=ids=>[...new Set(ids)].flatMap(pick);
   const L=pk(memL(W)).filter(q=>ov(q)&&Math.abs(q[n1]-a)<=(W.a===W.b?2:Math.max(2,(W.b-W.a)/2+1))&&(q[n0]+q[n1])/2<(a+b)/2),Rr=pk(memR(W)).filter(q=>ov(q)&&Math.abs(q[n0]-b)<=Math.max(2,(W.b-W.a)/2+1)&&(q[n0]+q[n1])/2>(a+b)/2);
