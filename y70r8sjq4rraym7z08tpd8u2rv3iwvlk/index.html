@@ -128,7 +128,7 @@ button.tg.on{background:color-mix(in srgb,var(--brand) 12%,var(--panel));color:v
 #gNew .tx{flex:1 1 220px;min-width:0;font-size:14px;line-height:1.45;color:var(--ink)}#gNew .tx b{display:block;font-size:15px}#gNew .tx small{color:var(--mut);font-size:12.5px}
 #gNew .bt{display:flex;gap:6px;margin-left:auto}#gNew button{min-height:40px}#gNewX{min-width:40px;padding:0;font-size:18px;background:transparent;border-color:transparent;color:var(--mut)}
 </style>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261219140443">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261219140704">
 </head>
 <body>
 <header>
@@ -376,7 +376,6 @@ const WALLS=[
  {id:'LB',ax:'x',L:'liv',R:'balc',link:'LR',lhide:1,nm:'거실 | 발코니 벽',a:843,b:868,s0:664,s1:836,cut:[664],mn:-80,mx:60,minL:200,minR:90,dims:[[[493,890,843,890],1]],hide:[[826,446,826,821]]},
  {id:'D1',ax:'y',L:'dress',R:'powder',a:226,b:232,s0:1028,s1:1198,cut:[],mn:-40,mx:5,minL:70,minR:110,dash:[],dashmv:[[1035,220,1158,220]]},
  {id:'A1',ax:'y',L:'hall',Lx:['liv'],R:'alpha',nm:'알파룸 위 벽(복도 쪽)',a:512,b:527,s0:165,s1:843,cut:[],mn:0,mx:0,noAuto:1},
- {id:'B2T',ax:'y',L:'hall',R:'b2',nm:'침실2 위 벽(복도 쪽)',a:512,b:527,s0:0,s1:493,cut:[],mn:0,mx:0,noAuto:1},
  {id:'D4',ax:'y',L:'powder',R:'b1',a:349,b:364,s0:1018,s1:1198,cut:[1018],mn:0,mx:100,minL:120,minR:150,lbl:'b',dims:[[[1253,116,1253,364],1],[[1253,364,1253,664],0]],dmerge:[[1253,116,1253,364],[1253,364,1253,664]]}
 ];
 const RN=id=>id==='solid'?'수납장':ROOMS.find(r=>r.id===id).name;
