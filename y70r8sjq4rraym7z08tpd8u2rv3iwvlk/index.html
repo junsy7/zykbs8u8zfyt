@@ -128,7 +128,7 @@ button.tg.on{background:color-mix(in srgb,var(--brand) 12%,var(--panel));color:v
 #gNew .tx{flex:1 1 220px;min-width:0;font-size:14px;line-height:1.45;color:var(--ink)}#gNew .tx b{display:block;font-size:15px}#gNew .tx small{color:var(--mut);font-size:12.5px}
 #gNew .bt{display:flex;gap:6px;margin-left:auto}#gNew button{min-height:40px}#gNewX{min-width:40px;padding:0;font-size:18px;background:transparent;border-color:transparent;color:var(--mut)}
 </style>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261219140704">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261219141004">
 </head>
 <body>
 <header>
@@ -436,6 +436,10 @@ function derive(ws){ws=effWalls(ws);
   if(o){const Lq=Lr.filter(x=>x.p.id!=='solid').map(x=>x.p.r),Rq=Rr.filter(x=>x.p.id!=='solid').map(x=>x.p.r);if(Lq.length&&Rq.length){const y0=Math.max(Math.min(...Lq.map(q=>q[s0])),Math.min(...Rq.map(q=>q[s0]))),y1=Math.min(Math.max(...Lq.map(q=>q[s1])),Math.max(...Rq.map(q=>q[s1])));
    if(y1>y0&&Math.min(...Rq.map(q=>q[n0]))-Math.max(...Lq.map(q=>q[n1]))>1){const f=[0,0,0,0];f[n0]=W.a+d;f[n1]=W.b+d;f[s0]=y0;f[s1]=y1;const rid=W.fillR?W.R:W.L,li=ROOMS.findIndex(r=>r.id===rid);R[li].push({id:rid,r:f,g:null,sp:1,fill:1})}}merges.push([W.L,W.R,W.lbl])}}
  const all=R.flat();
+ // 벽을 없애서 문 양쪽 방이 이미 이어졌으면, 남은 벽의 그 문은 혼자 덩그러니 남으니 없애고 벽으로 채움
+ {const par={},f=x=>par[x]&&par[x]!==x?f(par[x]):x,u=(a,b)=>{a=f(a);b=f(b);if(a!==b)par[b]=a};OPENR.forEach(r=>u(OPENR[0],r));for(const x of ws)if(x.o&&!NOJOIN.has(x.W.L)&&!NOJOIN.has(x.W.R))u(x.W.L,x.W.R);
+  const same0=(a,b)=>OPENR.includes(a)&&OPENR.includes(b);
+  dm.forEach((m,i)=>{if(m.gone)return;const S=DR0[i];if(!S||S.a.size!==1||S.b.size!==1)return;const a=[...S.a][0],b=[...S.b][0];if(NOJOIN.has(a)||NOJOIN.has(b)||same0(a,b))return;if(f(a)===f(b))m.gone=1})}
  for(let i=0;i<dm.length;i++){const m=dm[i];if(m.gone||m.inw)continue;const A0=DR0[i];if(!A0)continue;const q=m.r,hz=q[2]-q[0]>=q[3]-q[1],u=hz?0:1;
   const AR=doorRange(W0.doors[i],all,A0);if(!AR){ok=false;continue}const A=[AR.lo,AR.hi];const l=q[u],r=q[u+2],w=r-l;if(l>=A[0]-.5&&r<=A[1]+.5)continue;
   if(A[1]-A[0]<70){ok=false;continue}
