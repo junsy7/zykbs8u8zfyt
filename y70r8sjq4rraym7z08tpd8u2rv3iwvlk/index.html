@@ -133,7 +133,7 @@ button.tg.on{background:color-mix(in srgb,var(--brand) 12%,var(--panel));color:v
 #v3Msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--panel);padding:12px 16px;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.12);z-index:2;text-align:center}
 #v3Note{font-size:12px;color:var(--mut);padding:6px 12px;background:var(--panel);border-top:1px solid var(--line)}
 </style>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261220032505">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261220032907">
 </head>
 <body>
 <header>
@@ -410,8 +410,8 @@ const biOn=()=>false;
 // 아일랜드(아래 상판 0.6) 옮기기: 원래 자리에서 x,y만큼, o=없앰
 const ISLX=[-10,188],ISLY=[-97,618];
 const FRGB=[765,176.5,835,364],FRGX=[-225,8],FRGY=[-131,457];
-const MIRB=[1158,238,1196,345],MIRX=[-130,0],MIRY=[-88,300];
-const MV={ISL:{k:'isl',X:ISLX,Y:ISLY,nm:'아일랜드(아래 상판)',sh:'아일랜드',j:['를','는'],lim:'아일랜드는 주방·거실 안에서만 옮길 수 있어요.'},FRG:{k:'frg',X:FRGX,Y:FRGY,nm:'냉장고 자리',sh:'냉장고 자리',j:['를','는'],lim:'냉장고 자리는 주방·거실 안에서만 옮길 수 있어요.'},MIR:{k:'mir',X:MIRX,Y:MIRY,nm:'파우더룸 세면대·거울',sh:'세면대·거울',j:['을','은'],lim:'세면대·거울은 파우더룸 안에서만, 벽에 걸리지 않게 옮길 수 있어요.'}};
+const MIRB=[1158,238,1196,345],MIRX=[-300,0],MIRY=[-88,320];
+const MV={ISL:{k:'isl',X:ISLX,Y:ISLY,nm:'아일랜드(아래 상판)',sh:'아일랜드',j:['를','는'],lim:'아일랜드는 주방·거실 안에서만 옮길 수 있어요.'},FRG:{k:'frg',X:FRGX,Y:FRGY,nm:'냉장고 자리',sh:'냉장고 자리',j:['를','는'],lim:'냉장고 자리는 주방·거실 안에서만 옮길 수 있어요.'},MIR:{k:'mir',X:MIRX,Y:MIRY,nm:'파우더룸 세면대·거울',sh:'세면대·거울',j:['을','은'],lim:'세면대·거울은 파우더룸·침실1 쪽에서만 옮길 수 있어요.'}};
 const mvSt=id=>{const M=MV[id],s=((st.walls||{})[st.slot]||{})[M.k]||{};return{x:Math.max(M.X[0],Math.min(M.X[1],Math.round(+s.x||0))),y:Math.max(M.Y[0],Math.min(M.Y[1],Math.round(+s.y||0))),o:!!s.o}};
 const mvSet=(id,ch)=>{const M=MV[id];st.walls=st.walls||{};const w=st.walls[st.slot]=st.walls[st.slot]||{},v={...mvSt(id),...ch};v.x=Math.max(M.X[0],Math.min(M.X[1],v.x));v.y=Math.max(M.Y[0],Math.min(M.Y[1],v.y));if(v.x||v.y||v.o)w[M.k]=v;else delete w[M.k]};
 const mvRect=id=>{const I=mvSt(id),f=id==='ISL'?(FIX[1]._b||FIX[1].r):id==='MIR'?MIRB:FRGB;return I.o?f.slice():[f[0]+I.x,f[1]+I.y,f[2]+I.x,f[3]+I.y]};
@@ -429,7 +429,7 @@ const pdSt=()=>{const v=((st.walls||{})[st.slot]||{}).pd;return v==='s'||v==='h'
 const pdSet=v=>{st.walls=st.walls||{};const w=st.walls[st.slot]=st.walls[st.slot]||{};if(v)w.pd=v;else delete w.pd};
 function pdR(){const D=effWalls(wState()).find(x=>x.W.id==='D4');if(!D||D.o)return null;const y=349+D.d;return[1028,y,1121,y+15]}
 // 세면대·거울이 드레스룸|파우더룸 벽, 파우더룸|침실1 벽에 걸리지 않는지
-function mirFits(ws,I){if(I.o)return true;const m=[MIRB[0]+I.x,MIRB[1]+I.y,MIRB[2]+I.x,MIRB[3]+I.y];for(const x of ws){if(x.o)continue;if(x.W.id==='D1'&&m[1]<x.W.b+x.d-.01)return false;if(x.W.id==='D4'&&m[3]>x.W.a+x.d+.01)return false}return true}
+function mirFits(ws,I){if(I.o)return true;const m=[MIRB[0]+I.x,MIRB[1]+I.y,MIRB[2]+I.x,MIRB[3]+I.y];for(const x of ws){if(x.o)continue;if(x.W.id==='D1'&&m[1]<x.W.b+x.d-.01)return false}return true}
 function derive(ws,mirI){ws=effWalls(ws);
  const R=W0.rooms.map((rs,k)=>rs.map(r=>({id:ROOMS[k].id,r:r.slice(),g:r,sp:0})));const S=W0.solid.map(r=>({id:'solid',r:r.slice(),g:r,sp:0}));let part=W0.part.map(r=>r.slice());
  const dm=W0.doors.map(r=>({r:r.slice(),gone:0,inw:0,nv:0,nax:0}));const merges=[];let ok=true;const at={gls:W0.gls.slice(),fix1:W0.fix1.slice(),ext:W0.ext.slice(),estr:W0.estr.slice(),efr:W0.efr.slice()};
@@ -538,7 +538,7 @@ function islSnap(nx,ny,th,id='ISL'){const f=id==='ISL'?(FIX[1]._b||FIX[1].r):id=
 function wSet(id,ch){st.walls=st.walls||{};const s=st.walls[st.slot]=st.walls[st.slot]||{};s[id]={...(s[id]||{d:0,o:false}),...ch};if(!s[id].d&&!s[id].o)delete s[id]}
 function wTry(id,d){const ws=wState().map(x=>x.W.id===id?{...x,d}:x);return derive(ws).ok}
 function wBest(id,target){const W=WALLS.find(w=>w.id===id),cur=wState().find(x=>x.W.id===id).d;target=Math.max(W.mn,Math.min(W.mx,target));if(wTry(id,target))return target;const s=target>cur?1:-1;let b=cur;for(let v=cur+s;s>0?v<=target:v>=target;v+=s){if(wTry(id,v))b=v;else break}return b}
-const cleanWalls=o=>{const r={};for(const k of['A','B','C']){const s=o&&o[k];if(!s||typeof s!=='object')continue;for(const W of WALLS){const x=s[W.id];if(!x)continue;const d=Math.max(W.mn,Math.min(W.mx,Math.round(+x.d||0))),ob=!!x.o&&!W.noDel;if(d||ob){(r[k]=r[k]||{})[W.id]={d,o:ob}}}if(s.pd==='s'||s.pd==='h')(r[k]=r[k]||{}).pd=s.pd;for(const M of Object.values(MV)){if(M.k==='mir')continue;const q=s[M.k];if(!q)continue;const x=Math.max(M.X[0],Math.min(M.X[1],Math.round(+q.x||0))),y=Math.max(M.Y[0],Math.min(M.Y[1],Math.round(+q.y||0))),o=!!q.o;if(x||y||o)(r[k]=r[k]||{})[M.k]={x,y,o}}}return r};
+const cleanWalls=o=>{const r={};for(const k of['A','B','C']){const s=o&&o[k];if(!s||typeof s!=='object')continue;for(const W of WALLS){const x=s[W.id];if(!x)continue;const d=Math.max(W.mn,Math.min(W.mx,Math.round(+x.d||0))),ob=!!x.o&&!W.noDel;if(d||ob){(r[k]=r[k]||{})[W.id]={d,o:ob}}}if(s.pd==='s'||s.pd==='h')(r[k]=r[k]||{}).pd=s.pd;for(const M of Object.values(MV)){const q=s[M.k];if(!q)continue;const x=Math.max(M.X[0],Math.min(M.X[1],Math.round(+q.x||0))),y=Math.max(M.Y[0],Math.min(M.Y[1],Math.round(+q.y||0))),o=!!q.o;if(x||y||o)(r[k]=r[k]||{})[M.k]={x,y,o}}}return r};
 const wAny=()=>Object.keys(cleanWalls(st.walls)).length>0;
 let wMode=false,wSel=null,wDrag=null;
 let dMode=false,dDraft=null,rz=null;
@@ -616,7 +616,7 @@ function draw(){applyWalls();btnUI();
   h+=`<g data-wall="${x.W.id}" style="cursor:${x.o||!(x.W.mn||x.W.mx)?'pointer':vx?'ew-resize':'ns-resize'}"><rect x="${cx-bw/2}" y="${cy-bh/2}" width="${bw}" height="${bh}" fill="#f08a24" fill-opacity="${x.o?(s?.22:.1):s?.6:.35}" stroke="#d9661a" stroke-width="${(s?2.2:1.2)*lw}"${x.o?` stroke-dasharray="${6/k} ${4/k}"`:''}/>`;
   if(!x.o&&(x.W.mn||x.W.mx))h+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${s?'#d9661a':'#fff'}" stroke="#d9661a" stroke-width="${1.5*lw}"/><path d="${vx?`M${cx-R*.7} ${cy}l${R*.38} ${-R*.34}v${R*.68}zM${cx+R*.7} ${cy}l${-R*.38} ${-R*.34}v${R*.68}z`:`M${cx} ${cy-R*.7}l${-R*.34} ${R*.38}h${R*.68}zM${cx} ${cy+R*.7}l${-R*.34} ${-R*.38}h${R*.68}z`}" fill="${s?'#fff':'#d9661a'}"/>`;
   h+='</g>'}
- if(wMode)for(const id of['ISL','FRG']){const I=mvSt(id),q=mvRect(id),s=inWG(id),R=11/k,cx=(q[0]+q[2])/2,cy=(q[1]+q[3])/2;
+ if(wMode)for(const id of['ISL','FRG','MIR']){const I=mvSt(id),q=mvRect(id),s=inWG(id),R=11/k,cx=(q[0]+q[2])/2,cy=(q[1]+q[3])/2;
   h+=`<g ${id==='ISL'?'data-isl="1"':`data-mv="${id}"`} style="cursor:${I.o?'pointer':'move'}"><rect x="${q[0]}" y="${q[1]}" width="${q[2]-q[0]}" height="${q[3]-q[1]}" rx="${2/k}" fill="#3a86c8" fill-opacity="${I.o?(s?.2:.08):s?.5:.28}" stroke="#2f6fa8" stroke-width="${(s?2.2:1.2)*lw}"${I.o?` stroke-dasharray="${6/k} ${4/k}"`:''}/>`;
   if(!I.o)h+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${s?'#2f6fa8':'#fff'}" stroke="#2f6fa8" stroke-width="${1.5*lw}"/><path d="M${cx-R*.7} ${cy}l${R*.3} ${-R*.26}v${R*.52}zM${cx+R*.7} ${cy}l${-R*.3} ${-R*.26}v${R*.52}zM${cx} ${cy-R*.7}l${-R*.26} ${R*.3}h${R*.52}zM${cx} ${cy+R*.7}l${-R*.26} ${-R*.3}h${R*.52}z" fill="${s?'#fff':'#2f6fa8'}"/>`;
   h+='</g>'}
@@ -831,7 +831,7 @@ function wUI(){const b=$('wallMode');if(!b)return;b.classList.toggle('on',wMode)
  const x=wSel&&effWalls(wState()).find(q=>q.W.id===wSel),vx=!x||x.W.ax==='x';
  show('wDel',x&&!x.W.noDel&&!x.auto);show('wReset',x&&!x.o&&x.d!==0);show('wAll',!x&&chg);
  if(x){$('wDel').textContent=x.o?'벽 되살리기':'벽 없애기';$('wDel').className=x.o?'':'dan'}
- let t,s;if(!x){t='주황색 벽, 파란 아일랜드·냉장고 자리를 끌어서 옮기거나, 보라색 파우더룸 문 자리를 눌러 문을 달아요';s='구조 변경: 주황색 벽과 파란 아일랜드·냉장고 자리는 끌어서 옮기고, 보라색 파우더룸 문 자리를 누르면 문을 달 수 있어요. 가구는 잠시 흐리게 보여요.'}
+ let t,s;if(!x){t='주황색 벽, 파란 아일랜드·냉장고 자리·세면대를 끌어서 옮기거나, 보라색 문 달기를 눌러요';s='구조 변경: 주황색 벽과 파란 아일랜드·냉장고 자리·세면대는 끌어서 옮기고(세면대는 침실1로도 뺄 수 있어요), 보라색 문 달기를 누르면 파우더룸 문을 달 수 있어요. 가구는 잠시 흐리게 보여요.'}
  else{const W=x.W,nm=WNAME(W),Ln=RN(W.L),Rn=RN(W.R),dir=x.d<0?(vx?'왼쪽':'위'):(vx?'오른쪽':'아래'),ax=vx?'가로':'세로';
   t=x.auto?`${nm} · 옆 벽을 없애서 같이 없어졌어요`:x.o?`${nm} · 없앰`:`${nm} · ${x.d?`원래보다 ${N(Math.abs(x.d))}m ${dir}`:'원래 자리'}`;
   const parts=[];if(W.L!=='solid')parts.push(`${Ln} ${N(W._lw||0)}m`);if(W.R!=='solid')parts.push(`${Rn} ${N(W._rw||0)}m`);
