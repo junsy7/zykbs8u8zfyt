@@ -115,7 +115,7 @@ textarea{width:100%;min-height:84px;margin-top:8px;font:13px/1.45 ui-monospace,m
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media all{#selwrap{position:static;flex:none}#selwrap #selbar{box-shadow:none;flex-wrap:nowrap;background:transparent;border-top:0}#selwrap #selbar[hidden]{display:flex!important;visibility:hidden}#selName{flex:1 1 auto;min-width:0}}
 .planwrap{background:var(--plan)}#selwrap,#selwrap #selbar,#selwrap #selbar[hidden]{background:var(--plan)!important;border:0!important;box-shadow:none!important}
-@media(max-width:599px){#selwrap #selbar{flex-wrap:wrap;gap:6px;padding:6px 8px;justify-content:space-between}#selName{display:none}#selbar button{min-height:40px;padding:0 10px;font-size:14px}#selbar .ar{width:36px;padding:0;font-size:16px}#selbar .rot{min-width:0;min-height:40px;font-size:15px;padding:0 10px;flex:1 1 auto}}
+@media(max-width:599px){#selwrap #selbar{flex-wrap:wrap;gap:6px;padding:6px 8px;justify-content:space-between}#selName{display:none}#selbar button{min-height:40px;padding:0 10px;font-size:14px}#selbar .ar{width:36px;padding:0;font-size:16px}#selbar .rot{min-width:0;min-height:40px;font-size:15px;padding:0 10px;flex:1 1 auto}#selwrap #selbar{gap:4px}#selbar .ar{width:32px}#selbar #ren,#selbar #dup,#selbar #del{padding:0 8px}#ren .rt{display:none}}
 .tg{display:inline-flex;align-items:center;gap:7px;background:var(--soft);border-color:transparent;color:var(--mut);padding:4px 12px 4px 8px}
 .tg .trk{flex:none;width:34px;height:20px;border-radius:999px;background:light-dark(#c3c9cf,#4a525c);position:relative;transition:background .15s}
 .tg .trk::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}
@@ -128,7 +128,7 @@ button.tg.on{background:color-mix(in srgb,var(--brand) 12%,var(--panel));color:v
 #gNew .tx{flex:1 1 220px;min-width:0;font-size:14px;line-height:1.45;color:var(--ink)}#gNew .tx b{display:block;font-size:15px}#gNew .tx small{color:var(--mut);font-size:12.5px}
 #gNew .bt{display:flex;gap:6px;margin-left:auto}#gNew button{min-height:40px}#gNewX{min-width:40px;padding:0;font-size:18px;background:transparent;border-color:transparent;color:var(--mut)}
 </style>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261220023940">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261220024604">
 </head>
 <body>
 <header>
@@ -147,6 +147,7 @@ button.tg.on{background:color-mix(in srgb,var(--brand) 12%,var(--panel));color:v
 <span class="spacer"></span>
 <button id="snap" class="sm tg on" aria-pressed="true" title="끌 때 다른 가구·벽에 줄 맞춤"><span class="trk"></span>자석 <span class="tst"></span></button>
 <button id="dims" class="sm tg on" aria-pressed="true" title="도면 치수 숫자 보이기·숨기기"><span class="trk"></span>치수 <span class="tst"></span></button>
+<button id="drawMode" class="sm tg" aria-pressed="false" title="도면 위를 끌어서 네모 가구를 직접 그리기"><span class="trk"></span>직접 그리기 <span class="tst"></span></button>
 <button id="wallMode" class="sm tg" aria-pressed="false" title="안쪽 칸막이 벽을 옮기거나 없애 보기"><span class="trk"></span>구조 변경 <span class="tst"></span></button>
 <button id="undo" class="sm" aria-label="되돌리기">↶ 되돌리기</button>
 <button id="clear" class="sm dan">모두 지우기</button>
@@ -163,6 +164,7 @@ button.tg.on{background:color-mix(in srgb,var(--brand) 12%,var(--panel));color:v
 <span id="selName"></span>
 <button id="rot" class="rot pri" aria-label="90도 회전">↻ 90°</button>
 <button id="nl" class="ar" aria-label="왼쪽으로">←</button><button id="nu" class="ar" aria-label="위로">↑</button><button id="nd" class="ar" aria-label="아래로">↓</button><button id="nr" class="ar" aria-label="오른쪽으로">→</button>
+<button id="ren" aria-label="이름 바꾸기">✎<span class="rt"> 이름</span></button>
 <button id="dup">복제</button>
 <button id="del" class="dan">삭제</button>
 </div><div id="wallbar" hidden><span id="wTxt"></span><button id="wl" class="ar" aria-label="벽을 왼쪽으로">←</button><button id="wr" class="ar" aria-label="벽을 오른쪽으로">→</button><button id="wu" class="ar" aria-label="위로" hidden>↑</button><button id="wd" class="ar" aria-label="아래로" hidden>↓</button><button id="wDel" class="dan">벽 없애기</button><button id="wReset">원래대로</button><button id="wAll">전부 원래대로</button><button id="wDone" class="pri">끝내기</button></div></div>
@@ -362,8 +364,8 @@ const DIMS=[
 // ax:'x' 세로 벽(좌우로 움직임), 'y' 가로 벽(위아래). a~b 벽 두께 자리, s0~s1 벽 길이 범위, cut: 이 위치에서 바닥 칸을 나눔.
 // L/R: 낮은 쪽/높은 쪽 방('solid'=수납장). dims/dash: [원래 좌표, 0=앞끝|1=뒤끝] 벽 따라 움직임. dmv/dashmv: 통째로 따라 움직임.
 const WALLS=[
- {id:'W1',ax:'x',L:'b2',R:'alpha',a:270,b:283,hd:[[1,'hi']],s0:512,s1:836,cut:[],mn:-35,mx:100,dims:[[[0,890,270,890],1],[[283,890,483,890],0]],dmerge:[[0,890,270,890],[283,890,483,890]],dash:[[[0,715,263,715],1],[[283,715,478,715],0]],dashjoin:[[[0,715,263,715],[283,715,478,715]]]},
- {id:'W2',ax:'x',L:'alpha',R:'liv',a:483,b:493,hd:[[2,'hi']],s0:512,s1:836,cut:[512],mn:-120,mx:150,dims:[[[283,890,483,890],1],[[493,890,843,890],0]],dmerge:[[283,890,483,890],[493,890,843,890]],dash:[[[283,715,478,715],1],[[493,682,843,682],0],[[493,722,843,722],0]]},
+ {id:'W1',ax:'x',L:'b2',R:'alpha',a:270,b:283,noDel:1,s0:512,s1:836,cut:[],mn:-35,mx:100,dims:[[[0,890,270,890],1],[[283,890,483,890],0]],dmerge:[[0,890,270,890],[283,890,483,890]],dash:[[[0,715,263,715],1],[[283,715,478,715],0]],dashjoin:[[[0,715,263,715],[283,715,478,715]]]},
+ {id:'W2',ax:'x',L:'alpha',R:'liv',a:483,b:493,fs0:512,s0:512,s1:836,cut:[512],mn:-120,mx:150,dims:[[[283,890,483,890],1],[[493,890,843,890],0]],dmerge:[[283,890,483,890],[493,890,843,890]],dash:[[[283,715,478,715],1],[[493,682,843,682],0],[[493,722,843,722],0]]},
  {id:'D1',ax:'y',L:'dress',R:'powder',a:226,b:232,s0:1028,s1:1198,cut:[],mn:-40,mx:5,minL:70,minR:110,dash:[],dashmv:[[1035,220,1158,220]]},
  {id:'D4',ax:'y',L:'powder',R:'b1',a:349,b:364,s0:1018,s1:1198,cut:[1018],mn:0,mx:100,minL:120,minR:150,lbl:'b',dims:[[[1253,116,1253,364],1],[[1253,364,1253,664],0]],dmerge:[[1253,116,1253,364],[1253,364,1253,664]]}
 ];
@@ -428,7 +430,7 @@ function derive(ws){ws=effWalls(ws);
   if(!o)for(const[di,sd]of W.hd||[]){const m=dm[di];if(!m||m.gone)continue;const q=m.r,u=q[2]-q[0]>=q[3]-q[1]?0:1;q[u]+=d;q[u+2]+=d;m.hg=sd}
   for(const A of W.att||[]){const[k,md]=Array.isArray(A)?A:[A,'del'];const q=at[k];if(!q)continue;if(md==='del'){if(o)at[k]=null;else{q[n0]+=d;q[n1]+=d}}else if(md==='mv'){q[n0]+=d;q[n1]+=d}else if(md==='lo')q[n0]+=d;else if(md==='hi')q[n1]+=d}
   if(o){const Lq=Lr.filter(x=>x.p.id!=='solid').map(x=>x.p.r),Rq=Rr.filter(x=>x.p.id!=='solid').map(x=>x.p.r);if(Lq.length&&Rq.length){const y0=Math.max(Math.min(...Lq.map(q=>q[s0])),Math.min(...Rq.map(q=>q[s0]))),y1=Math.min(Math.max(...Lq.map(q=>q[s1])),Math.max(...Rq.map(q=>q[s1])));
-   if(y1>y0&&Math.min(...Rq.map(q=>q[n0]))-Math.max(...Lq.map(q=>q[n1]))>1){const f=[0,0,0,0];f[n0]=W.a+d;f[n1]=W.b+d;f[s0]=y0;f[s1]=y1;const rid=W.fillR?W.R:W.L,li=ROOMS.findIndex(r=>r.id===rid);R[li].push({id:rid,r:f,g:null,sp:1,fill:1})}}merges.push([W.L,W.R,W.lbl])}}
+   if(y1>y0&&Math.min(...Rq.map(q=>q[n0]))-Math.max(...Lq.map(q=>q[n1]))>1){const f=[0,0,0,0];f[n0]=W.a+d;f[n1]=W.b+d;f[s0]=W.fs0!=null?Math.min(y0,W.fs0):y0;f[s1]=y1;const rid=W.fillR?W.R:W.L,li=ROOMS.findIndex(r=>r.id===rid);R[li].push({id:rid,r:f,g:null,sp:1,fill:1})}}merges.push([W.L,W.R,W.lbl])}}
  const all=R.flat();
  // 벽을 없애서 문 양쪽 방이 이미 이어졌으면, 남은 벽의 그 문(문짝·문틀·열림 호)만 없애고 문 자리는 뚫린 채로 둠
  {const par={},f=x=>par[x]&&par[x]!==x?f(par[x]):x,u=(a,b)=>{a=f(a);b=f(b);if(a!==b)par[b]=a};OPENR.forEach(r=>u(OPENR[0],r));for(const x of ws)if(x.o&&!NOJOIN.has(x.W.L)&&!NOJOIN.has(x.W.R))u(x.W.L,x.W.R);
@@ -508,6 +510,7 @@ function wBest(id,target){const W=WALLS.find(w=>w.id===id),cur=wState().find(x=>
 const cleanWalls=o=>{const r={};for(const k of['A','B','C']){const s=o&&o[k];if(!s||typeof s!=='object')continue;for(const W of WALLS){const x=s[W.id];if(!x)continue;const d=Math.max(W.mn,Math.min(W.mx,Math.round(+x.d||0))),ob=!!x.o&&!W.noDel;if(d||ob){(r[k]=r[k]||{})[W.id]={d,o:ob}}}if(s.isl){const x=Math.max(ISLX[0],Math.min(ISLX[1],Math.round(+s.isl.x||0))),y=Math.max(ISLY[0],Math.min(ISLY[1],Math.round(+s.isl.y||0))),o=!!s.isl.o;if(x||y||o)(r[k]=r[k]||{}).isl={x,y,o}}}return r};
 const wAny=()=>Object.keys(cleanWalls(st.walls)).length>0;
 let wMode=false,wSel=null,wDrag=null;
+let dMode=false,dDraft=null,rz=null;
 const CATS={bed:'#a9c7e4',sofa:'#cdb7ea',table:'#ebc79f',store:'#bddbb3',app:'#f3bab4',etc:'#e7e1a6'};
 const PRESETS=[
  ['침대',[['싱글',100,200,'bed'],['슈퍼싱글',110,200,'bed'],['퀸 침대',150,200,'bed'],['킹 침대',160,200,'bed']]],
@@ -572,7 +575,7 @@ function draw(){applyWalls();btnUI();
  h+=dimIn;
  for(const f of items()){const[a,b,c,d]=fp(f),s=isSelF(f.id),bad=hitsWall(f)||overl(f);
   const w=c-a,hh=d-b,lab=esc(f.n),sz=`${f.w}×${f.d}`,ov=/테이블/.test(f.n);const raw=String(f.n),em=t=>[...t].reduce((s,ch)=>s+(/[가-힣]/.test(ch)?1:.6),0),wd=raw.trim().split(/\s+/),hf=Math.ceil(raw.length/2),fit=l=>Math.min(fs,w*(ov?.82:.9)/Math.max(2,...l.map(em),em(sz)*.85),hh/((l.length+1)*1.3));let ln=[raw],fz=fit(ln);for(const c of[wd.length>1?wd:null,raw.length>3&&wd.length<2?[raw.slice(0,hf),raw.slice(hf)]:null])if(c&&fit(c)>fz*1.15){ln=c;fz=fit(c)}
-  h+=`<g data-id="${f.id}" style="${wMode?'pointer-events:none;opacity:.35':'cursor:move'}"><rect x="${a}" y="${b}" width="${w}" height="${hh}" rx="${ov?Math.min(w,hh)/2:Math.min(4,w/8)}" fill="${CATS[f.c]||CATS.etc}" fill-opacity=".92" stroke="${bad?'#e8553a':s?'#1d2630':'#5c6670'}" stroke-width="${(s?2.5:1.2)*lw}"${bad?` stroke-dasharray="${5/k} ${3/k}"`:''}/>`;
+  h+=`<g data-id="${f.id}" style="${wMode?'pointer-events:none;opacity:.35':dMode?'pointer-events:none':'cursor:move'}"><rect x="${a}" y="${b}" width="${w}" height="${hh}" rx="${ov?Math.min(w,hh)/2:Math.min(4,w/8)}" fill="${CATS[f.c]||CATS.etc}" fill-opacity=".92" stroke="${bad?'#e8553a':s?'#1d2630':'#5c6670'}" stroke-width="${(s?2.5:1.2)*lw}"${bad?` stroke-dasharray="${5/k} ${3/k}"`:''}/>`;
   h+=`<text x="${f.x}" y="${f.y}" font-size="${fz}" text-anchor="middle" fill="#1d2630" pointer-events="none">`+ln.map((t,i)=>`<tspan x="${f.x}" dy="${i?1.15:-.15-(ln.length-1)*.575}em">${esc(t)}</tspan>`).join('')+`<tspan x="${f.x}" dy="1.15em" font-size="${fz*.85}" fill="#4a5560">${sz}</tspan></text></g>`}
  if(wMode)for(const x of effWalls(wState())){if(x.W.lhide)continue;let e=x.W._ext;if(!e)continue;if(x.W.link){for(const V of WALLS)if(V!==x.W&&V.link===x.W.link&&V._ext){const f=V._ext;e=[Math.min(e[0],f[0]),Math.min(e[1],f[1]),Math.max(e[2],f[2]),Math.max(e[3],f[3])]}}const s=inWG(x.W.id),vx=x.W.ax==='x',mn=26/k,R=11/k,cx=(e[0]+e[2])/2,cy=(e[1]+e[3])/2,bw=vx?Math.max(e[2]-e[0],mn):e[2]-e[0],bh=vx?e[3]-e[1]:Math.max(e[3]-e[1],mn);
   h+=`<g data-wall="${x.W.id}" style="cursor:${x.o||!(x.W.mn||x.W.mx)?'pointer':vx?'ew-resize':'ns-resize'}"><rect x="${cx-bw/2}" y="${cy-bh/2}" width="${bw}" height="${bh}" fill="#f08a24" fill-opacity="${x.o?(s?.22:.1):s?.6:.35}" stroke="#d9661a" stroke-width="${(s?2.2:1.2)*lw}"${x.o?` stroke-dasharray="${6/k} ${4/k}"`:''}/>`;
@@ -582,6 +585,8 @@ function draw(){applyWalls();btnUI();
   h+=`<g data-isl="1" style="cursor:${I.o?'pointer':'move'}"><rect x="${q[0]}" y="${q[1]}" width="${q[2]-q[0]}" height="${q[3]-q[1]}" rx="${2/k}" fill="#3a86c8" fill-opacity="${I.o?(s?.2:.08):s?.5:.28}" stroke="#2f6fa8" stroke-width="${(s?2.2:1.2)*lw}"${I.o?` stroke-dasharray="${6/k} ${4/k}"`:''}/>`;
   if(!I.o)h+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${s?'#2f6fa8':'#fff'}" stroke="#2f6fa8" stroke-width="${1.5*lw}"/><path d="M${cx-R*.7} ${cy}l${R*.3} ${-R*.26}v${R*.52}zM${cx+R*.7} ${cy}l${-R*.3} ${-R*.26}v${R*.52}zM${cx} ${cy-R*.7}l${-R*.26} ${R*.3}h${R*.52}zM${cx} ${cy+R*.7}l${-R*.26} ${-R*.3}h${R*.52}z" fill="${s?'#fff':'#2f6fa8'}"/>`;
   h+='</g>'}
+ if(dDraft){const q=dDraft.box,bw=q[2]-q[0],bh=q[3]-q[1],ok=bw>=10&&bh>=10;h+=`<rect x="${q[0]}" y="${q[1]}" width="${bw}" height="${bh}" fill="${CATS.etc}" fill-opacity=".55" stroke="#1d2630" stroke-width="${2*lw}" stroke-dasharray="${6/k} ${3/k}" pointer-events="none"/>`;if(ok)h+=`<text x="${(q[0]+q[2])/2}" y="${(q[1]+q[3])/2}" font-size="${Math.min(fs*1.1,Math.max(bw,40)/4.2)}" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#1d2630" stroke="#fff" stroke-width="${3/k}" paint-order="stroke" pointer-events="none">${Math.round(bw)}×${Math.round(bh)}</text>`}
+ {const G=grpF(),f=G.length===1&&!wMode&&!dMode?G[0]:null;if(f){const[a,b,c,d]=fp(f),R=7/k,H=Math.max(R*2.4,16/k);for(const[nm,x,y]of[['nw',a,b],['ne',c,b],['sw',a,d],['se',c,d]])h+=`<g data-rh="${nm}" style="cursor:${nm==='nw'||nm==='se'?'nwse':'nesw'}-resize"><circle cx="${x}" cy="${y}" r="${H}" fill="#000" fill-opacity="0"/><circle cx="${x}" cy="${y}" r="${R}" fill="#fff" stroke="#1d2630" stroke-width="${2*lw}"/></g>`}}
  for(const[x1,y1,x2,y2]of guides)h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e0218a" stroke-width="${lw*1.6}" stroke-dasharray="${6/k} ${3/k}" pointer-events="none"/>`;
  const sf=items().find(f=>f.id===sel);
  if(sf){const ra=roomAt(sf.x,sf.y);if(ra){const r=ra.r,[a,b,c,d]=fp(sf),mx=sf.x,my=sf.y;
@@ -607,7 +612,7 @@ function panel(){
  $('snap').classList.toggle('on',st.snap);$('snap').setAttribute('aria-pressed',st.snap);
  $('dims').classList.toggle('on',st.dims);$('dims').setAttribute('aria-pressed',st.dims);
  for(const b of $('slot').querySelectorAll('[data-s]'))b.classList.toggle('on',b.dataset.s===st.slot);
- wUI();
+ wUI();dUI();$('ren').hidden=grpF().length>1;
 }
 function snaps(){try{return JSON.parse(localStorage.getItem('home-planner-my-snap-v1')||'{}')||{}}catch(e){return{}}}
 function snapUI(){const s=snaps()[st.slot];$('sload').disabled=!(s&&Array.isArray(s.items))}
@@ -660,8 +665,10 @@ function wGroupStart(ids){const s={w:{},i:null},ws=wState();for(const id of ids)
 svg.addEventListener('pointerdown',e=>{
  svg.setPointerCapture(e.pointerId);clearTimeout(lpT);
  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
- if(ptrs.size===2){drag=null;wDrag=null;const[p1,p2]=[...ptrs.values()];pinch={d:Math.hypot(p1.x-p2.x,p1.y-p2.y),mx:(p1.x+p2.x)/2,my:(p1.y+p2.y)/2};return}
+ if(ptrs.size===2){drag=null;wDrag=null;dDraft=null;rz=null;const[p1,p2]=[...ptrs.values()];pinch={d:Math.hypot(p1.x-p2.x,p1.y-p2.y),mx:(p1.x+p2.x)/2,my:(p1.y+p2.y)/2};return}
  const add=e.shiftKey||e.ctrlKey||e.metaKey,p=toSvg(e.clientX,e.clientY);
+ if(dMode){const q=dSnap(p.x,p.y);dDraft={x0:q.x,y0:q.y,box:[q.x,q.y,q.x,q.y],moved:false,sx:e.clientX,sy:e.clientY};guides=q.g;draw();return}
+ {const hg=e.target.closest('[data-rh]'),f=hg&&grpF().length===1?grpF()[0]:null;if(f){const[a,b,c,d]=fp(f),cn=hg.dataset.rh;rz={f,cn,fx:cn[1]==='w'?c:a,fy:cn[0]==='n'?d:b,start:JSON.stringify(items()),moved:false};return}}
  if(wMode){const ig=e.target.closest('[data-isl]'),wg=e.target.closest('[data-wall]'),id=ig?'ISL':wg?wg.dataset.wall:null;
   if(!id){drag={pan:true,cx:e.clientX,cy:e.clientY,moved:false};return}
   wMsg='';if(add){wToggle(id);panel();draw();return}
@@ -681,6 +688,14 @@ svg.addEventListener('pointerdown',e=>{
 svg.addEventListener('pointermove',e=>{
  if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(pinch&&ptrs.size>=2){const[p1,p2]=[...ptrs.values()];const d=Math.hypot(p1.x-p2.x,p1.y-p2.y),mx=(p1.x+p2.x)/2,my=(p1.y+p2.y)/2;const k=ppc();vb.x-=(mx-pinch.mx)/k;vb.y-=(my-pinch.my)/k;pinch.mx=mx;pinch.my=my;if(pinch.d>0)zoomAt(mx,my,d/pinch.d);pinch.d=d;return}
+ if(dDraft){const q=dSnap(toSvg(e.clientX,e.clientY).x,toSvg(e.clientX,e.clientY).y);if(Math.hypot(e.clientX-dDraft.sx,e.clientY-dDraft.sy)>4)dDraft.moved=true;let x1=q.x,y1=q.y;x1=Math.max(HOUSE[0],Math.min(HOUSE[2],x1));y1=Math.max(HOUSE[1],Math.min(HOUSE[3],y1));
+  if(Math.abs(x1-dDraft.x0)>800)x1=dDraft.x0+Math.sign(x1-dDraft.x0)*800;if(Math.abs(y1-dDraft.y0)>800)y1=dDraft.y0+Math.sign(y1-dDraft.y0)*800;
+  dDraft.box=[Math.min(dDraft.x0,x1),Math.min(dDraft.y0,y1),Math.max(dDraft.x0,x1),Math.max(dDraft.y0,y1)];guides=q.g;const bw=dDraft.box[2]-dDraft.box[0],bh=dDraft.box[3]-dDraft.box[1];$('status').textContent=`가로 ${Math.round(bw)}cm × 세로 ${Math.round(bh)}cm`;draw();return}
+ if(rz){const p=toSvg(e.clientX,e.clientY),f=rz.f,q=dSnap(p.x,p.y,f.id),E=rz.cn[1]==='e',S=rz.cn[0]==='s';let x=q.x,y=q.y;rz.moved=true;
+  x=E?Math.min(HOUSE[2],Math.max(rz.fx+10,Math.min(rz.fx+800,x))):Math.max(HOUSE[0],Math.min(rz.fx-10,Math.max(rz.fx-800,x)));
+  y=S?Math.min(HOUSE[3],Math.max(rz.fy+10,Math.min(rz.fy+800,y))):Math.max(HOUSE[1],Math.min(rz.fy-10,Math.max(rz.fy-800,y)));
+  const bw=Math.round(Math.abs(x-rz.fx)),bh=Math.round(Math.abs(y-rz.fy)),sw=f.r%180!==0;if(sw){f.w=bh;f.d=bw}else{f.w=bw;f.d=bh}f.x=E?rz.fx+bw/2:rz.fx-bw/2;f.y=S?rz.fy+bh/2:rz.fy-bh/2;
+  guides=q.g;$('status').textContent=`${f.n} · 가로 ${f.w}cm × 세로 ${f.d}cm`;$('selName').textContent=`${f.n} · ${f.w}×${f.d}cm`;draw();return}
  if(wDrag){if(wDrag.lp)return;
   if(!wDrag.moved){if(Math.hypot(e.clientX-wDrag.sx,e.clientY-wDrag.sy)<6)return;clearTimeout(lpT);
    if(!wDrag.grp){wSel=wDrag.id;wMulti.clear()}const ids=wExpand(wDrag.grp?wGrp():[wDrag.id]);wDrag.st0=wGroupStart(ids);wDrag.moved=true;wDrag.multi=(wDrag.grp?wGrp():[wDrag.id]).length>1;panel()}
@@ -711,6 +726,11 @@ svg.addEventListener('pointermove',e=>{
 function up(e){
  ptrs.delete(e.pointerId);guides=[];clearTimeout(lpT);
  if(pinch){if(ptrs.size<2){pinch=null;if(atFull())home()}drag=null;wDrag=null;return}
+ if(dDraft){const D=dDraft;dDraft=null;const q=D.box,bw=Math.round(q[2]-q[0]),bh=Math.round(q[3]-q[1]);
+  if(bw<10||bh<10){$('status').textContent=D.moved?'너무 작아요. 가로·세로 10cm보다 크게 끌어서 그려 주세요.':'손가락을 누른 채로 끌어서 네모를 그려요.';draw();return}
+  push();const L=items(),k=L.filter(f=>/^내 가구( \d+)?$/.test(f.n)).length,f={id:nid(),n:k?`내 가구 ${k+1}`:'내 가구',w:bw,d:bh,c:'etc',x:q[0]+bw/2,y:q[1]+bh/2,r:0};L.push(f);sel=f.id;msel.clear();dMode=false;
+  $('status').textContent=`${f.w}×${f.d}cm로 그렸어요. 모서리 동그라미를 끌면 크기가 바뀌고, ✎ 버튼으로 이름을 바꿔요.`;render();return}
+ if(rz){const R=rz;rz=null;if(R.moved){hist.push(R.start);const f=R.f;$('status').textContent=hitsWall(f)?`${f.n} · ${f.w}×${f.d}cm · 벽이나 방 밖에 걸려 있어요`:overl(f)?`${f.n} · ${f.w}×${f.d}cm · 다른 가구와 겹쳐요`:`${f.n} · ${f.w}×${f.d}cm`}render();return}
  if(wDrag){const w=wDrag;wDrag=null;if(!w.moved&&!w.lp){wSel=w.id;wMulti.clear();wMsg=''}else if(w.moved&&wMsg==='간격 그대로 같이 옮기는 중이에요.')wMsg='';render();return}
  if(!drag)return;
  if(drag.pan&&drag.moved&&atFull())home();
@@ -741,6 +761,15 @@ $('list').addEventListener('click',e=>{const b=e.target.closest('[data-sel]');if
 for(const i of['paste','cName','cW','cD'])document.getElementById(i)?.addEventListener('input',btnUI);
 $('undo').onclick=()=>{const s=hist.pop();if(!s)return;st.layouts[st.slot]=JSON.parse(s);sel=null;render()};
 $('snap').onclick=()=>{st.snap=!st.snap;render()};
+// 직접 그리기·크기 바꾸기: 손가락 자리를 벽 안쪽 면·다른 가구 모서리에 맞춤(자석 켬일 때), 아니면 5cm 단위
+function dSnap(x,y,skip){const rd=v=>st.snap?Math.round(v/5)*5:Math.round(v);if(!st.snap)return{x:rd(x),y:rd(y),g:[]};const th=Math.min(20,Math.max(10/ppc(),4)),X=[],Y=[];
+ for(const r of[...ROOMS.flatMap(q=>q.r),...SOLID,...FIX.map(q=>q.r)]){X.push(r[0],r[2]);Y.push(r[1],r[3])}
+ for(const g of items()){if(g.id===skip)continue;const q=fp(g);X.push(q[0],q[2]);Y.push(q[1],q[3])}
+ let bx=null,by=null;for(const v of X){const dd=Math.abs(v-x);if(dd<=th&&(bx==null||dd<Math.abs(bx-x)))bx=v}for(const v of Y){const dd=Math.abs(v-y);if(dd<=th&&(by==null||dd<Math.abs(by-y)))by=v}
+ const g=[];if(bx!=null)g.push([bx,y-60,bx,y+60]);if(by!=null)g.push([x-60,by,x+60,by]);return{x:bx??rd(x),y:by??rd(y),g}}
+function dUI(){const b=$('drawMode');if(!b)return;b.classList.toggle('on',dMode);b.setAttribute('aria-pressed',dMode);svg.style.cursor=dMode?'crosshair':''}
+$('drawMode').onclick=()=>{dMode=!dMode;dDraft=null;if(dMode){wMode=false;wSel=null;wMulti.clear();sel=null;msel.clear()}$('status').textContent=dMode?'도면 위를 손가락으로 누른 채 끌어서 네모를 그려요. 확대·이동은 두 손가락으로 해요.':'';render()};
+$('ren').onclick=()=>{const f=cur();if(!f||grpF().length>1)return;const v=prompt('가구 이름을 적어 주세요',f.n);if(v==null)return;const n=v.trim().slice(0,30);if(!n||n===f.n)return;push();f.n=n;render()};
 $('dims').onclick=()=>{st.dims=!st.dims;render()};
 let wMsg='';
 function wUI(){const b=$('wallMode');if(!b)return;b.classList.toggle('on',wMode);b.setAttribute('aria-pressed',wMode);$('wallbar').hidden=!wMode;if(!wMode)return;
@@ -769,7 +798,7 @@ $('wDel').onclick=()=>{if(wSel==='ISL'){islSet({o:!islSt().o});wMsg='';render();
 $('wReset').onclick=()=>{const ids=wExpand(wGrp());if(ids.length>1){const ws=wState().map(q=>ids.includes(q.W.id)?{...q,d:0,o:wGrp().length>1?q.o:false}:q);if(!derive(ws).ok){wMsg='다른 벽 때문에 지금은 원래대로 못 돌려요.';wUI();return}for(const id of ids){if(id==='ISL')islSet({x:0,y:0});else wSet(id,wGrp().length>1?{d:0}:{d:0,o:false})}wMsg='';render();return}if(wSel==='ISL'){islSet({x:0,y:0,o:false});wMsg='';render();return}const x=wSel&&wState().find(q=>q.W.id===wSel);if(!x)return;const ws=wState().map(q=>q.W.id===x.W.id?{...q,d:0,o:false}:q);if(!derive(ws).ok){wMsg='다른 벽 때문에 지금은 원래대로 못 돌려요. 옆 벽을 먼저 원래대로 해 주세요.';wUI();return}wMsg='';wSet(x.W.id,{d:0,o:false});render()};
 $('wAll').onclick=()=>{st.walls=st.walls||{};st.walls[st.slot]={};wSel=null;wMsg='';render()};
 $('wDone').onclick=()=>{wMode=false;wSel=null;wMsg='';$('status').textContent='';render()};
-$('wallMode').onclick=()=>{wMode=!wMode;sel=null;wSel=null;wMsg='';if(!wMode)$('status').textContent='';render()};
+$('wallMode').onclick=()=>{wMode=!wMode;if(wMode){dMode=false;dDraft=null}sel=null;wSel=null;wMsg='';if(!wMode)$('status').textContent='';render()};
 $('zin').onclick=()=>{const b=svg.getBoundingClientRect();zoomAt(b.left+b.width/2,b.top+b.height/2,1.3)};
 $('zout').onclick=()=>{const b=svg.getBoundingClientRect();zoomAt(b.left+b.width/2,b.top+b.height/2,1/1.3)};
 $('focus').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;for(const x of $('focus').children)x.classList.toggle('on',x===b);fit(FOCUS[b.dataset.f]||BOUND)};
