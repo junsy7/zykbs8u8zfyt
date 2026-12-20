@@ -128,7 +128,7 @@ button.tg.on{background:color-mix(in srgb,var(--brand) 12%,var(--panel));color:v
 #gNew .tx{flex:1 1 220px;min-width:0;font-size:14px;line-height:1.45;color:var(--ink)}#gNew .tx b{display:block;font-size:15px}#gNew .tx small{color:var(--mut);font-size:12.5px}
 #gNew .bt{display:flex;gap:6px;margin-left:auto}#gNew button{min-height:40px}#gNewX{min-width:40px;padding:0;font-size:18px;background:transparent;border-color:transparent;color:var(--mut)}
 </style>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261220022039">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261220023940">
 </head>
 <body>
 <header>
@@ -362,8 +362,8 @@ const DIMS=[
 // ax:'x' 세로 벽(좌우로 움직임), 'y' 가로 벽(위아래). a~b 벽 두께 자리, s0~s1 벽 길이 범위, cut: 이 위치에서 바닥 칸을 나눔.
 // L/R: 낮은 쪽/높은 쪽 방('solid'=수납장). dims/dash: [원래 좌표, 0=앞끝|1=뒤끝] 벽 따라 움직임. dmv/dashmv: 통째로 따라 움직임.
 const WALLS=[
- {id:'W1',ax:'x',L:'b2',R:'alpha',a:270,b:283,s0:512,s1:836,cut:[],mn:-35,mx:100,dims:[[[0,890,270,890],1],[[283,890,483,890],0]],dmerge:[[0,890,270,890],[283,890,483,890]],dash:[[[0,715,263,715],1],[[283,715,478,715],0]],dashjoin:[[[0,715,263,715],[283,715,478,715]]]},
- {id:'W2',ax:'x',L:'alpha',R:'liv',a:483,b:493,s0:512,s1:836,cut:[512],mn:-120,mx:150,dims:[[[283,890,483,890],1],[[493,890,843,890],0]],dmerge:[[283,890,483,890],[493,890,843,890]],dash:[[[283,715,478,715],1],[[493,682,843,682],0],[[493,722,843,722],0]]},
+ {id:'W1',ax:'x',L:'b2',R:'alpha',a:270,b:283,hd:[[1,'hi']],s0:512,s1:836,cut:[],mn:-35,mx:100,dims:[[[0,890,270,890],1],[[283,890,483,890],0]],dmerge:[[0,890,270,890],[283,890,483,890]],dash:[[[0,715,263,715],1],[[283,715,478,715],0]],dashjoin:[[[0,715,263,715],[283,715,478,715]]]},
+ {id:'W2',ax:'x',L:'alpha',R:'liv',a:483,b:493,hd:[[2,'hi']],s0:512,s1:836,cut:[512],mn:-120,mx:150,dims:[[[283,890,483,890],1],[[493,890,843,890],0]],dmerge:[[283,890,483,890],[493,890,843,890]],dash:[[[283,715,478,715],1],[[493,682,843,682],0],[[493,722,843,722],0]]},
  {id:'D1',ax:'y',L:'dress',R:'powder',a:226,b:232,s0:1028,s1:1198,cut:[],mn:-40,mx:5,minL:70,minR:110,dash:[],dashmv:[[1035,220,1158,220]]},
  {id:'D4',ax:'y',L:'powder',R:'b1',a:349,b:364,s0:1018,s1:1198,cut:[1018],mn:0,mx:100,minL:120,minR:150,lbl:'b',dims:[[[1253,116,1253,364],1],[[1253,364,1253,664],0]],dmerge:[[1253,116,1253,364],[1253,364,1253,664]]}
 ];
@@ -424,6 +424,8 @@ function derive(ws){ws=effWalls(ws);
   for(const p of S){const q=p.r;if(mem.has('solid')&&inB(q[n0])&&inB(q[n1])&&ov(q)){if(o){q[n1]=q[n0]}else{q[n0]+=d;q[n1]+=d}}}
   const dOk=i=>{const S=DR0[i];if(!S)return true;return[...S.a,...S.b].every(id=>mem.has(id))&&[...S.a].some(id=>mL.has(id))&&[...S.b].some(id=>mR.has(id))||[...S.b].some(id=>mL.has(id))&&[...S.a].some(id=>mR.has(id))};
   for(const[di,m]of dm.entries()){const q=m.r;if(!m.gone&&inB(q[n0])&&inB(q[n1])&&ov(q)&&dOk(di)){m.inw=1;if(o)m.gone=1;else{q[n0]+=d;q[n1]+=d;m.nv+=d;m.nax=n0}}}
+  // 문이 이 벽에 붙어 있으면(경첩 쪽) 벽과 같이 옮김
+  if(!o)for(const[di,sd]of W.hd||[]){const m=dm[di];if(!m||m.gone)continue;const q=m.r,u=q[2]-q[0]>=q[3]-q[1]?0:1;q[u]+=d;q[u+2]+=d;m.hg=sd}
   for(const A of W.att||[]){const[k,md]=Array.isArray(A)?A:[A,'del'];const q=at[k];if(!q)continue;if(md==='del'){if(o)at[k]=null;else{q[n0]+=d;q[n1]+=d}}else if(md==='mv'){q[n0]+=d;q[n1]+=d}else if(md==='lo')q[n0]+=d;else if(md==='hi')q[n1]+=d}
   if(o){const Lq=Lr.filter(x=>x.p.id!=='solid').map(x=>x.p.r),Rq=Rr.filter(x=>x.p.id!=='solid').map(x=>x.p.r);if(Lq.length&&Rq.length){const y0=Math.max(Math.min(...Lq.map(q=>q[s0])),Math.min(...Rq.map(q=>q[s0]))),y1=Math.min(Math.max(...Lq.map(q=>q[s1])),Math.max(...Rq.map(q=>q[s1])));
    if(y1>y0&&Math.min(...Rq.map(q=>q[n0]))-Math.max(...Lq.map(q=>q[n1]))>1){const f=[0,0,0,0];f[n0]=W.a+d;f[n1]=W.b+d;f[s0]=y0;f[s1]=y1;const rid=W.fillR?W.R:W.L,li=ROOMS.findIndex(r=>r.id===rid);R[li].push({id:rid,r:f,g:null,sp:1,fill:1})}}merges.push([W.L,W.R,W.lbl])}}
@@ -433,7 +435,8 @@ function derive(ws){ws=effWalls(ws);
   const same0=(a,b)=>OPENR.includes(a)&&OPENR.includes(b);
   dm.forEach((m,i)=>{if(m.gone)return;const S=DR0[i];if(!S||S.a.size!==1||S.b.size!==1)return;const a=[...S.a][0],b=[...S.b][0];if(NOJOIN.has(a)||NOJOIN.has(b)||same0(a,b))return;if(f(a)===f(b))m.open=1})}
  for(let i=0;i<dm.length;i++){const m=dm[i];if(m.gone||m.inw)continue;const A0=DR0[i];if(!A0)continue;const q=m.r,hz=q[2]-q[0]>=q[3]-q[1],u=hz?0:1;
-  const AR=doorRange(W0.doors[i],all,A0);if(!AR){ok=false;continue}const A=[AR.lo,AR.hi];const l=q[u],r=q[u+2],w=r-l;if(l>=A[0]-.5&&r<=A[1]+.5)continue;
+  const xs=S=>{const o={a:new Set(S.a),b:new Set(S.b)};for(const k of['a','b'])if([...o[k]].some(x=>OPENR.includes(x)))OPENR.forEach(x=>o[k].add(x));return o};const AR=doorRange(W0.doors[i],all,m.hg?xs(A0):A0);if(!AR){ok=false;continue}const A=[AR.lo,AR.hi];const l=q[u],r=q[u+2],w=r-l;
+  if(m.hg){if(m.hg==='hi'?r>A[1]+.5:l<A[0]-.5){ok=false;continue}if(m.hg==='hi')q[u]=Math.max(l,A[0]);else q[u+2]=Math.min(r,A[1]);if(q[u+2]-q[u]<70-.01)ok=false;continue}if(l>=A[0]-.5&&r<=A[1]+.5)continue;
   if(A[1]-A[0]<70){ok=false;continue}
   if(w<=A[1]-A[0]){const nl=Math.max(A[0],Math.min(l,A[1]-w));q[u]=nl;q[u+2]=nl+w}
   else if(Math.abs(W0.doors[i][u]-A0.lo)<=2||Math.abs(W0.doors[i][u+2]-A0.hi)<=2){q[u]=Math.max(l,A[0]);q[u+2]=Math.min(r,A[1]);if(q[u+2]-q[u]<70)ok=false}else ok=false}
