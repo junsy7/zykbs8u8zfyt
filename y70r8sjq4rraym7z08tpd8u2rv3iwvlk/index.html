@@ -128,7 +128,7 @@ button.tg.on{background:color-mix(in srgb,var(--brand) 12%,var(--panel));color:v
 #gNew .tx{flex:1 1 220px;min-width:0;font-size:14px;line-height:1.45;color:var(--ink)}#gNew .tx b{display:block;font-size:15px}#gNew .tx small{color:var(--mut);font-size:12.5px}
 #gNew .bt{display:flex;gap:6px;margin-left:auto}#gNew button{min-height:40px}#gNewX{min-width:40px;padding:0;font-size:18px;background:transparent;border-color:transparent;color:var(--mut)}
 </style>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261219142235">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261220022039">
 </head>
 <body>
 <header>
@@ -165,7 +165,7 @@ button.tg.on{background:color-mix(in srgb,var(--brand) 12%,var(--panel));color:v
 <button id="nl" class="ar" aria-label="왼쪽으로">←</button><button id="nu" class="ar" aria-label="위로">↑</button><button id="nd" class="ar" aria-label="아래로">↓</button><button id="nr" class="ar" aria-label="오른쪽으로">→</button>
 <button id="dup">복제</button>
 <button id="del" class="dan">삭제</button>
-</div><div id="wallbar" hidden><span id="wTxt"></span><button id="wl" class="ar" aria-label="벽을 왼쪽으로">←</button><button id="wr" class="ar" aria-label="벽을 오른쪽으로">→</button><button id="wu" class="ar" aria-label="위로" hidden>↑</button><button id="wd" class="ar" aria-label="아래로" hidden>↓</button><button id="wDel" class="dan">벽 없애기</button><button id="wReset">원래대로</button><button id="wBi">붙박이장 넣기</button><button id="wAll">전부 원래대로</button><button id="wDone" class="pri">끝내기</button></div></div>
+</div><div id="wallbar" hidden><span id="wTxt"></span><button id="wl" class="ar" aria-label="벽을 왼쪽으로">←</button><button id="wr" class="ar" aria-label="벽을 오른쪽으로">→</button><button id="wu" class="ar" aria-label="위로" hidden>↑</button><button id="wd" class="ar" aria-label="아래로" hidden>↓</button><button id="wDel" class="dan">벽 없애기</button><button id="wReset">원래대로</button><button id="wAll">전부 원래대로</button><button id="wDone" class="pri">끝내기</button></div></div>
 </section>
 
 <aside id="side">
@@ -293,7 +293,7 @@ const ROOMS=[
  {id:'esc',name:'하향식 피난구',lb:['하향식','피난구'],t:'t',r:[[1036,679,1198,821]]}
 ];
 const SOLID=[[380,152,528,290],[380,300,528,332],[380,332,395,402],[858,-20,890,195],[0,256,143,287]];
-const BUILTIN=[{r:[0,527,145,592],n:['붙박이장','(유상옵션)'],sz:'145×65'}];
+const BUILTIN=[];
 const DOORS=[[150,445,165,505],[165,512,270,527],[403,512,483,527],[843,364,858,446],[575,5,590,120],[1008,290,1028,345],[1028,349,1121,364],[1121,349,1198,351],[1121,362,1198,364],[885,664,1005,679],[1021,715,1036,785]];
 const DJ=[[150,445,165,505],[165,512,270,527],[403,512,483,527],[843,364,858,446],[575,5,590,120],[1008,290,1028,345],[1028,349,1121,364],[1021,715,1036,785]];
 const FRONT=[215,270,300,300];
@@ -364,18 +364,7 @@ const DIMS=[
 const WALLS=[
  {id:'W1',ax:'x',L:'b2',R:'alpha',a:270,b:283,s0:512,s1:836,cut:[],mn:-35,mx:100,dims:[[[0,890,270,890],1],[[283,890,483,890],0]],dmerge:[[0,890,270,890],[283,890,483,890]],dash:[[[0,715,263,715],1],[[283,715,478,715],0]],dashjoin:[[[0,715,263,715],[283,715,478,715]]]},
  {id:'W2',ax:'x',L:'alpha',R:'liv',a:483,b:493,s0:512,s1:836,cut:[512],mn:-120,mx:150,dims:[[[283,890,483,890],1],[[493,890,843,890],0]],dmerge:[[283,890,483,890],[493,890,843,890]],dash:[[[283,715,478,715],1],[[493,682,843,682],0],[[493,722,843,722],0]]},
- {id:'W4',ax:'x',L:'liv',Lx:['kit'],R:'b1',link:'LR',nm:'거실 오른쪽 벽(침실1·발코니 쪽)',a:843,b:858,s0:349,s1:664,cut:[349,664],mn:0,mx:140,dims:[[[858,890,1198,890],0]],hide:[[826,446,826,821]]},
- {id:'U1',ax:'x',L:'util',R:'kit',a:575,b:590,s0:-20,s1:144.5,cut:[144.5],mn:-80,mx:50,minL:100,fillR:1,lbl:'b',dims:[[[380,-75,575,-75],1],[[590,-75,835,-75],0]],dmerge:[[380,-75,575,-75],[590,-75,835,-75]],dmv:[[612,-20,612,45],[612,45,612,142.5],[612,142.5,612,202.5]],dash:[[[601,80,765,80],0],[[380,116,557,116],1]],dashmv:[[557,34,557,116]],att:['gls']},
- {id:'U2',ax:'y',L:'util',R:'solid',nm:'다용도실 아래 벽(수납장 쪽)',a:137,b:152,s0:380,s1:534,cut:[534],mn:0,mx:120,minR:15,noDel:1},
- {id:'P1',ax:'y',L:'solid',R:'pan',Rx:['solid'],nm:'팬트리 위 벽(수납장 쪽)',a:332,b:342,s0:380,s1:528,cut:[],mn:-32,mx:20,minL:0,minR:40,noDel:1,dims:[[[391,342,391,402],0]],dmv:[[403,330,528,330]]},
- {id:'P2',ax:'x',L:'pan',Lx:['solid'],R:'kit',nm:'팬트리 오른쪽 벽(위로 쭉, 주방 쪽)',a:528,b:540,s0:150,s1:402,cut:[],mn:-45,mx:35,minR:15,lbl:'b',att:[['fix1','lo']],dims:[[[403,330,528,330],1],[[540,340,765,340],0]]},
- {id:'P3',ax:'x',L:'ent',R:'pan',Rx:['solid'],nm:'팬트리 왼쪽 벽(현관 쪽)',a:365,b:403,s0:300,s1:402,cut:[],mn:-60,mx:45,minL:120,fillR:1,lbl:'b',att:[['ext','mv'],['estr','hi']],dims:[[[403,330,528,330],0],[[165,-75,365,-75],1]],dmv:[[345,300,345,402],[391,342,391,402]]},
- {id:'BB1',ax:'y',L:'b1',R:'balc',nm:'침실1 | 발코니 벽',a:664,b:679,s0:853,s1:1028.5,cut:[1028.5],mn:-80,mx:60,minL:200,minR:80},
- {id:'BB2',ax:'y',L:'b1',R:'esc',nm:'침실1 | 하향식 피난구 벽',a:664,b:679,s0:1028.5,s1:1198,cut:[1028.5],mn:-80,mx:20,minL:200,minR:120,noDel:1},
- {id:'BE',ax:'x',L:'balc',R:'esc',nm:'발코니 | 하향식 피난구 벽',a:1021,b:1036,s0:679,s1:821,cut:[],mn:-60,mx:9,minL:90,minR:150,noDel:1,att:[['efr','mv']]},
- {id:'LB',ax:'x',L:'liv',R:'balc',link:'LR',lhide:1,nm:'거실 | 발코니 벽',a:843,b:868,s0:664,s1:836,cut:[664],mn:-80,mx:60,minL:200,minR:90,dims:[[[493,890,843,890],1]],hide:[[826,446,826,821]]},
  {id:'D1',ax:'y',L:'dress',R:'powder',a:226,b:232,s0:1028,s1:1198,cut:[],mn:-40,mx:5,minL:70,minR:110,dash:[],dashmv:[[1035,220,1158,220]]},
- {id:'A1',ax:'y',L:'hall',Lx:['liv'],R:'alpha',nm:'알파룸 위 벽(복도 쪽)',a:512,b:527,s0:165,s1:843,cut:[],mn:0,mx:0,noAuto:1},
  {id:'D4',ax:'y',L:'powder',R:'b1',a:349,b:364,s0:1018,s1:1198,cut:[1018],mn:0,mx:100,minL:120,minR:150,lbl:'b',dims:[[[1253,116,1253,364],1],[[1253,364,1253,664],0]],dmerge:[[1253,116,1253,364],[1253,364,1253,664]]}
 ];
 const RN=id=>id==='solid'?'수납장':ROOMS.find(r=>r.id===id).name;
@@ -404,7 +393,7 @@ const WOWN=W0.wins.map(w=>winOwn(w)),OOWN=W0.open.map(w=>winOwn(w));
 for(const W of WALLS){const n0=W.ax==='x'?0:1,n1=n0+2,s0=1-n0,s1=s0+2,inB=v=>v>=W.a-2&&v<=W.b+2,mL=[W.L,...(W.Lx||[])],mR=[W.R,...(W.Rx||[])];
  W.auto=!W.noDel&&!W.noAuto&&W0.doors.some((d,i)=>{const S=DR0[i];return S&&inB(d[n0])&&inB(d[n1])&&Math.min(d[s1],W.s1)-Math.max(d[s0],W.s0)>.5&&([...S.a].some(id=>mL.includes(id))&&[...S.b].some(id=>mR.includes(id))||[...S.b].some(id=>mL.includes(id))&&[...S.a].some(id=>mR.includes(id)))})}
 function wState(){const w=(st.walls||{})[st.slot]||{};return WALLS.map(W=>{const x=w[W.id]||{};return{W,d:Math.round(+x.d||0),o:!!x.o&&!W.noDel}})}
-const biOn=()=>!!(((st.walls||{})[st.slot]||{}).bi);
+const biOn=()=>false;
 // 아일랜드(아래 상판 0.6) 옮기기: 원래 자리에서 x,y만큼, o=없앰
 const ISLX=[-10,188],ISLY=[-97,618];
 const islSt=()=>{const s=((st.walls||{})[st.slot]||{}).isl||{};return{x:Math.max(ISLX[0],Math.min(ISLX[1],Math.round(+s.x||0))),y:Math.max(ISLY[0],Math.min(ISLY[1],Math.round(+s.y||0))),o:!!s.o}};
@@ -513,7 +502,7 @@ function islSnap(nx,ny,th){const f=FIX[1]._b||FIX[1].r,r=[f[0]+nx,f[1]+ny,f[2]+n
 function wSet(id,ch){st.walls=st.walls||{};const s=st.walls[st.slot]=st.walls[st.slot]||{};s[id]={...(s[id]||{d:0,o:false}),...ch};if(!s[id].d&&!s[id].o)delete s[id]}
 function wTry(id,d){const ws=wState().map(x=>x.W.id===id?{...x,d}:x);return derive(ws).ok}
 function wBest(id,target){const W=WALLS.find(w=>w.id===id),cur=wState().find(x=>x.W.id===id).d;target=Math.max(W.mn,Math.min(W.mx,target));if(wTry(id,target))return target;const s=target>cur?1:-1;let b=cur;for(let v=cur+s;s>0?v<=target:v>=target;v+=s){if(wTry(id,v))b=v;else break}return b}
-const cleanWalls=o=>{const r={};for(const k of['A','B','C']){const s=o&&o[k];if(!s||typeof s!=='object')continue;for(const W of WALLS){const x=s[W.id];if(!x)continue;const d=Math.max(W.mn,Math.min(W.mx,Math.round(+x.d||0))),ob=!!x.o&&!W.noDel;if(d||ob){(r[k]=r[k]||{})[W.id]={d,o:ob}}}if(s.bi)(r[k]=r[k]||{}).bi=1;if(s.isl){const x=Math.max(ISLX[0],Math.min(ISLX[1],Math.round(+s.isl.x||0))),y=Math.max(ISLY[0],Math.min(ISLY[1],Math.round(+s.isl.y||0))),o=!!s.isl.o;if(x||y||o)(r[k]=r[k]||{}).isl={x,y,o}}}return r};
+const cleanWalls=o=>{const r={};for(const k of['A','B','C']){const s=o&&o[k];if(!s||typeof s!=='object')continue;for(const W of WALLS){const x=s[W.id];if(!x)continue;const d=Math.max(W.mn,Math.min(W.mx,Math.round(+x.d||0))),ob=!!x.o&&!W.noDel;if(d||ob){(r[k]=r[k]||{})[W.id]={d,o:ob}}}if(s.isl){const x=Math.max(ISLX[0],Math.min(ISLX[1],Math.round(+s.isl.x||0))),y=Math.max(ISLY[0],Math.min(ISLY[1],Math.round(+s.isl.y||0))),o=!!s.isl.o;if(x||y||o)(r[k]=r[k]||{}).isl={x,y,o}}}return r};
 const wAny=()=>Object.keys(cleanWalls(st.walls)).length>0;
 let wMode=false,wSel=null,wDrag=null;
 const CATS={bed:'#a9c7e4',sofa:'#cdb7ea',table:'#ebc79f',store:'#bddbb3',app:'#f3bab4',etc:'#e7e1a6'};
@@ -755,15 +744,15 @@ function wUI(){const b=$('wallMode');if(!b)return;b.classList.toggle('on',wMode)
  const show=(i,v)=>{$(i).hidden=!v},chg=Object.keys((cleanWalls(st.walls)[st.slot])||{}).some(k=>k!=='bi');
  if(!wSel)wMulti.clear();
  const ids=wExpand(wGrp()),st0=wGroupStart(ids),hasX=!!st0.i||Object.keys(st0.w).some(id=>WALLS.find(w=>w.id===id).ax==='x'),hasY=!!st0.i||Object.keys(st0.w).some(id=>WALLS.find(w=>w.id===id).ax==='y');
- show('wl',hasX);show('wr',hasX);show('wu',hasY);show('wd',hasY);$('wBi').textContent=biOn()?'붙박이장 빼기':'붙박이장 넣기';
- if(wGrp().length>1){show('wDel',false);show('wAll',false);show('wBi',false);show('wReset',ids.some(id=>id==='ISL'?(islSt().x||islSt().y):(wState().find(q=>q.W.id===id)||{}).d));
+ show('wl',hasX);show('wr',hasX);show('wu',hasY);show('wd',hasY);
+ if(wGrp().length>1){show('wDel',false);show('wAll',false);show('wReset',ids.some(id=>id==='ISL'?(islSt().x||islSt().y):(wState().find(q=>q.W.id===id)||{}).d));
   $('wTxt').textContent=`${wGrp().length}개 같이 골랐어요 · 간격 그대로 움직여요`;$('status').textContent=wMsg||'같이 고른 것들이 같은 거리만큼 움직여요. 길게 누르면 더하거나 뺄 수 있어요.';return}
- if(wSel==='ISL'){const I=islSt();show('wDel',true);show('wReset',!I.o&&(I.x||I.y));show('wAll',false);show('wBi',false);
+ if(wSel==='ISL'){const I=islSt();show('wDel',true);show('wReset',!I.o&&(I.x||I.y));show('wAll',false);
   $('wDel').textContent=I.o?'아일랜드 되살리기':'아일랜드 없애기';$('wDel').className=I.o?'':'dan';
   const mv=[I.x?`${I.x<0?'왼쪽':'오른쪽'} ${N(Math.abs(I.x))}m`:'',I.y?`${I.y<0?'위':'아래'} ${N(Math.abs(I.y))}m`:''].filter(Boolean).join(' · ');
   $('wTxt').textContent=I.o?'아일랜드(아래 상판) · 없앰':`아일랜드(아래 상판) · ${mv?mv+' 옮김':'원래 자리'}`;$('status').textContent=wMsg||(I.o?'아일랜드를 없앤 상태예요. 되살리기로 돌아와요.':'아일랜드는 끌어서 아무 방향으로 옮겨요. 다른 벽을 길게 누르면 같이 옮길 수 있어요.');return}
  const x=wSel&&effWalls(wState()).find(q=>q.W.id===wSel),vx=!x||x.W.ax==='x';
- show('wDel',x&&!x.W.noDel&&!x.auto);show('wReset',x&&!x.o&&x.d!==0);show('wAll',!x&&chg);show('wBi',!x);
+ show('wDel',x&&!x.W.noDel&&!x.auto);show('wReset',x&&!x.o&&x.d!==0);show('wAll',!x&&chg);
  if(x){$('wDel').textContent=x.o?'벽 되살리기':'벽 없애기';$('wDel').className=x.o?'':'dan'}
  let t,s;if(!x){t='주황색 벽·파란 아일랜드를 끌어서 옮기거나, 눌러서 고르세요';s='구조 변경: 주황색 벽과 파란 아일랜드를 끌거나 눌러서 골라요. 가구는 잠시 흐리게 보여요.'}
  else{const W=x.W,nm=WNAME(W),Ln=RN(W.L),Rn=RN(W.R),dir=x.d<0?(vx?'왼쪽':'위'):(vx?'오른쪽':'아래'),ax=vx?'가로':'세로';
@@ -775,8 +764,7 @@ const wStep=(dx,dy)=>{const ids=wExpand(wGrp());if(!ids.length)return;const st0=
 $('wl').onclick=()=>wStep(-1,0);$('wr').onclick=()=>wStep(1,0);$('wu').onclick=()=>wStep(0,-1);$('wd').onclick=()=>wStep(0,1);
 $('wDel').onclick=()=>{if(wSel==='ISL'){islSet({o:!islSt().o});wMsg='';render();return}const x=wSel&&wState().find(q=>q.W.id===wSel);if(!x)return;const ids=wExpand([x.W.id]),ws=wState().map(q=>ids.includes(q.W.id)?{...q,o:!x.o}:q);if(!derive(ws).ok){wMsg='지금 상태에서는 바꿀 수 없어요.';wUI();return}wMsg='';for(const id of ids)wSet(id,{o:!x.o});render()};
 $('wReset').onclick=()=>{const ids=wExpand(wGrp());if(ids.length>1){const ws=wState().map(q=>ids.includes(q.W.id)?{...q,d:0,o:wGrp().length>1?q.o:false}:q);if(!derive(ws).ok){wMsg='다른 벽 때문에 지금은 원래대로 못 돌려요.';wUI();return}for(const id of ids){if(id==='ISL')islSet({x:0,y:0});else wSet(id,wGrp().length>1?{d:0}:{d:0,o:false})}wMsg='';render();return}if(wSel==='ISL'){islSet({x:0,y:0,o:false});wMsg='';render();return}const x=wSel&&wState().find(q=>q.W.id===wSel);if(!x)return;const ws=wState().map(q=>q.W.id===x.W.id?{...q,d:0,o:false}:q);if(!derive(ws).ok){wMsg='다른 벽 때문에 지금은 원래대로 못 돌려요. 옆 벽을 먼저 원래대로 해 주세요.';wUI();return}wMsg='';wSet(x.W.id,{d:0,o:false});render()};
-$('wAll').onclick=()=>{st.walls=st.walls||{};const bi=biOn();st.walls[st.slot]=bi?{bi:1}:{};wSel=null;wMsg='';render()};
-$('wBi').onclick=()=>{st.walls=st.walls||{};const s=st.walls[st.slot]=st.walls[st.slot]||{};if(s.bi)delete s.bi;else s.bi=1;wMsg='';render()};
+$('wAll').onclick=()=>{st.walls=st.walls||{};st.walls[st.slot]={};wSel=null;wMsg='';render()};
 $('wDone').onclick=()=>{wMode=false;wSel=null;wMsg='';$('status').textContent='';render()};
 $('wallMode').onclick=()=>{wMode=!wMode;sel=null;wSel=null;wMsg='';if(!wMode)$('status').textContent='';render()};
 $('zin').onclick=()=>{const b=svg.getBoundingClientRect();zoomAt(b.left+b.width/2,b.top+b.height/2,1.3)};
