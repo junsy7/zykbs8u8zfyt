@@ -128,7 +128,7 @@ button.tg.on{background:color-mix(in srgb,var(--brand) 12%,var(--panel));color:v
 #gNew .tx{flex:1 1 220px;min-width:0;font-size:14px;line-height:1.45;color:var(--ink)}#gNew .tx b{display:block;font-size:15px}#gNew .tx small{color:var(--mut);font-size:12.5px}
 #gNew .bt{display:flex;gap:6px;margin-left:auto}#gNew button{min-height:40px}#gNewX{min-width:40px;padding:0;font-size:18px;background:transparent;border-color:transparent;color:var(--mut)}
 </style>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261220030715">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261220031426">
 </head>
 <body>
 <header>
@@ -417,7 +417,7 @@ function effWalls(ws){const par={},f=x=>par[x]&&par[x]!==x?f(par[x]):x,u=(a,b)=>
  const out=ws.map(x=>({...x,auto:false}));for(const x of out)if(x.o&&!NOJOIN.has(x.W.L)&&!NOJOIN.has(x.W.R))u(x.W.L,x.W.R);
  let ch=true;while(ch){ch=false;for(const x of out){if(x.o||!x.W.auto)continue;if(f(x.W.L)===f(x.W.R)){x.o=true;x.auto=true;u(x.W.L,x.W.R);ch=true}}}return out}
 // 세면대·거울이 드레스룸|파우더룸 벽, 파우더룸|침실1 벽에 걸리지 않는지
-function mirFits(ws,I){if(I.o)return true;const m=[MIRB[0]+I.x,MIRB[1]+I.y,MIRB[2]+I.x,MIRB[3]+I.y];for(const x of ws){if(x.o)continue;if(x.W.id==='D1'&&m[1]<x.W.b+x.d+2)return false;if(x.W.id==='D4'&&m[3]>x.W.a+x.d-2)return false}return true}
+function mirFits(ws,I){if(I.o)return true;const m=[MIRB[0]+I.x,MIRB[1]+I.y,MIRB[2]+I.x,MIRB[3]+I.y];for(const x of ws){if(x.o)continue;if(x.W.id==='D1'&&m[1]<x.W.b+x.d-.01)return false;if(x.W.id==='D4'&&m[3]>x.W.a+x.d+.01)return false}return true}
 function derive(ws,mirI){ws=effWalls(ws);
  const R=W0.rooms.map((rs,k)=>rs.map(r=>({id:ROOMS[k].id,r:r.slice(),g:r,sp:0})));const S=W0.solid.map(r=>({id:'solid',r:r.slice(),g:r,sp:0}));let part=W0.part.map(r=>r.slice());
  const dm=W0.doors.map(r=>({r:r.slice(),gone:0,inw:0,nv:0,nax:0}));const merges=[];let ok=true;const at={gls:W0.gls.slice(),fix1:W0.fix1.slice(),ext:W0.ext.slice(),estr:W0.estr.slice(),efr:W0.efr.slice()};
@@ -684,7 +684,9 @@ function wGroupOk(st0,dx,dy){for(const id in st0.w){const W=WALLS.find(w=>w.id==
  const c=st0.m.MIR?{x:st0.m.MIR.x+dx,y:st0.m.MIR.y+dy,o:false}:mvSt('MIR');if(!Object.keys(st0.w).length)return mirFits(effWalls(wState()),c);
  return derive(wGroupState(st0,dx,dy),c).ok}
 function wGroupApply(st0,dx,dy){for(const id in st0.w){const W=WALLS.find(w=>w.id===id);wSet(id,{d:st0.w[id]+(W.ax==='x'?dx:dy)})}for(const id in st0.m)mvSet(id,{x:st0.m[id].x+dx,y:st0.m[id].y+dy})}
-function wGroupMove(st0,dx,dy){if(wGroupOk(st0,dx,dy))return[dx,dy,true];let lo=0,hi=1;for(let k=0;k<12;k++){const m=(lo+hi)/2;if(wGroupOk(st0,Math.round(dx*m),Math.round(dy*m)))lo=m;else hi=m}return[Math.round(dx*lo),Math.round(dy*lo),false]}
+// 막히면 가로·세로를 따로 따져서 갈 수 있는 쪽은 끝까지 가게(대각선으로 끌 때 한쪽만 막혀도 멈추지 않게)
+function wGroupMove(st0,dx,dy){if(wGroupOk(st0,dx,dy))return[dx,dy,true];const far=(fx,fy)=>{let lo=0,hi=1;for(let k=0;k<12;k++){const m=(lo+hi)/2;if(fx(m))lo=m;else hi=m}return lo};
+ const mx=dx?far(m=>wGroupOk(st0,Math.round(dx*m),0)):0,ax=Math.round(dx*mx),my=dy?far(m=>wGroupOk(st0,ax,Math.round(dy*m))):0,ay=Math.round(dy*my);return[ax,ay,false]}
 function wGroupStart(ids){const s={w:{},m:{},i:null},ws=wState();for(const id of ids){if(MV[id]){const I=mvSt(id);if(!I.o){s.m[id]={x:I.x,y:I.y};s.i=1}}else{const x=ws.find(q=>q.W.id===id);if(x&&!x.o&&(x.W.mn||x.W.mx))s.w[id]=x.d}}return s}
 svg.addEventListener('pointerdown',e=>{
  svg.setPointerCapture(e.pointerId);clearTimeout(lpT);
