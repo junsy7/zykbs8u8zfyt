@@ -128,7 +128,7 @@ button.tg.on{background:color-mix(in srgb,var(--brand) 12%,var(--panel));color:v
 #gNew .tx{flex:1 1 220px;min-width:0;font-size:14px;line-height:1.45;color:var(--ink)}#gNew .tx b{display:block;font-size:15px}#gNew .tx small{color:var(--mut);font-size:12.5px}
 #gNew .bt{display:flex;gap:6px;margin-left:auto}#gNew button{min-height:40px}#gNewX{min-width:40px;padding:0;font-size:18px;background:transparent;border-color:transparent;color:var(--mut)}
 </style>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261220042114">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta name="build" content="20261220082734">
 </head>
 <body>
 <header>
@@ -488,7 +488,7 @@ function derive(ws,mirI){ws=effWalls(ws);
   for(const[i,e]of W.dashI)if(i>=0&&dash[hr(i)])dash[hr(i)][e?n1:n0]+=d;
   for(const i of W.dashmvI)if(i>=0&&dash[hr(i)]){dash[hr(i)][n0]+=d;dash[hr(i)][n1]+=d}
   if(o)for(const[i,j]of W.djI){const a=dash[hr(i)],b=dash[hr(j)];if(a&&b&&a!==b&&a[1]===a[3]&&b[1]===b[3]&&a[1]===b[1]){a[2]=b[2];dash[hr(j)]=null;hal[hr(j)]=hr(i)}}}
- {const I=islSt();if(I.o){if(I975>=0)dims[dr(I975)]=null;if(I06>=0)dims[dr(I06)]=null}else if(I.y){const a=I975>=0&&cw(I975);if(a)a[3]+=I.y;const b=I06>=0&&cw(I06);if(b){b[1]+=I.y;b[3]+=I.y}}}
+ {const I=islSt();if(I.o){if(I975>=0)dims[dr(I975)]=null;if(I06>=0)dims[dr(I06)]=null}else if(I.x||I.y){const a=I975>=0&&cw(I975);if(a){a[0]+=I.x;a[2]+=I.x;a[3]+=I.y;if(a[3]-a[1]<1)dims[dr(I975)]=null}const b=I06>=0&&cw(I06);if(b){b[0]+=I.x;b[2]+=I.x;b[1]+=I.y;b[3]+=I.y}}}
  for(const D of dims)if(D&&D._o){D[4]=+(((D[0]===D[2]?D[3]-D[1]:D[2]-D[0]))/100).toFixed(3)+'m'}
  const solid=S.filter(p=>p.r[2]-p.r[0]>=1&&p.r[3]-p.r[1]>=1).map(p=>p.r);
  if(!mirFits(ws,mirI||mvSt('MIR')))ok=false;
